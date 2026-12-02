@@ -51,6 +51,7 @@ Reference values to start tuning from:
 | Simulation | Own engine, fixed 60 Hz step, integer fixed-point math (256 units per pixel) | Required for rollback: both players must compute identical results |
 | Randomness in the simulation | Seeded integer PRNG stored in game state | `Math.random` would break rollback |
 | Audio | Web Audio API, `.ogg` files | Low latency, one context |
+| Music | Original chiptune, composed as code (note data + synth script) and rendered to `.ogg` | No licensing issues; easy to tweak and re-render |
 | Input | Keyboard + Gamepad API, packed into a button bitmask per tick | Same input shape offline and online |
 | Online | WebRTC data channels via PeerJS; public STUN, TURN later | Peer-to-peer, no game server needed |
 | Tests | Vitest | Determinism, frame data and input buffer tests |
@@ -241,13 +242,13 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [x] Fixed-step loop (accumulator at 1000/60 ms) with a debug FPS and tick counter
 - **Done when:** `npm run dev` shows a scaled canvas ticking at 60 Hz, and `npm test` passes.
 
-### M1: Engine core
-- [ ] Fixed-point math, seeded PRNG, state hashing
-- [ ] Input: keyboard and gamepad to bitmask, remappable bindings, 6-tick buffer, motion detection
-- [ ] Fighter state machine: idle, walk, dash, backdash, jump, crouch, block, hitstun, blockstun, knockdown, get-up
-- [ ] Hitbox and hurtbox collision, pushboxes, facing, screen edges
-- [ ] Two box fighters with placeholder data, debug box overlay
-- [ ] Determinism test: the same inputs for 10,000 ticks give the same hash
+### M1: Engine core (done)
+- [x] Fixed-point math, seeded PRNG, state hashing
+- [x] Input: keyboard and gamepad to bitmask, remappable bindings, 6-tick buffer, motion detection
+- [x] Fighter state machine: idle, walk, dash, backdash, jump, crouch, block, hitstun, blockstun, knockdown, get-up
+- [x] Hitbox and hurtbox collision, pushboxes, facing, screen edges
+- [x] Two box fighters with placeholder data, debug box overlay
+- [x] Determinism test: the same inputs for 10,000 ticks give the same hash
 - **Done when:** two coloured boxes can walk, jump, block and hit each other locally.
 
 ### M2: First playable (Gon vs Killua)
@@ -260,6 +261,7 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 
 ### M3: Feel and match flow
 - [ ] Hitstop, screen shake, hit sparks, sound effects
+- [ ] Music: original chiptune tracks (title, character select, one per stage), composed in code by a script and exported to `.ogg`
 - [ ] Combo counter, damage scaling, guard gauge, juggle limits, throw techs
 - [ ] Rounds, timer, KO, win screens, HUD (health, red health, aura, round wins, timer)
 - [ ] Title screen, menus, character select, versus screen
@@ -310,5 +312,4 @@ Targets: each fighter's height and width from section 5.7, a 24-colour palette p
 
 ## 9. Open questions
 
-1. Music: original tracks, or no music until later?
-2. Online testing (M5): where to host a private copy so two people on different networks can connect, and whether to pay for a TURN relay (needed when one player is behind a strict router).
+1. Online testing (M5): where to host a private copy so two people on different networks can connect, and whether to pay for a TURN relay (needed when one player is behind a strict router).

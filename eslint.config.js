@@ -13,6 +13,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ['tests/**/*.ts'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
+  {
     files: ['src/sim/**/*.ts'],
     rules: {
       // The simulation must stay deterministic for rollback.

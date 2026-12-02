@@ -22,8 +22,17 @@ npm run lint       # lint
 npm run build      # type-check and build into dist/
 ```
 
-Press <kbd>`</kbd> in game to toggle the debug readout (FPS, ticks per second, tick count).
+### Controls
+
+| Action                                      | Player 1                  | Player 2   |
+| ------------------------------------------- | ------------------------- | ---------- |
+| Move, jump, crouch, block (hold back)       | W A S D                   | Arrow keys |
+| Light / Heavy / Special                     | C / V / B                 | J / K / L  |
+| Grab / Hatsu / Max Hatsu (later milestones) | F / G / H                 | U / I / O  |
+| Dash / backdash                             | Double-tap forward / back | Same       |
+
+Gamepads work too (1st pad is player 1). In the dev build, <kbd>`</kbd> toggles debug (boxes, states, frame data, FPS) and <kbd>0</kbd> resets the match.
 
 ## Status
 
-M0 (project setup) done. Next: M1, engine core.
+M1 (engine core) done: two box fighters, Gon and Killua, are playable locally. Next: M2, first playable with real sprites.

@@ -4,17 +4,18 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M0 done. The project builds, tests pass, and a fixed 60 Hz loop runs on a scaled 640×360 canvas.
-- **Current milestone:** M1, engine core (see `PLAN.md` section 6)
+- **Phase:** M1 done. Gon and Killua are playable as coloured boxes on one keyboard: walk, dash, backdash, jump, crouch, block high/low, light chains, heavies, launcher, sweep, specials, knockdown and get-up.
+- **Current milestone:** M2, first playable with real sprites (see `PLAN.md` section 6)
 - **Last updated:** 2026-12-02
 
 ## Next steps
 
-1. M1: fixed-point math helpers, seeded PRNG and state hashing in `src/sim/math/`.
-2. M1: input layer: keyboard and gamepad to a button bitmask, remappable bindings, 6-tick buffer, motion detection.
-3. M1: fighter state machine, boxes and collision, two box fighters using the sizes from `PLAN.md` section 5.7.
-4. M1: determinism test (same inputs for 10,000 ticks give the same hash).
-5. Art (can start now, in parallel): make `gon_ref_sheet` and `killua_ref_sheet` from `ART_PROMPTS.md`. Every other Gon and Killua prompt builds on those two.
+1. Art (blocking M2): make `gon_ref_sheet` and `killua_ref_sheet`, then the rest of the M2 rows in `ART_PROMPTS.md`. Put results in `art/raw/`.
+2. M2: sprite atlas loader and frame table format (`[x, y, w, h, anchorX, anchorY, hurtbox]`), drawing fighters from atlases.
+3. M2: in-browser frame and hitbox editor (dev only) that writes back into the fighter data files.
+4. M2: per-frame hurtbox extensions (stretched limbs), animation playback tied to move frames.
+5. M2: Heavens Arena stage, training mode (infinite health, frame data readout).
+6. Until the art arrives, M2 code can be built and tested against placeholder sprite sheets.
 
 ## Decisions
 
@@ -33,8 +34,26 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-02 | Per-fighter height and width, same pixel scale as the reference (about 50–96 px) | Keeps anime proportions; size changes hurtboxes and pushboxes too |
 | 2026-12-02 | Whole-number canvas scaling when the window is at least 640×360 | Every game pixel the same size on screen |
 | 2026-12-02 | After a stall longer than 5 ticks, drop the backlog instead of fast-forwarding | No sudden burst of game time after a tab switch |
+| 2026-12-02 | Music: original chiptune composed in code and rendered to `.ogg` (M3) | Owner approved; no licensing issues |
+| 2026-12-02 | `step(state, inputs, roster)` mutates state in place and returns events; rollback clones first | Fast, and snapshots are a plain `structuredClone` |
+| 2026-12-02 | Input buffer counts only ticks outside hitstop | Presses during hitstop always come out after it |
+| 2026-12-02 | Key presses are latched until the next tick reads them | A tap shorter than 16 ms is never lost |
+| 2026-12-02 | Blocking: hold away from the attacker; lows need crouch, air attacks need standing | Standard fighter rules |
+| 2026-12-02 | Damage scaling `max(30, 100 - 12 × hits so far)` %, juggle gravity +0.03 px per juggle hit | Matches the reference; stops infinites |
+| 2026-12-02 | Any air hit, launcher or knockdown hit sends the target airborne; landing = knockdown | Simple, readable juggle rules |
 
 ## Session log
+
+### 2026-12-02: M1 engine core
+- Simulation in `src/sim/`: fixed-point helpers (256 units per pixel), seeded PRNG, FNV-1a state hash, plain-data `GameState`.
+- `step()` (`src/sim/step.ts`): hitstop, input recording, facing, control, physics, pushbox separation, corner pushback transfer, simultaneous hit detection (trades), timers. Modes: idle, walk, crouch, dash, backdash, jumpSquat, air, landing, move, hitstun, blockstun, launched, knockdown, getup, ko.
+- Input (`src/sim/input.ts`): 10-bit button mask, numpad directions relative to facing, 6-tick buffer, double-tap dash, quarter-circle motions.
+- Devices (`src/input/`): default keys for both players, remappable bindings saved in `localStorage`, gamepad support (standard mapping, D-pad and stick).
+- Data (`src/data/fighters/`): Gon and Killua as box fighters with real sizes and 12 placeholder moves each; compiled to fixed-point at startup.
+- Renderer and match scene: boxes, active hitboxes, hit flash, block tint, sparks, health bars, combo counter, debug panel with state and frame data (startup/active/recovery).
+- Temporary: a KO resets the match after 2 seconds (rounds come in M3).
+- Tests: 62 passing, including a 10,000-tick determinism check, a snapshot-restore-replay (rollback) check, and an all-integers state check. Lint, type-check, format and build clean.
+- Browser check: walked both fighters together, blocked a jab, landed a heavy; found and fixed lost short taps (now latched), and moved the FPS readout off the health bar.
 
 ### 2026-12-02: M0 project setup
 - Vite 8 + TypeScript 6 (strict) project; ESLint 10 with typescript-eslint, Prettier, Vitest.
@@ -56,9 +75,11 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Open questions
 
-1. Music: original tracks, or no music until later?
-2. Online testing (M5): where to host a private copy, and whether to pay for a TURN relay.
+1. Online testing (M5): where to host a private copy, and whether to pay for a TURN relay.
 
 ## Known issues
 
-None yet.
+- Grab, Hatsu and Max Hatsu buttons are read but do nothing yet (throws in M3, Nen in M4).
+- No projectiles yet; Jajanken Paper and similar moves need them (M2).
+- The stage is the fixed 640 px screen; scrolling camera and wider stages come with the first real stage (M2).
+- Hurtboxes are plain rectangles from height and width; per-frame hurtboxes come with sprites (M2).
