@@ -1,6 +1,6 @@
 # Project plan
 
-Working title: **web-game-01** (final name to be decided).
+Game name: **hunter-px-hunter**.
 
 A 2D one-on-one fighting game set in the Hunter x Hunter world, played in the browser. Pixel art faithful to the 2011 anime, Street Fighter style mechanics, local versus, and online play with rollback netcode.
 
@@ -27,7 +27,7 @@ Reference values to start tuning from:
 | --- | --- |
 | Internal resolution | 640 × 360, nearest-neighbour scaling |
 | Tick rate | Fixed 60 ticks per second |
-| Fighter height | About 60–80 px |
+| Fighter height | About 60–80 px for most; giants up to about 120 px |
 | Health | 880–1,250 (median about 1,000) |
 | Walk speed | 1.0–2.1 px per tick |
 | Dash | About 4.6 px per tick |
@@ -196,9 +196,32 @@ Nen types shape each fighter's style: Enhancer = rushdown with armor, Transmuter
 | 7 | Uvogin | Enhancer | Grappler | Big Bang Impact, armored heavies |
 | 8 | Netero | Enhancer | Veteran | Hyakushiki Kannon |
 
+### 5.7 Fighter sizes
+
+Every fighter has their own body size, following the anime. Height and build set the sprite size **and** the gameplay boxes: a taller fighter is easier to hit with high attacks, a wider one is easier to hit and pushes harder, a short one ducks under some attacks.
+
+Sizes are in game pixels at 640×360. The reference game sits at about 60 px for an average adult and about 80–120 px for giants, so we use the same scale.
+
+| Fighter | Height | Crouch height | Body width | Build |
+| --- | --- | --- | --- | --- |
+| Gon | 50 | 34 | 12 | Short, compact (12-year-old) |
+| Killua | 51 | 34 | 11 | Short, slim (12-year-old) |
+| Netero | 54 | 38 | 13 | Short, wiry old man |
+| Kurapika | 62 | 42 | 11 | Average height, slim |
+| Chrollo | 65 | 44 | 12 | Average height, lean |
+| Hisoka | 72 | 48 | 13 | Tall, lean |
+| Leorio | 73 | 49 | 14 | Tall, average build |
+| Uvogin | 96 | 64 | 26 | Giant, very broad |
+
+- **Height** is standing height from the feet to the top of the head. It sets the standing hurtbox and how tall the sprite is drawn.
+- **Crouch height** is the crouching hurtbox height.
+- **Body width** is the pushbox width: how much space the fighter takes up and how close the opponent can get.
+- Attack hitboxes and per-frame hurtboxes are set per move in the editor, so long limbs and big weapons can reach farther than the body width.
+- New fighters get a row here before their art is made.
+
 Later: Feitan, Knuckle, Morel, Pitou, Illumi, Meruem (arcade boss).
 
-### 5.7 Stages
+### 5.8 Stages
 
 1. Heavens Arena ring (first stage)
 2. Hunter Exam: Trick Tower rooftop
@@ -212,10 +235,10 @@ Stage width about 560 px of fighting space, scrolling camera clamped to the stag
 
 Each milestone ends with a playable build and a `HANDOVER.md` update.
 
-### M0: Project setup
-- [ ] Vite + TypeScript project, strict mode, ESLint, Prettier, Vitest
-- [ ] Canvas 640×360 scaled to the window, smoothing off
-- [ ] Fixed-step loop (accumulator at 1000/60 ms) with a debug FPS and tick counter
+### M0: Project setup (done)
+- [x] Vite + TypeScript project, strict mode, ESLint, Prettier, Vitest
+- [x] Canvas 640×360 scaled to the window, smoothing off
+- [x] Fixed-step loop (accumulator at 1000/60 ms) with a debug FPS and tick counter
 - **Done when:** `npm run dev` shows a scaled canvas ticking at 60 Hz, and `npm test` passes.
 
 ### M1: Engine core
@@ -275,7 +298,7 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 5. **Wire it:** set anchors and hitboxes in the in-browser editor; it saves into the fighter's data file.
 6. **Track it:** mark the piece as done in `ART_PROMPTS.md`.
 
-Targets: fighters about 72 px tall in game, a 24-colour palette per fighter, side view facing right (the engine mirrors for the left side).
+Targets: each fighter's height and width from section 5.7, a 24-colour palette per fighter, side view facing right (the engine mirrors for the left side). All fighters are drawn at the same pixel scale, so size differences between them stay true to the anime.
 
 ## 8. Conventions
 
@@ -287,6 +310,5 @@ Targets: fighters about 72 px tall in game, a 24-colour palette per fighter, sid
 
 ## 9. Open questions
 
-1. Final game name and logo.
-2. Fighter height: 72 px (DS-like), or larger for more detail?
-3. Music: original tracks, or silent until later?
+1. Music: original tracks, or no music until later?
+2. Online testing (M5): where to host a private copy so two people on different networks can connect, and whether to pay for a TURN relay (needed when one player is behind a strict router).

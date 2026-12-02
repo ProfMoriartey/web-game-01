@@ -7,7 +7,7 @@ Every art piece in the game has an entry here: a unique name, where it is used, 
 1. Copy the whole prompt of the piece you need.
 2. For characters, also attach 2–3 screenshots of that character from the 2011 anime as reference images. That keeps the look exact.
 3. Generate a few times and keep the most faithful result.
-4. Clean it up as described in `PLAN.md` section 7 (downscale, remove the magenta background, fix pixels).
+4. Clean it up as described in `PLAN.md` section 7: remove the magenta background, then downscale with nearest-neighbour until the character's standing height matches the size table below, and fix stray pixels.
 5. Save it under the piece's name (for example `gon_idle.png`) in `art/raw/`, and change its status below to **done**.
 
 ## Shared rules (already written into every prompt)
@@ -15,6 +15,23 @@ Every art piece in the game has an entry here: a unique name, where it is used, 
 - Style: 2D pixel art sprite in the style of Nintendo DS anime fighting games, faithful to the 2011 Hunter x Hunter anime character designs, clean dark outlines, cel shading with 2–3 tones per colour, limited palette.
 - Fighters: full body, side view facing right, flat pure magenta (#FF00FF) background, no shadows on the ground, no text, no border.
 - Animation strips: frames in one horizontal row, evenly spaced, same scale and same ground line in every frame.
+
+## Character sizes
+
+Every fighter is downscaled to their own height from `PLAN.md` section 5.7, so the cast keeps its anime proportions side by side. Measure the standing idle pose from the feet to the top of the head (hair included).
+
+| Fighter | Standing height in game | Build |
+| --- | --- | --- |
+| Gon | 50 px | Short, compact |
+| Killua | 51 px | Short, slim |
+| Netero | 54 px | Short, wiry |
+| Kurapika | 62 px | Average, slim |
+| Chrollo | 65 px | Average, lean |
+| Hisoka | 72 px | Tall, lean |
+| Leorio | 73 px | Tall, average |
+| Uvogin | 96 px | Giant, very broad |
+
+Prompts mention each character's build so the image model draws the right proportions; the exact pixel height is set when downscaling.
 
 ## Status
 
