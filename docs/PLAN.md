@@ -1,0 +1,292 @@
+# Project plan
+
+Working title: **web-game-01** (final name to be decided).
+
+A 2D one-on-one fighting game set in the Hunter x Hunter world, played in the browser. Pixel art faithful to the 2011 anime, Street Fighter style mechanics, local versus, and online play with rollback netcode.
+
+This is a private, non-commercial project. It will not be published or monetised.
+
+---
+
+## 1. Goals
+
+1. A fighter that feels tight and responsive at 60 frames per second, in any modern browser.
+2. Characters and moves faithful to the anime, built around a Nen system.
+3. Every fighter defined as data, so adding one never needs engine changes.
+4. Local versus first, then online versus with rollback netcode.
+
+Out of scope for now: accounts, ranked play, tournaments, replays, mobile touch controls.
+
+## 2. Reference game
+
+We studied a browser fighter with the gameplay we want (a 640×360 canvas, DS-style pixel art, 6 buttons, rollback netcode). We match its **design and numbers**, but every line of code and every piece of art in this repo is our own. Nothing is copied from it.
+
+Reference values to start tuning from:
+
+| Area | Reference value |
+| --- | --- |
+| Internal resolution | 640 × 360, nearest-neighbour scaling |
+| Tick rate | Fixed 60 ticks per second |
+| Fighter height | About 60–80 px |
+| Health | 880–1,250 (median about 1,000) |
+| Walk speed | 1.0–2.1 px per tick |
+| Dash | About 4.6 px per tick |
+| Jump | vx about 2.3, vy about 7.2, gravity about 0.36 |
+| Hitstop | 4–24 ticks |
+| Combo damage scaling | Each hit after the first is 12% weaker, floor 30% |
+| Guard gauge | 100 points; max ultimates break guard |
+| Meter | 0–200 (2 bars); ultimate costs 100, max ultimate 200 |
+| Rounds | Best of 3 |
+| Online | 2 ticks input delay, up to 8 ticks rollback, checksums |
+
+## 3. Stack
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Language | TypeScript (strict) | Type-safe move data and engine code |
+| Build and dev server | Vite | Fast reload, simple static build |
+| Package manager | npm | Default with Node, nothing extra to install |
+| Runtime | Node 20 or newer (for tooling only) | Vite and Vitest need it |
+| Rendering | Canvas 2D, 640×360, `imageSmoothingEnabled = false` | Pixel-perfect, no engine overhead |
+| Simulation | Own engine, fixed 60 Hz step, integer fixed-point math (256 units per pixel) | Required for rollback: both players must compute identical results |
+| Randomness in the simulation | Seeded integer PRNG stored in game state | `Math.random` would break rollback |
+| Audio | Web Audio API, `.ogg` files | Low latency, one context |
+| Input | Keyboard + Gamepad API, packed into a button bitmask per tick | Same input shape offline and online |
+| Online | WebRTC data channels via PeerJS; public STUN, TURN later | Peer-to-peer, no game server needed |
+| Tests | Vitest | Determinism, frame data and input buffer tests |
+| Lint and format | ESLint + Prettier | Consistent code |
+| Art tools | An image model (prompts in `ART_PROMPTS.md`), Aseprite for clean-up, free-tex-packer for atlases | See section 7 |
+| Hosting (private) | `npm run preview` locally, or a private static host later | The game is a static site |
+
+No game framework (Phaser, Pixi and so on). Their physics and timing are not deterministic, and a fighter needs full control over every tick.
+
+## 4. Architecture
+
+```
+Input (keyboard, gamepads)
+   │  button bitmask per player per tick
+   ▼
+Input source ── local: read devices
+             └─ online: RollbackSession (predict, rewind, resimulate) ◄──► PeerJS / WebRTC
+   │
+   ▼
+Simulation  step(state, inputs) -> state      (pure, deterministic, fixed-point)
+   │   reads: fighter data (stats, moves, frame data)
+   ▼
+Renderer    draw(state)                       (canvas, sprites, stage, HUD, effects)
+Audio       plays sound events emitted by step()
+```
+
+Rules that keep this working:
+
+1. `step()` is a pure function of `(state, inputs)`. No clock, no DOM, no network, no `Math.random`, no floats in stored state.
+2. State is plain data that can be cloned cheaply (for rollback snapshots) and hashed (for desync checks).
+3. The renderer only reads state; it never changes it.
+4. Sound and visual effects come out of `step()` as events, so a rollback does not replay a sound twice.
+
+### Planned folders
+
+```
+src/
+  main.ts              boot, canvas setup, scaling
+  app/                 fixed-step loop, scene manager
+  input/               keyboard, gamepad, bindings, input buffer
+  sim/                 game state, step(), fighter state machine, hit detection, rounds
+  sim/math/            fixed-point helpers, seeded PRNG, hashing
+  data/fighters/       one file per fighter (stats, animations, moves)
+  data/stages/         stage definitions
+  render/              sprites, atlas drawing, stage, HUD, effects, debug boxes
+  audio/               sound loading and playback
+  net/                 rollback session, PeerJS transport, lobby codes
+  scenes/              title, menus, character select, versus, match, results
+  tools/               in-browser frame and hitbox editor (dev only)
+public/
+  sprites/             atlases (PNG) and frame tables (JSON)
+  stages/  audio/  ui/
+docs/
+  PLAN.md  HANDOVER.md  ART_PROMPTS.md
+tests/
+```
+
+## 5. Game systems spec
+
+### 5.1 Controls
+
+| Button | Player 1 | Player 2 | Role |
+| --- | --- | --- | --- |
+| Directions | W A S D | Arrow keys | Walk, jump, crouch; hold back to block |
+| Light (L) | C | J | Fast pokes, chain into each other |
+| Heavy (H) | V | K | Slower hits; direction picks the version |
+| Special (S) | B | L | Signature moves; direction picks 1 of 5 |
+| Grab (G) | F | U | Throw; beats blocking up close |
+| Hatsu (U) | G | I | Ultimate, costs 1 stock |
+| Max Hatsu (M) | H | O | Max ultimate, costs 2 stocks |
+
+Gamepads work by default. Every key can be remapped. Quarter-circle motions (↓↘→) work as an alternative to plain directions for specials. Inputs are buffered for 6 ticks.
+
+### 5.2 Move slots (every fighter fills these)
+
+- Standing: `lightA → lightB → lightC`, `lightUp`, `heavy`, `heavyFwd`, `heavyBack`, `heavyUp`
+- Crouching: `crouchLight` (low), `crouchHeavy` (low, knockdown)
+- Air: `airLight`, `airHeavy`, `airSpecial`
+- Specials: `specialN`, `specialF`, `specialB`, `specialU`, `specialD`
+- Nen: `ko`, `hatsu`, `maxHatsu`
+- Throws: `grab`, `grabBack`
+
+### 5.3 Move data format
+
+```ts
+specialF: {
+  name: 'Jajanken: Rock',
+  kind: 'special',            // normal | special | hatsu | throw
+  stance: 'stand',            // stand | crouch | air
+  anim: 'rock',
+  durations: [6, 4, 3, 3, 4, 8, 10], // ticks per animation frame
+  motion: [[1, 3.0, 0]],      // [frame, vx, vy]
+  hits: [{
+    frames: [3, 4],           // active animation frames
+    box: [10, 20, 40, 30],    // x, y, w, h relative to the fighter
+    damage: 110, guard: 'mid', hitstun: 24, blockstun: 16,
+    push: 20, hitstop: 12, knockdown: true, launch: [3, 4], spark: 'impact', shake: 4,
+  }],
+  chain: [],                  // moves this can cancel into
+  cancelable: true,
+  invuln: [0, 2],             // invincible frames
+  cost: 0,                    // aura cost
+  fx: [[3, 'fx_rock_burst', 40, 30]],
+  sfx: 'heavyHit',
+}
+```
+
+Frame data falls out of `durations`: startup is the ticks before the first active frame, active is the hit's `frames`, recovery is the rest.
+
+### 5.4 Core rules
+
+- **Chains:** normals cancel into the moves listed in `chain`; normals cancel into specials; specials cancel into Hatsu.
+- **Damage scaling:** `max(30, 100 − 12 × (hit − 1))` percent.
+- **Guard:** high, mid, low. Lows must be blocked crouching, air attacks standing. 100-point guard gauge; at 0 the fighter is guard-crushed and dizzy.
+- **Juggles:** `launch` puts the target in the air; a juggle counter adds extra gravity each hit to stop infinites.
+- **Throws:** unblockable, short range, can be teched with Grab inside a 7-tick window. Back throw swaps sides.
+- **Knockdown and wake-up:** fixed get-up time with brief invincibility.
+- **Rounds:** 99-second timer, best of 3, red recoverable health shown behind real health.
+
+### 5.5 Nen system (our twist)
+
+| Mechanic | Input | Effect |
+| --- | --- | --- |
+| Aura bar | Passive | 0–300 (3 stocks). Fills by hitting, getting hit and Ren |
+| Ren | Hold Special + Grab | Charges aura; the fighter can't act while charging |
+| Ko | Heavy + Special, 1 stock | One hit with all aura: breaks armor and guard. Afterwards the fighter is in Zetsu (takes +25% damage) for 120 ticks |
+| Ken | Hold back + Grab | Drains aura over time; halves chip damage and guard loss |
+| Hatsu | Hatsu button, 1 stock | Character ultimate with cut-in and screen freeze |
+| Max Hatsu | Max Hatsu button, 2 stocks | Stronger ultimate, breaks guard |
+
+Nen types shape each fighter's style: Enhancer = rushdown with armor, Transmuter = mix-ups and status effects, Emitter = zoning, Conjurer = setups and summons, Manipulator = traps and control, Specialist = rule-breakers.
+
+### 5.6 Starter roster
+
+| # | Fighter | Nen type | Archetype | Signature mechanic |
+| --- | --- | --- | --- | --- |
+| 1 | Gon | Enhancer | Rushdown | Jajanken: Rock, Scissors, Paper |
+| 2 | Killua | Transmuter | Speed, mix-up | Godspeed state, electric stun |
+| 3 | Kurapika | Conjurer / Specialist | All-rounder | Chains; Emperor Time drains health |
+| 4 | Leorio | Emitter | Zoner | Warp punch at the opponent's position |
+| 5 | Hisoka | Transmuter | Trap and control | Bungee Gum tag, then pull |
+| 6 | Chrollo | Specialist | Copycat | Skill Hunter: borrow the opponent's last special |
+| 7 | Uvogin | Enhancer | Grappler | Big Bang Impact, armored heavies |
+| 8 | Netero | Enhancer | Veteran | Hyakushiki Kannon |
+
+Later: Feitan, Knuckle, Morel, Pitou, Illumi, Meruem (arcade boss).
+
+### 5.7 Stages
+
+1. Heavens Arena ring (first stage)
+2. Hunter Exam: Trick Tower rooftop
+3. York New City night
+4. Whale Island shore
+5. NGL forest / East Gorteau palace
+
+Stage width about 560 px of fighting space, scrolling camera clamped to the stage.
+
+## 6. Milestones
+
+Each milestone ends with a playable build and a `HANDOVER.md` update.
+
+### M0: Project setup
+- [ ] Vite + TypeScript project, strict mode, ESLint, Prettier, Vitest
+- [ ] Canvas 640×360 scaled to the window, smoothing off
+- [ ] Fixed-step loop (accumulator at 1000/60 ms) with a debug FPS and tick counter
+- **Done when:** `npm run dev` shows a scaled canvas ticking at 60 Hz, and `npm test` passes.
+
+### M1: Engine core
+- [ ] Fixed-point math, seeded PRNG, state hashing
+- [ ] Input: keyboard and gamepad to bitmask, remappable bindings, 6-tick buffer, motion detection
+- [ ] Fighter state machine: idle, walk, dash, backdash, jump, crouch, block, hitstun, blockstun, knockdown, get-up
+- [ ] Hitbox and hurtbox collision, pushboxes, facing, screen edges
+- [ ] Two box fighters with placeholder data, debug box overlay
+- [ ] Determinism test: the same inputs for 10,000 ticks give the same hash
+- **Done when:** two coloured boxes can walk, jump, block and hit each other locally.
+
+### M2: First playable (Gon vs Killua)
+- [ ] Sprite atlas loader and frame table format
+- [ ] In-browser frame and hitbox editor (dev only)
+- [ ] Gon and Killua full move lists from section 5.2 (art from `ART_PROMPTS.md`)
+- [ ] Heavens Arena stage
+- [ ] Training mode: infinite health and aura, hitbox display, frame data readout
+- **Done when:** Gon vs Killua is playable on one keyboard with real sprites.
+
+### M3: Feel and match flow
+- [ ] Hitstop, screen shake, hit sparks, sound effects
+- [ ] Combo counter, damage scaling, guard gauge, juggle limits, throw techs
+- [ ] Rounds, timer, KO, win screens, HUD (health, red health, aura, round wins, timer)
+- [ ] Title screen, menus, character select, versus screen
+- **Done when:** a full best-of-3 local match runs from title to results.
+
+### M4: Nen system
+- [ ] Aura bar with 3 stocks, Ren, Ko, Ken, Zetsu state
+- [ ] Hatsu and Max Hatsu with cut-ins and screen freeze
+- **Done when:** both fighters have working Hatsu and Max Hatsu, and Ko or Ken changes how a match plays.
+
+### M5: Online versus
+- [ ] Rollback session: snapshots, prediction, resimulation, 2-tick delay, 8-tick max
+- [ ] PeerJS transport, 6-character lobby codes, reliable and unordered channels
+- [ ] Checksums every 30 ticks, desync log, rematch
+- [ ] Simulated latency and packet loss for testing
+- **Done when:** two browsers on different networks play a full match without desyncs.
+
+### M6: Starter roster and content
+- [ ] Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero
+- [ ] 4 more stages
+- [ ] Versus CPU and arcade mode with a basic CPU opponent
+- [ ] Music and full sound pass
+- **Done when:** all 8 fighters and 5 stages are playable offline and online.
+
+### M7: Polish
+- [ ] Options menu (volume, controls, screen shake, round count)
+- [ ] Balance pass with frame data tables
+- [ ] Loading and performance pass (atlas sizes, lazy loading)
+
+## 7. Art pipeline
+
+1. **Prompt:** every art piece has an entry in `docs/ART_PROMPTS.md` with a unique name and a ready-to-use prompt.
+2. **Make it:** paste the prompt into an image model. Character frames come out large, side view, on a flat magenta (#FF00FF) background.
+3. **Clean it:** in Aseprite, downscale with nearest-neighbour to the target size, remove the background, fix stray pixels, lock to the character's palette.
+4. **Pack it:** free-tex-packer packs the frames into `public/sprites/<fighter>.png` plus a JSON frame table.
+5. **Wire it:** set anchors and hitboxes in the in-browser editor; it saves into the fighter's data file.
+6. **Track it:** mark the piece as done in `ART_PROMPTS.md`.
+
+Targets: fighters about 72 px tall in game, a 24-colour palette per fighter, side view facing right (the engine mirrors for the left side).
+
+## 8. Conventions
+
+- Fighter ids, file names and art names use lower_snake_case (`gon`, `gon_idle_01`, `stage_heavens_arena`).
+- One fighter per file in `src/data/fighters/`.
+- Every gameplay number lives in data, never inline in the engine.
+- Any change to `src/sim/` must keep the determinism test passing.
+- `HANDOVER.md` is updated at the end of every work session.
+
+## 9. Open questions
+
+1. Final game name and logo.
+2. Fighter height: 72 px (DS-like), or larger for more detail?
+3. Music: original tracks, or silent until later?
