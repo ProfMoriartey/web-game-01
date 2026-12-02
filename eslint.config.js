@@ -10,7 +10,15 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.browser } },
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { ignoreRestSiblings: true, varsIgnorePattern: '^_' },
+      ],
     },
+  },
+  {
+    files: ['scripts/**/*.ts', 'vite.config.ts'],
+    languageOptions: { globals: { ...globals.node } },
   },
   {
     files: ['tests/**/*.ts'],

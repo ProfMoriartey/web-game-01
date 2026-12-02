@@ -9,12 +9,11 @@ import {
   KNOCKDOWN_TICKS,
   KO_RESET_TICKS,
   LANDING_TICKS,
+  MAX_SEPARATION,
   MIN_DASH_TICKS,
   SCALING_FLOOR,
   SCALING_STEP,
   SLIDE_TICKS,
-  STAGE_LEFT,
-  STAGE_RIGHT,
 } from './constants';
 import {
   ALL_BUTTONS,
@@ -33,8 +32,9 @@ import {
   recordInput,
 } from './input';
 import { clamp, percent } from './math/fixed';
-import { createFighterState } from './state';
+import { createFighterState, stageCentre } from './state';
 import type {
+  Box,
   Fighter,
   FighterState,
   GameEvent,
@@ -44,10 +44,14 @@ import type {
   Mode,
   Move,
   MoveId,
+  ProjectileState,
 } from './types';
 
 /** Fighter data by id. Passed in so the simulation never reaches outside its arguments. */
 export type Roster = Readonly<Record<string, Fighter>>;
+
+type Stage = GameState['stage'];
+type Pair<T> = readonly [T, T];
 
 /**
  * Advances the game by one tick (1/60 s).
@@ -63,13 +67,14 @@ export function step(
 ): GameEvent[] {
   const events: GameEvent[] = [];
   const fighters = state.fighters;
-  const defs = [def(roster, fighters[0]), def(roster, fighters[1])] as const;
+  const defs: Pair<Fighter> = [def(roster, fighters[0]), def(roster, fighters[1])];
   state.tick++;
 
   // Hitstop: the world freezes, but presses still register so they can be buffered.
   if (state.hitstop > 0) {
-    for (const f of fighters)
+    for (const f of fighters) {
       recordInput(f.input, inputs[f.side] & ALL_BUTTONS, state.simTick, f.facing);
+    }
     state.hitstop--;
     return events;
   }
@@ -79,31 +84,56 @@ export function step(
   for (const f of fighters) recordInput(f.input, inputs[f.side] & ALL_BUTTONS, t, f.facing);
 
   for (const f of fighters) {
-    const opp = fighters[1 - f.side] as FighterState;
+    const opp = other(fighters, f);
     if (canTurn(f.mode) && opp.x !== f.x) f.facing = opp.x > f.x ? 1 : -1;
   }
 
-  for (const f of fighters) control(f, defs[f.side], t, events);
-  for (const f of fighters) physics(f, defs[f.side], events);
-  separate(fighters[0], fighters[1], defs[0], defs[1]);
-  transferCornerPush(fighters, defs);
+  for (const f of fighters) control(state, f, defs[f.side], t, events);
+  for (const f of fighters) physics(state.stage, f, defs[f.side], events);
+  separate(state.stage, fighters, defs);
+  limitSeparation(state.stage, fighters, defs);
+  transferCornerPush(state.stage, fighters, defs);
+  for (const f of fighters) spawnProjectile(state, f, defs[f.side], events);
+  moveProjectiles(state, defs, events);
 
-  // Find both hits first, then apply them, so two attacks on the same tick trade.
-  const found = fighters.map((f) =>
-    findHit(f, fighters[1 - f.side] as FighterState, defs[f.side], defs[1 - f.side] as Fighter),
-  );
+  // Find every hit first, then apply them, so attacks on the same tick trade.
+  const found = fighters.map((f) => findHit(f, other(fighters, f), defs[f.side], other(defs, f)));
+  const shots = state.projectiles.map((p) => findProjectileHit(state, p, defs));
   found.forEach((h, side) => {
+    const att = fighters[side] as FighterState;
     if (h)
       applyHit(
         state,
-        fighters[side] as FighterState,
-        fighters[1 - side] as FighterState,
+        att.side,
+        att.x <= other(fighters, att).x ? 1 : -1,
+        other(fighters, att),
         h.hit,
-        h.index,
         h.where,
         events,
+        () => {
+          att.hitMask |= 1 << h.index;
+          att.connected = true;
+        },
       );
   });
+  shots.forEach((h, i) => {
+    const p = state.projectiles[i] as ProjectileState;
+    if (!h) return;
+    applyHit(
+      state,
+      p.owner,
+      p.dir,
+      fighters[1 - p.owner] as FighterState,
+      h.hit,
+      h.where,
+      events,
+      () => {
+        p.hitsLeft--;
+        p.cooldown = h.rehit;
+      },
+    );
+  });
+  state.projectiles = state.projectiles.filter((p) => p.life > 0 && p.hitsLeft > 0);
 
   for (const f of fighters) advance(f, defs[f.side]);
 
@@ -119,6 +149,10 @@ function def(roster: Roster, f: FighterState): Fighter {
   const d = roster[f.fighterId];
   if (!d) throw new Error(`Fighter not in roster: ${f.fighterId}`);
   return d;
+}
+
+function other<T>(pair: Pair<T>, f: { side: 0 | 1 }): T {
+  return pair[1 - f.side] as T;
 }
 
 /* ---------------- Modes ---------------- */
@@ -146,7 +180,13 @@ function toNeutral(f: FighterState): void {
 
 /* ---------------- Control: turning input into actions ---------------- */
 
-function control(f: FighterState, d: Fighter, t: number, events: GameEvent[]): void {
+function control(
+  state: GameState,
+  f: FighterState,
+  d: Fighter,
+  t: number,
+  events: GameEvent[],
+): void {
   const dir = numpad(f.input.prev, f.facing);
 
   switch (f.mode) {
@@ -154,7 +194,7 @@ function control(f: FighterState, d: Fighter, t: number, events: GameEvent[]): v
     case 'walk':
     case 'crouch':
     case 'dash': {
-      if (tryAttack(f, d, dir, t, false)) return;
+      if (tryAttack(state, f, d, dir, t, false)) return;
       if (isUp(dir)) {
         setMode(f, 'jumpSquat');
         f.jumpDir = dir === 7 ? -1 : dir === 9 ? 1 : 0;
@@ -204,10 +244,10 @@ function control(f: FighterState, d: Fighter, t: number, events: GameEvent[]): v
       }
       return;
     case 'air':
-      if (!f.airAttackUsed) tryAttack(f, d, dir, t, true);
+      if (!f.airAttackUsed) tryAttack(state, f, d, dir, t, true);
       return;
     case 'move':
-      moveControl(f, d, dir, t);
+      moveControl(state, f, d, dir, t);
       return;
     default:
       return;
@@ -220,13 +260,26 @@ const ATTACK_BUTTONS = [
   [Btn.Light, BtnIndex.Light],
 ] as const;
 
-function tryAttack(f: FighterState, d: Fighter, dir: number, t: number, air: boolean): boolean {
+/** A fighter can't throw a second projectile while their first is still out. */
+function allowed(state: GameState, f: FighterState, move: Move): boolean {
+  return !move.projectile || !state.projectiles.some((p) => p.owner === f.side);
+}
+
+function tryAttack(
+  state: GameState,
+  f: FighterState,
+  d: Fighter,
+  dir: number,
+  t: number,
+  air: boolean,
+): boolean {
   for (const [button, index] of ATTACK_BUTTONS) {
     if (!buffered(f.input, index, t)) continue;
     const id = pickMove(d, f, button, dir, air);
     consume(f.input, index);
-    if (id) {
-      startMove(f, d.moves[id] as Move);
+    const move = id ? d.moves[id] : undefined;
+    if (move && allowed(state, f, move)) {
+      startMove(f, move);
       return true;
     }
   }
@@ -249,19 +302,14 @@ export function pickMove(
   }
   if (button === Btn.Special) {
     const h = f.input.history;
-    const pick: MoveId = quarterCircleForward(h)
-      ? 'specialF'
-      : quarterCircleBack(h)
-        ? 'specialB'
-        : isForward(dir) && !isDown(dir) && !isUp(dir)
-          ? 'specialF'
-          : isBack(dir) && !isDown(dir) && !isUp(dir)
-            ? 'specialB'
-            : isUp(dir)
-              ? 'specialU'
-              : isDown(dir)
-                ? 'specialD'
-                : 'specialN';
+    const flat = !isDown(dir) && !isUp(dir);
+    let pick: MoveId = 'specialN';
+    if (quarterCircleForward(h)) pick = 'specialF';
+    else if (quarterCircleBack(h)) pick = 'specialB';
+    else if (isForward(dir) && flat) pick = 'specialF';
+    else if (isBack(dir) && flat) pick = 'specialB';
+    else if (isUp(dir)) pick = 'specialU';
+    else if (isDown(dir)) pick = 'specialD';
     return has(pick) ?? has('specialN');
   }
   if (isDown(dir)) return has(button === Btn.Light ? 'crouchLight' : 'crouchHeavy');
@@ -270,13 +318,10 @@ export function pickMove(
     if (f.mode === 'move' && f.moveId === 'lightB') return has('lightC');
     return isUp(dir) ? (has('lightUp') ?? has('lightA')) : has('lightA');
   }
-  const heavy: MoveId = isForward(dir)
-    ? 'heavyFwd'
-    : isBack(dir)
-      ? 'heavyBack'
-      : isUp(dir)
-        ? 'heavyUp'
-        : 'heavy';
+  let heavy: MoveId = 'heavy';
+  if (isForward(dir)) heavy = 'heavyFwd';
+  else if (isBack(dir)) heavy = 'heavyBack';
+  else if (isUp(dir)) heavy = 'heavyUp';
   return has(heavy) ?? has('heavy');
 }
 
@@ -295,7 +340,7 @@ function startMove(f: FighterState, move: Move): void {
   }
 }
 
-function moveControl(f: FighterState, d: Fighter, dir: number, t: number): void {
+function moveControl(state: GameState, f: FighterState, d: Fighter, dir: number, t: number): void {
   const move = f.moveId ? d.moves[f.moveId] : undefined;
   if (!move) {
     toNeutral(f);
@@ -316,13 +361,12 @@ function moveControl(f: FighterState, d: Fighter, dir: number, t: number): void 
     if (!buffered(f.input, index, t)) continue;
     const id = pickMove(d, f, button, dir, air);
     const next = id ? d.moves[id] : undefined;
-    if (!next) continue;
+    if (!next || !allowed(state, f, next)) continue;
     const chained = move.chain.includes(next.id);
     const special = next.kind === 'special' && move.kind === 'normal' && move.cancelable === true;
     if (chained || special) {
       consume(f.input, index);
       startMove(f, next);
-      f.frame = 0;
       return;
     }
   }
@@ -330,7 +374,7 @@ function moveControl(f: FighterState, d: Fighter, dir: number, t: number): void 
 
 /* ---------------- Physics ---------------- */
 
-function physics(f: FighterState, d: Fighter, events: GameEvent[]): void {
+function physics(stage: Stage, f: FighterState, d: Fighter, events: GameEvent[]): void {
   if (f.slideT > 0) {
     f.x += f.slideVx;
     f.slideT--;
@@ -342,7 +386,7 @@ function physics(f: FighterState, d: Fighter, events: GameEvent[]): void {
     f.vy -= d.gravity + (f.mode === 'launched' ? f.juggle * JUGGLE_GRAVITY : 0);
     if (f.y <= 0) land(f, d, events);
   }
-  clampToStage(f, d);
+  clampToStage(stage, f, d);
 }
 
 function land(f: FighterState, d: Fighter, events: GameEvent[]): void {
@@ -365,15 +409,26 @@ function land(f: FighterState, d: Fighter, events: GameEvent[]): void {
   setMode(f, 'landing', LANDING_TICKS);
 }
 
-function clampToStage(f: FighterState, d: Fighter): number {
+function bounds(stage: Stage, d: Fighter): [number, number] {
   const half = d.width >> 1;
-  const before = f.x;
-  f.x = clamp(f.x, STAGE_LEFT + half, STAGE_RIGHT - (d.width - half));
-  return f.x - before;
+  return [stage.left + half, stage.right - (d.width - half)];
+}
+
+function clampToStage(stage: Stage, f: FighterState, d: Fighter): void {
+  const [lo, hi] = bounds(stage, d);
+  f.x = clamp(f.x, lo, hi);
+}
+
+/** -1 at the left wall, 1 at the right wall, 0 otherwise. */
+function wallSide(stage: Stage, f: FighterState, d: Fighter): -1 | 0 | 1 {
+  const [lo, hi] = bounds(stage, d);
+  if (f.x <= lo) return -1;
+  if (f.x >= hi) return 1;
+  return 0;
 }
 
 /** Fighters can't overlap. Push them apart; if one is against the wall, the other moves. */
-function separate(a: FighterState, b: FighterState, da: Fighter, db: Fighter): void {
+function separate(stage: Stage, [a, b]: Pair<FighterState>, [da, db]: Pair<Fighter>): void {
   for (let pass = 0; pass < 2; pass++) {
     const ra = pushRect(a, da);
     const rb = pushRect(b, db);
@@ -385,42 +440,105 @@ function separate(a: FighterState, b: FighterState, da: Fighter, db: Fighter): v
       const half = overlap >> 1;
       a.x += sign * half;
       b.x -= sign * (overlap - half);
-    } else {
+    } else if (wallSide(stage, a, da) !== 0) {
       // Second pass: one was stopped by a wall, so the other takes the rest.
-      if (atWall(a, da)) b.x -= sign * overlap;
-      else a.x += sign * overlap;
+      b.x -= sign * overlap;
+    } else {
+      a.x += sign * overlap;
     }
-    clampToStage(a, da);
-    clampToStage(b, db);
+    clampToStage(stage, a, da);
+    clampToStage(stage, b, db);
   }
 }
 
-/** -1 at the left wall, 1 at the right wall, 0 otherwise. */
-function wallSide(f: FighterState, d: Fighter): -1 | 0 | 1 {
-  const half = d.width >> 1;
-  if (f.x <= STAGE_LEFT + half) return -1;
-  if (f.x >= STAGE_RIGHT - (d.width - half)) return 1;
-  return 0;
+/**
+ * The camera shows 640 px, so fighters can't walk further apart than that. Whoever is moving
+ * away gets held back; if both are, each gives up half.
+ */
+function limitSeparation(stage: Stage, [a, b]: Pair<FighterState>, [da, db]: Pair<Fighter>): void {
+  const gap = Math.abs(a.x - b.x);
+  if (gap <= MAX_SEPARATION) return;
+  const excess = gap - MAX_SEPARATION;
+  const aLeft = a.x < b.x;
+  const aAway = aLeft ? a.vx + a.slideVx < 0 : a.vx + a.slideVx > 0;
+  const bAway = aLeft ? b.vx + b.slideVx > 0 : b.vx + b.slideVx < 0;
+  const aShare = aAway && bAway ? excess >> 1 : aAway ? excess : bAway ? 0 : excess >> 1;
+  const toward = aLeft ? 1 : -1;
+  a.x += toward * aShare;
+  b.x -= toward * (excess - aShare);
+  clampToStage(stage, a, da);
+  clampToStage(stage, b, db);
 }
 
-const atWall = (f: FighterState, d: Fighter): boolean => wallSide(f, d) !== 0;
-
 /** A fighter pushed into the wall can't slide further, so the attacker slides back instead. */
-function transferCornerPush(
-  fighters: [FighterState, FighterState],
-  defs: readonly [Fighter, Fighter],
-): void {
+function transferCornerPush(stage: Stage, fighters: Pair<FighterState>, defs: Pair<Fighter>): void {
   for (const f of fighters) {
     if (f.slideT <= 0) continue;
-    const wall = wallSide(f, defs[f.side]);
+    const wall = wallSide(stage, f, defs[f.side]);
     if (wall === 0 || Math.sign(f.slideVx) !== wall) continue;
-    const other = fighters[1 - f.side] as FighterState;
-    if (other.y === 0 && other.slideT === 0) {
-      other.slideVx = -f.slideVx;
-      other.slideT = f.slideT;
+    const opp = other(fighters, f);
+    if (opp.y === 0 && opp.slideT === 0) {
+      opp.slideVx = -f.slideVx;
+      opp.slideT = f.slideT;
     }
     f.slideT = 0;
     f.slideVx = 0;
+  }
+}
+
+/* ---------------- Projectiles ---------------- */
+
+function spawnProjectile(state: GameState, f: FighterState, d: Fighter, events: GameEvent[]): void {
+  if (f.mode !== 'move' || !f.moveId) return;
+  const move = d.moves[f.moveId];
+  const p = move?.projectile;
+  if (!move || !p || f.frame !== p.atFrame || f.moveT !== move.frameStarts[p.atFrame]) return;
+  state.projectiles.push({
+    id: state.nextId++,
+    owner: f.side,
+    moveId: move.id,
+    dir: f.facing,
+    x: f.x + p.offset[0] * f.facing,
+    y: f.y + p.offset[1],
+    vx: p.speed[0] * f.facing,
+    vy: p.speed[1],
+    t: 0,
+    life: p.life,
+    hitsLeft: p.hits,
+    cooldown: 0,
+  });
+  events.push({ type: 'projectile', owner: f.side });
+}
+
+/** The projectile's box in the world, mirrored by its direction of travel. */
+export function projectileRect(p: ProjectileState, box: Box): Rect {
+  const [bx, by, bw, bh] = box;
+  const l = p.dir === 1 ? p.x + bx : p.x - bx - bw;
+  return { l, r: l + bw, b: p.y + by, t: p.y + by + bh };
+}
+
+function moveProjectiles(state: GameState, roster: Pair<Fighter>, events: GameEvent[]): void {
+  for (const p of state.projectiles) {
+    const accel = roster[p.owner].moves[p.moveId]?.projectile?.accel;
+    p.x += p.vx;
+    p.y += p.vy;
+    if (accel) {
+      p.vx += accel[0] * p.dir;
+      p.vy += accel[1];
+    }
+    p.t++;
+    p.life--;
+    if (p.cooldown > 0) p.cooldown--;
+    if (p.x < state.stage.left || p.x > state.stage.right || p.y < 0) p.life = 0;
+  }
+  // Two opposing projectiles that touch cancel each other out.
+  const [a, b] = [0, 1].map((o) => state.projectiles.find((p) => p.owner === o && p.life > 0));
+  const boxA = a && roster[a.owner].moves[a.moveId]?.projectile?.box;
+  const boxB = b && roster[b.owner].moves[b.moveId]?.projectile?.box;
+  if (a && b && boxA && boxB && overlaps(projectileRect(a, boxA), projectileRect(b, boxB))) {
+    a.life = 0;
+    b.life = 0;
+    events.push({ type: 'clash', x: (a.x + b.x) >> 1, y: (a.y + b.y) >> 1 });
   }
 }
 
@@ -442,6 +560,25 @@ function invulnerable(f: FighterState, d: Fighter): boolean {
   return false;
 }
 
+/** Everywhere the fighter can be hit: the body, plus any extra box from the current frame. */
+function hurtRects(f: FighterState, d: Fighter): Rect[] {
+  const rects = [hurtRect(f, d)];
+  if (f.mode === 'move' && f.moveId) {
+    const extra = d.moves[f.moveId]?.hurt[f.frame];
+    if (extra) rects.push(hitRect(f, extra));
+  }
+  return rects;
+}
+
+function intersection(a: Rect, b: Rect): Rect {
+  return {
+    l: Math.max(a.l, b.l),
+    r: Math.min(a.r, b.r),
+    b: Math.max(a.b, b.b),
+    t: Math.min(a.t, b.t),
+  };
+}
+
 function findHit(
   att: FighterState,
   target: FighterState,
@@ -451,23 +588,31 @@ function findHit(
   if (att.mode !== 'move' || !att.moveId) return null;
   const move = da.moves[att.moveId];
   if (!move || invulnerable(target, dt)) return null;
-  const body = hurtRect(target, dt);
+  const bodies = hurtRects(target, dt);
   for (let i = 0; i < move.hits.length; i++) {
     const hit = move.hits[i] as Hit;
     if (att.hitMask & (1 << i)) continue;
     if (att.frame < hit.frames[0] || att.frame > hit.frames[1]) continue;
     const box = hitRect(att, hit.box);
-    if (overlaps(box, body)) {
-      const where = {
-        l: Math.max(box.l, body.l),
-        r: Math.min(box.r, body.r),
-        b: Math.max(box.b, body.b),
-        t: Math.min(box.t, body.t),
-      };
-      return { hit, index: i, where };
-    }
+    const body = bodies.find((r) => overlaps(box, r));
+    if (body) return { hit, index: i, where: intersection(box, body) };
   }
   return null;
+}
+
+function findProjectileHit(
+  state: GameState,
+  p: ProjectileState,
+  defs: Pair<Fighter>,
+): { hit: Hit; rehit: number; where: Rect } | null {
+  if (p.life <= 0 || p.hitsLeft <= 0 || p.cooldown > 0) return null;
+  const proj = defs[p.owner].moves[p.moveId]?.projectile;
+  const target = state.fighters[1 - p.owner] as FighterState;
+  const dt = defs[target.side];
+  if (!proj || invulnerable(target, dt)) return null;
+  const box = projectileRect(p, proj.box);
+  const body = hurtRects(target, dt).find((r) => overlaps(box, r));
+  return body ? { hit: proj.hit, rehit: proj.rehit, where: intersection(box, body) } : null;
 }
 
 function guardOk(guard: Guard, crouching: boolean): boolean {
@@ -479,26 +624,29 @@ function guardOk(guard: Guard, crouching: boolean): boolean {
 
 const CAN_BLOCK: ReadonlySet<Mode> = new Set(['idle', 'walk', 'crouch', 'blockstun']);
 
+/**
+ * Applies one hit to `tgt`. `away` is the direction the target gets pushed (1 = right).
+ * `onContact` lets the source (a move or a projectile) record that it connected.
+ */
 function applyHit(
   state: GameState,
-  att: FighterState,
+  attacker: 0 | 1,
+  away: 1 | -1,
   tgt: FighterState,
   hit: Hit,
-  index: number,
   where: Rect,
   events: GameEvent[],
+  onContact: () => void,
 ): void {
-  att.hitMask |= 1 << index;
-  att.connected = true;
-  const away = att.x <= tgt.x ? 1 : -1;
+  onContact();
   const x = (where.l + where.r) >> 1;
   const y = (where.b + where.t) >> 1;
   state.hitstop = Math.max(state.hitstop, hit.hitstop);
 
   const mask = tgt.input.prev;
-  const holdingAway =
-    (mask & (away === 1 ? Btn.Right : Btn.Left)) !== 0 &&
-    (mask & (away === 1 ? Btn.Left : Btn.Right)) === 0;
+  const awayBtn = away === 1 ? Btn.Right : Btn.Left;
+  const towardBtn = away === 1 ? Btn.Left : Btn.Right;
+  const holdingAway = (mask & awayBtn) !== 0 && (mask & towardBtn) === 0;
   const down = (mask & Btn.Down) !== 0;
   const grounded = tgt.y === 0;
 
@@ -507,7 +655,7 @@ function applyHit(
     tgt.crouching = down;
     tgt.vx = 0;
     slide(tgt, hit.push, away);
-    events.push({ type: 'block', attacker: att.side, x, y });
+    events.push({ type: 'block', attacker, x, y });
     return;
   }
 
@@ -516,10 +664,10 @@ function applyHit(
   tgt.health = Math.max(0, tgt.health - damage);
   tgt.comboTaken++;
   tgt.moveId = null;
-  events.push({ type: 'hit', attacker: att.side, damage, combo: tgt.comboTaken, x, y });
+  events.push({ type: 'hit', attacker, damage, combo: tgt.comboTaken, x, y });
 
-  const launch =
-    hit.launch ?? (hit.knockdown || !grounded || tgt.health === 0 ? AIR_HIT_LAUNCH : null);
+  const knock = hit.knockdown === true || !grounded || tgt.health === 0;
+  const launch = hit.launch ?? (knock ? AIR_HIT_LAUNCH : null);
   if (launch) {
     setMode(tgt, 'launched');
     tgt.crouching = false;
@@ -536,7 +684,7 @@ function applyHit(
 }
 
 function slide(f: FighterState, push: number, away: number): void {
-  f.slideVx = Math.trunc(push / 8) * away;
+  f.slideVx = Math.trunc(push / SLIDE_TICKS) * away;
   f.slideT = SLIDE_TICKS;
 }
 
@@ -570,11 +718,13 @@ function advance(f: FighterState, d: Fighter): void {
   }
 }
 
-function resetFighters(state: GameState, defs: readonly [Fighter, Fighter]): void {
+function resetFighters(state: GameState, defs: Pair<Fighter>): void {
+  const centre = stageCentre(state);
   state.fighters = state.fighters.map((f) => {
-    const fresh = createFighterState(f.side, defs[f.side]);
+    const fresh = createFighterState(f.side, defs[f.side], centre);
     fresh.input = f.input;
     return fresh;
   }) as [FighterState, FighterState];
+  state.projectiles = [];
   state.hitstop = 0;
 }

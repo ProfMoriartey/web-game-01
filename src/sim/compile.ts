@@ -1,10 +1,32 @@
 import { px } from './math/fixed';
-import type { Box, Fighter, FighterDef, Hit, Move, MoveId } from './types';
+import type {
+  Box,
+  Fighter,
+  FighterDef,
+  Hit,
+  HitDef,
+  Move,
+  MoveId,
+  Projectile,
+  SheetDef,
+} from './types';
 
 const boxPx = (b: Box): Box => [px(b[0]), px(b[1]), px(b[2]), px(b[3])];
 
-/** Turns a data file (pixels, decimals) into simulation data (fixed-point integers). */
-export function compileFighter(def: FighterDef): Fighter {
+function compileHit(h: HitDef): Hit {
+  return {
+    ...h,
+    box: boxPx(h.box),
+    push: px(h.push),
+    launch: h.launch ? [px(h.launch[0]), px(h.launch[1])] : null,
+  };
+}
+
+/**
+ * Turns a data file (pixels, decimals) into simulation data (fixed-point integers).
+ * The sprite sheet, if given, adds per-frame hurtboxes to moves.
+ */
+export function compileFighter(def: FighterDef, sheet?: SheetDef): Fighter {
   const moves: Partial<Record<MoveId, Move>> = {};
   for (const [id, m] of Object.entries(def.moves) as [
     MoveId,
@@ -16,16 +38,35 @@ export function compileFighter(def: FighterDef): Fighter {
       frameStarts.push(t);
       t += d;
     }
-    const hits: Hit[] = m.hits.map((h) => ({
-      ...h,
-      box: boxPx(h.box),
-      push: px(h.push),
-      launch: h.launch ? [px(h.launch[0]), px(h.launch[1])] : null,
-    }));
+    const anim = m.anim ?? id;
+    const frames = sheet?.anims[anim]?.frames ?? [];
+    const hurt = m.durations.map((_, i) => {
+      const b = frames[i]?.hurt;
+      return b ? boxPx(b) : null;
+    });
+    const p = m.projectile;
+    const projectile: Projectile | null = p
+      ? {
+          atFrame: p.atFrame,
+          life: p.life,
+          offset: [px(p.offset[0]), px(p.offset[1])],
+          speed: [px(p.speed[0]), px(p.speed[1])],
+          accel: [px(p.accel?.[0] ?? 0), px(p.accel?.[1] ?? 0)],
+          box: boxPx(p.box),
+          hits: p.hits ?? 1,
+          rehit: p.rehit ?? 0,
+          anim: p.anim ?? `${id}_projectile`,
+          hit: compileHit({ ...p.hit, frames: [0, 0], box: [0, 0, 0, 0] }),
+        }
+      : null;
+    const { projectile: _p, anim: _a, ...rest } = m;
     moves[id] = {
-      ...m,
+      ...rest,
       id,
-      hits,
+      anim,
+      hurt,
+      projectile,
+      hits: m.hits.map(compileHit),
       motion: (m.motion ?? []).map(([f, vx, vy]) => [f, px(vx), px(vy)]),
       chain: m.chain ?? [],
       frameStarts,

@@ -6,9 +6,10 @@ Every art piece in the game has an entry here: a unique name, where it is used, 
 
 1. Copy the whole prompt of the piece you need.
 2. For characters, also attach 2–3 screenshots of that character from the 2011 anime as reference images. That keeps the look exact.
-3. Generate a few times and keep the most faithful result.
-4. Clean it up as described in `PLAN.md` section 7: remove the magenta background, then downscale with nearest-neighbour until the character's standing height matches the size table below, and fix stray pixels.
-5. Save it under the piece's name (for example `gon_idle.png`) in `art/raw/`, and change its status below to **done**.
+3. Run it a few times and keep the most faithful result.
+4. Save it under the piece's name (for example `gon_idle.png`) in `art/raw/`.
+5. Turn it into game frames with the command from the **Strips to animations** table below, then pack: `npm run sprites:pack -- gon`. The full workflow is in `art/README.md`.
+6. Change its status below to **done**.
 
 ## Shared rules (already written into every prompt)
 
@@ -33,6 +34,52 @@ Every fighter is downscaled to their own height from `PLAN.md` section 5.7, so t
 
 Prompts mention each character's build so the image model draws the right proportions; the exact pixel height is set when downscaling.
 
+## Strips to animations
+
+Each strip becomes one or more game animations. `npm run sprites:slice -- art/raw/<strip>.png <fighter> <anim> --frames <strip frames> [--range A-B] [...]` cuts it. When a move gets a different number of frames than its timing has, open the editor and press **Match sprite frames**, then tune the timing.
+
+| Strip | Strip frames | Game animation | Slice options |
+| --- | --- | --- | --- |
+| gon_idle | 6 | idle | `--fps 6 --loop` |
+| gon_walk | 8 | walk | `--fps 10 --loop` |
+| gon_dash | 6 | dash | `--fps 14 --loop` |
+| gon_jump | 5 | jump | `--range 1-4` |
+| gon_jump | 5 | backdash | `--range 2-4` |
+| gon_crouch | 3 | crouch | `--range 3-3` |
+| gon_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| gon_hit | 4 | hit | `--range 1-2` |
+| gon_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| gon_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| gon_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| gon_heavy_forward | 6 | heavyFwd | |
+| gon_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| gon_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| gon_jajanken_rock | 10 | specialF | |
+| gon_rising_rock | 6 | specialU | |
+| gon_jajanken_paper | 12 | specialN / specialN_projectile | `--range 1-8` / `--range 9-12 --projectile --fps 12 --loop` |
+| gon_win | 6 | win | `--fps 6 --loop` |
+| killua_idle | 6 | idle | `--fps 6 --loop` |
+| killua_walk | 8 | walk | `--fps 10 --loop` |
+| killua_dash | 6 | dash | `--fps 14 --loop` |
+| killua_jump | 5 | jump | `--range 1-4` |
+| killua_jump | 5 | backdash | `--range 2-4` |
+| killua_crouch | 3 | crouch | `--range 3-3` |
+| killua_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| killua_hit | 4 | hit | `--range 1-2` |
+| killua_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| killua_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| killua_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| killua_heavy_forward | 6 | heavyFwd | |
+| killua_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| killua_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| killua_lightning_dash | 6 | specialF | |
+| killua_thunder_rise | 6 | specialU | |
+| killua_yoyo | 8 | specialN | `--range 1-5` |
+| killua_yoyo_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| killua_win | 6 | win | `--fps 6 --loop` |
+
+`gon_jajanken_scissors`, `killua_thunderbolt` and `killua_godspeed` are for moves added in later milestones.
+
 ## Status
 
 | Name | Used for | Milestone | Status |
@@ -49,7 +96,11 @@ Prompts mention each character's build so the image model draws the right propor
 | gon_light_combo | Gon light punches and kick | M2 | todo |
 | gon_heavy | Gon heavy attacks | M2 | todo |
 | gon_jajanken_rock | Gon special: Rock | M2 | todo |
-| gon_jajanken_scissors | Gon special: Scissors | M2 | todo |
+| gon_jajanken_scissors | Gon special: Scissors (later move) | M6 | todo |
+| gon_heavy_forward | Gon forward heavy (stepping punch) | M2 | todo |
+| gon_crouch_attacks | Gon crouching jab and sweep | M2 | todo |
+| gon_air_attacks | Gon air knee and air hammer | M2 | todo |
+| gon_rising_rock | Gon special: Rising Rock (anti-air) | M2 | todo |
 | gon_jajanken_paper | Gon special: Paper | M2 | todo |
 | gon_win | Gon victory pose | M3 | todo |
 | gon_portrait | Gon character select portrait | M3 | todo |
@@ -66,8 +117,14 @@ Prompts mention each character's build so the image model draws the right propor
 | killua_knockdown | Killua knockdown and get-up | M2 | todo |
 | killua_light_combo | Killua light attacks | M2 | todo |
 | killua_heavy | Killua heavy attacks | M2 | todo |
-| killua_thunderbolt | Killua special: Thunderbolt | M2 | todo |
-| killua_yoyo | Killua special: yo-yo strike | M2 | todo |
+| killua_thunderbolt | Killua special: Thunderbolt (later move) | M6 | todo |
+| killua_yoyo | Killua special: yo-yo throw (body) | M2 | todo |
+| killua_yoyo_projectile | Killua yo-yo in flight | M2 | todo |
+| killua_heavy_forward | Killua forward heavy (lunging claw) | M2 | todo |
+| killua_crouch_attacks | Killua crouching claw and sweep | M2 | todo |
+| killua_air_attacks | Killua air claw and axe kick | M2 | todo |
+| killua_lightning_dash | Killua special: Lightning Dash | M2 | todo |
+| killua_thunder_rise | Killua special: Thunder Rise (anti-air) | M2 | todo |
 | killua_godspeed | Killua Godspeed state and dash | M4 | todo |
 | killua_win | Killua victory pose | M3 | todo |
 | killua_portrait | Killua character select portrait | M3 | todo |
@@ -149,6 +206,26 @@ Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter an
 ### gon_jajanken_paper
 ```
 Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design, performing Jajanken Paper. 8 frames in one horizontal row: open palm pulled back, aura gathering in the palm, then thrusting the palm forward and releasing a glowing yellow Nen ball. On the far right of the row, separately, 4 frames of the yellow aura ball projectile flying right. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_heavy_forward
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 6 frames in one horizontal row: a stepping lunge forward with a straight right punch, body leaning in, back foot sliding forward. Side view facing right, motion lines on the fist. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_crouch_attacks
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 9 frames in one horizontal row: a quick low punch while crouching (4 frames), then a low spinning leg sweep along the floor (5 frames). Side view facing right, dust at the sweeping foot. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_air_attacks
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 8 frames in one horizontal row, all in mid-air: a jumping knee strike (4 frames), then a two-handed overhead hammer blow swinging downward (4 frames). Side view facing right, motion lines. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_rising_rock
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 6 frames in one horizontal row: crouching low, then an explosive jumping uppercut straight up with a fist glowing with golden-yellow Nen aura, then starting to fall. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
 ```
 
 ### gon_win
@@ -238,6 +315,36 @@ Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter
 ### killua_yoyo
 ```
 Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design, throwing his heavy steel yo-yos. 8 frames in one horizontal row: winding back, flinging a yo-yo forward on its string far to the right, the yo-yo at full extension, pulling it back. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_heavy_forward
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 6 frames in one horizontal row: a sudden lunge forward with a clawed hand thrust, fingers sharpened into claws, low assassin posture. Side view facing right, sharp white motion streaks. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_crouch_attacks
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 9 frames in one horizontal row: a fast low claw swipe while crouching (4 frames), then a low sweeping kick along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_air_attacks
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 8 frames in one horizontal row, all in mid-air: a downward claw swipe (4 frames), then a falling axe kick with the heel coming down (4 frames). Side view facing right, motion lines. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_lightning_dash
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 6 frames in one horizontal row: crouching with blue-white electricity sparking on his body, then a blur-fast dash forward with a claw strike, electric afterimages trailing behind him. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_thunder_rise
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 6 frames in one horizontal row: crouching, then leaping straight up with an upward palm strike wrapped in crackling blue-white lightning, then starting to fall. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_yoyo_projectile
+```
+Pixel art sprite animation strip of one of Killua Zoldyck's heavy steel yo-yos from the 2011 Hunter x Hunter anime, exactly matching the anime design, spinning in flight. 4 frames in one horizontal row, the yo-yo seen from the side rotating a quarter turn each frame, a short taut string trailing to the left. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
 ```
 
 ### killua_godspeed

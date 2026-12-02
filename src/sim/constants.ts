@@ -1,9 +1,14 @@
 import { px } from './math/fixed';
 
-/** Stage edges in fixed-point (the 640 px screen with a 16 px margin). Scrolling stages come later. */
-export const STAGE_LEFT = px(16);
-export const STAGE_RIGHT = px(624);
-export const START_X: [number, number] = [px(240), px(400)];
+/** Default fighting width in pixels when a stage doesn't set one. */
+export const DEFAULT_STAGE_WIDTH = 608;
+/** Fighters start this far from the stage centre, each side. */
+export const START_OFFSET = px(80);
+/**
+ * Fighters can't be further apart than this, so both always fit on the 640 px screen
+ * with a margin for their bodies.
+ */
+export const MAX_SEPARATION = px(560);
 
 export const JUMP_SQUAT_TICKS = 4;
 export const LANDING_TICKS = 3;

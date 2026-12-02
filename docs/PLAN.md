@@ -56,7 +56,8 @@ Reference values to start tuning from:
 | Online | WebRTC data channels via PeerJS; public STUN, TURN later | Peer-to-peer, no game server needed |
 | Tests | Vitest | Determinism, frame data and input buffer tests |
 | Lint and format | ESLint + Prettier | Consistent code |
-| Art tools | An image model (prompts in `ART_PROMPTS.md`), Aseprite for clean-up, free-tex-packer for atlases | See section 7 |
+| Art tools | An image model (prompts in `ART_PROMPTS.md`), our own slice and pack scripts (`scripts/`), Aseprite for touch-ups | See section 7 |
+| Data | Fighters and sprite sheets as JSON in `src/data/`, validated on load | Editable by the in-browser editor |
 | Hosting (private) | `npm run preview` locally, or a private static host later | The game is a static site |
 
 No game framework (Phaser, Pixi and so on). Their physics and timing are not deterministic, and a fighter needs full control over every tick.
@@ -251,12 +252,20 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [x] Determinism test: the same inputs for 10,000 ticks give the same hash
 - **Done when:** two coloured boxes can walk, jump, block and hit each other locally.
 
-### M2: First playable (Gon vs Killua)
-- [ ] Sprite atlas loader and frame table format
-- [ ] In-browser frame and hitbox editor (dev only)
-- [ ] Gon and Killua full move lists from section 5.2 (art from `ART_PROMPTS.md`)
-- [ ] Heavens Arena stage
-- [ ] Training mode: infinite health and aura, hitbox display, frame data readout
+### M2: First playable (Gon vs Killua) (code done, waiting on art)
+- [x] Sprite atlas loader and frame table format (`src/data/sprites/<id>.json` + `public/sprites/<id>.png`)
+- [x] Animation playback tied to fighter states and move frames
+- [x] Per-frame hurtboxes (an outstretched limb can be hit)
+- [x] Projectiles (Gon's Jajanken Paper, Killua's returning yo-yo), one at a time, clashes
+- [x] Wider stages with a camera that follows the fighters; fighters can't walk off-screen apart
+- [x] Placeholder Heavens Arena stage (drawn in code until the art exists)
+- [x] Training mode: health refill, damage, combo count, frame advantage
+- [x] Crisp pixel font for all game text
+- [x] Fighter data in JSON, checked by a validator on load
+- [x] Art tools: placeholder sprite script, strip slicer (magenta removal, scaling, ground line), atlas packer that swaps art in one animation at a time
+- [x] In-browser frame and hitbox editor (dev only), saving into the JSON files
+- [ ] Real Gon and Killua sprites from `ART_PROMPTS.md`
+- [ ] Real Heavens Arena background art
 - **Done when:** Gon vs Killua is playable on one keyboard with real sprites.
 
 ### M3: Feel and match flow
@@ -297,7 +306,9 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 2. **Make it:** paste the prompt into an image model. Character frames come out large, side view, on a flat magenta (#FF00FF) background.
 3. **Clean it:** in Aseprite, downscale with nearest-neighbour to the target size, remove the background, fix stray pixels, lock to the character's palette.
 4. **Pack it:** free-tex-packer packs the frames into `public/sprites/<fighter>.png` plus a JSON frame table.
-5. **Wire it:** set anchors and hitboxes in the in-browser editor; it saves into the fighter's data file.
+5. **Wire it:** set anchors and hitboxes in the in-browser editor (`/editor.html`); it saves into the fighter's data file.
+
+The exact commands are in `art/README.md`. Steps 3–4 are done by `npm run sprites:slice` (removes the magenta background, scales the fighter to their height, sets the ground line) and `npm run sprites:pack` (builds the atlas; animations without new art keep their placeholder frames). Aseprite is only needed for touch-ups.
 6. **Track it:** mark the piece as done in `ART_PROMPTS.md`.
 
 Targets: each fighter's height and width from section 5.7, a 24-colour palette per fighter, side view facing right (the engine mirrors for the left side). All fighters are drawn at the same pixel scale, so size differences between them stay true to the anime.

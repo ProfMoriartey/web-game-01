@@ -1,5 +1,5 @@
 /**
- * Seeded 32-bit random number generator (mulberry32). The seed lives in game state, so a
+ * Seeded 32-bit random numbers (mulberry32). The seed lives in game state, so a
  * rollback restores it too and both players draw the same numbers.
  */
 export function nextRandom(seed: number): { seed: number; value: number } {

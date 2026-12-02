@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { hurtRect } from '../src/sim/boxes';
 import { compileFighter, frameAt, frameData } from '../src/sim/compile';
-import { KO_RESET_TICKS, STAGE_LEFT } from '../src/sim/constants';
+import { KO_RESET_TICKS } from '../src/sim/constants';
 import { Btn } from '../src/sim/input';
 import { px } from '../src/sim/math/fixed';
-import { gon } from '../src/data/fighters/gon';
+import { FIGHTER_DEFS } from '../src/data/fighters';
 import { match, play, roster, run, tap } from './helpers';
 
 const { Left, Right, Up, Down, Light, Heavy, Special } = Btn;
 
 describe('fighter data', () => {
   it('compiles sizes to fixed-point', () => {
-    const g = compileFighter(gon);
+    const g = compileFighter(FIGHTER_DEFS.gon!);
     expect(g.height).toBe(px(50));
     expect(g.width).toBe(px(12));
   });
@@ -110,7 +110,7 @@ describe('collision', () => {
   it('fighters stay inside the stage', () => {
     const s = match();
     run(s, 400, Left);
-    expect(s.fighters[0].x).toBe(STAGE_LEFT + (px(12) >> 1));
+    expect(s.fighters[0].x).toBe(s.stage.left + (px(12) >> 1));
   });
 });
 

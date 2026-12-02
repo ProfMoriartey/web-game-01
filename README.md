@@ -31,8 +31,13 @@ npm run build      # type-check and build into dist/
 | Grab / Hatsu / Max Hatsu (later milestones) | F / G / H                 | U / I / O  |
 | Dash / backdash                             | Double-tap forward / back | Same       |
 
-Gamepads work too (1st pad is player 1). In the dev build, <kbd>`</kbd> toggles debug (boxes, states, frame data, FPS) and <kbd>0</kbd> resets the match.
+Gamepads work too (1st pad is player 1). <kbd>9</kbd> toggles training mode (health refills, damage, combo and frame advantage readout). In the dev build, <kbd>`</kbd> toggles debug (boxes, states, frame data, FPS) and <kbd>0</kbd> resets the match.
+
+### Tools (dev only)
+
+- **Frame and hitbox editor:** run `npm run dev`, open `http://localhost:5173/editor.html`. Step through any animation, drag out hitboxes and hurtboxes, set frame timing, damage and stun, and save straight into `src/data/`.
+- **Art pipeline:** `npm run sprites:slice`, `npm run sprites:pack`, `npm run sprites:placeholder`. See `art/README.md`.
 
 ## Status
 
-M1 (engine core) done: two box fighters, Gon and Killua, are playable locally. Next: M2, first playable with real sprites.
+M2 code done: Gon vs Killua with placeholder sprites, projectiles, a scrolling Heavens Arena, training mode and the editor. Waiting on real art; next code milestone is M3 (feel and match flow).

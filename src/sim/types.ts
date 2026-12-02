@@ -46,8 +46,32 @@ export interface HitDef {
   launch?: [number, number];
 }
 
+/** A thrown attack that travels on its own (Jajanken Paper, yo-yo). */
+export interface ProjectileDef {
+  /** Animation frame of the move on which it appears. */
+  atFrame: number;
+  /** Spawn point relative to the fighter: [forward, up] in pixels. */
+  offset: [number, number];
+  /** [forward, up] pixels per tick. */
+  speed: [number, number];
+  /** Added to the speed every tick: a negative forward value slows it and brings it back (yo-yo). */
+  accel?: [number, number];
+  /** Ticks before it disappears. */
+  life: number;
+  box: Box;
+  /** How many times it can hit before it disappears (default 1). */
+  hits?: number;
+  /** Ticks between hits for multi-hit projectiles. */
+  rehit?: number;
+  /** Sprite animation name (defaults to `<moveId>_projectile`). */
+  anim?: string;
+  hit: Omit<HitDef, 'frames' | 'box'>;
+}
+
 export interface MoveDef {
   name: string;
+  /** Sprite animation name; defaults to the move id. Animation frame i = move frame i. */
+  anim?: string;
   kind: MoveKind;
   stance: Stance;
   /** Ticks each animation frame lasts. */
@@ -63,6 +87,7 @@ export interface MoveDef {
   invuln?: [number, number];
   /** Recovery ticks if an air move lands before it ends. */
   landLag?: number;
+  projectile?: ProjectileDef;
 }
 
 export interface FighterDef {
@@ -93,9 +118,27 @@ export interface Hit extends Omit<HitDef, 'box' | 'push' | 'launch'> {
   launch: [number, number] | null;
 }
 
-export interface Move extends Omit<MoveDef, 'hits' | 'motion' | 'chain'> {
+export interface Projectile extends Omit<
+  ProjectileDef,
+  'offset' | 'speed' | 'accel' | 'box' | 'hit'
+> {
+  offset: [number, number];
+  speed: [number, number];
+  accel: [number, number];
+  box: Box;
+  hits: number;
+  rehit: number;
+  anim: string;
+  hit: Hit;
+}
+
+export interface Move extends Omit<MoveDef, 'hits' | 'motion' | 'chain' | 'projectile' | 'anim'> {
   id: MoveId;
+  anim: string;
   hits: Hit[];
+  /** Extra hurtbox per animation frame (a stretched arm can be hit), from the sprite sheet. */
+  hurt: (Box | null)[];
+  projectile: Projectile | null;
   motion: [number, number, number][];
   chain: MoveId[];
   /** Tick each animation frame starts at. */
@@ -120,7 +163,55 @@ export interface Fighter {
   moves: Partial<Record<MoveId, Move>>;
 }
 
+/* ---------- Sprite sheets (written by the packer and the editor) ---------- */
+
+export interface FrameDef {
+  /** Where the frame sits in the atlas image. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** The fighter's feet (body centre, ground line) inside the frame. */
+  ax: number;
+  ay: number;
+  /** Extra hurtbox for this frame, relative to the fighter like a hitbox. */
+  hurt?: Box;
+}
+
+export interface AnimDef {
+  /** Playback speed for looping animations (moves use their own durations). */
+  fps?: number;
+  loop?: boolean;
+  frames: FrameDef[];
+}
+
+export interface SheetDef {
+  /** Atlas image path under public/. */
+  image: string;
+  /** True for script-drawn stand-in art; real art sheets are never overwritten by the placeholder script. */
+  placeholder?: boolean;
+  anims: Record<string, AnimDef>;
+}
+
 /* ---------- Game state (plain integers and strings only) ---------- */
+
+export interface ProjectileState {
+  id: number;
+  owner: 0 | 1;
+  moveId: MoveId;
+  /** Facing of the thrower: sets which way it hits and how its box is mirrored. */
+  dir: 1 | -1;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  /** Ticks alive so far, and ticks left. */
+  t: number;
+  life: number;
+  hitsLeft: number;
+  /** Ticks until it may hit again. */
+  cooldown: number;
+}
 
 export type Mode =
   | 'idle'
@@ -172,6 +263,10 @@ export interface FighterState {
 
 export interface GameState {
   tick: number;
+  /** Fighting area edges in fixed-point. */
+  stage: { left: number; right: number };
+  projectiles: ProjectileState[];
+  nextId: number;
   /** Counts only ticks outside hitstop; input timing uses this. */
   simTick: number;
   seed: number;
@@ -185,4 +280,6 @@ export type GameEvent =
   | { type: 'ko'; loser: 0 | 1 }
   | { type: 'jump'; side: 0 | 1 }
   | { type: 'land'; side: 0 | 1 }
+  | { type: 'projectile'; owner: 0 | 1 }
+  | { type: 'clash'; x: number; y: number }
   | { type: 'reset' };

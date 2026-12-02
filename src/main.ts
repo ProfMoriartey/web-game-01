@@ -15,6 +15,7 @@ let showDebug = import.meta.env.DEV;
 window.addEventListener('keydown', (event) => {
   if (event.code === 'Backquote') showDebug = !showDebug;
   if (event.code === 'Digit0') scene.reset();
+  if (event.code === 'Digit9') scene.toggleTraining();
 });
 
 const loop = new GameLoop({

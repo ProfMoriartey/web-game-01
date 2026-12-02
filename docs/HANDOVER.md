@@ -4,18 +4,17 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M1 done. Gon and Killua are playable as coloured boxes on one keyboard: walk, dash, backdash, jump, crouch, block high/low, light chains, heavies, launcher, sweep, specials, knockdown and get-up.
-- **Current milestone:** M2, first playable with real sprites (see `PLAN.md` section 6)
+- **Phase:** M2 code done. Gon vs Killua plays with script-drawn placeholder sprites on a scrolling placeholder Heavens Arena, with projectiles, per-frame hurtboxes, training mode and a frame/hitbox editor. Only the real art is missing.
+- **Current milestone:** M2 art (owner) in parallel with M3 code, feel and match flow (see `PLAN.md` section 6)
 - **Last updated:** 2026-12-02
 
 ## Next steps
 
-1. Art (blocking M2): make `gon_ref_sheet` and `killua_ref_sheet`, then the rest of the M2 rows in `ART_PROMPTS.md`. Put results in `art/raw/`.
-2. M2: sprite atlas loader and frame table format (`[x, y, w, h, anchorX, anchorY, hurtbox]`), drawing fighters from atlases.
-3. M2: in-browser frame and hitbox editor (dev only) that writes back into the fighter data files.
-4. M2: per-frame hurtbox extensions (stretched limbs), animation playback tied to move frames.
-5. M2: Heavens Arena stage, training mode (infinite health, frame data readout).
-6. Until the art arrives, M2 code can be built and tested against placeholder sprite sheets.
+1. Art (owner): make the M2 strips in `ART_PROMPTS.md`, starting with `gon_ref_sheet` / `killua_ref_sheet`, then `gon_idle`. Follow `art/README.md` to slice and pack; each strip can go in on its own.
+2. M3: screen shake, better hit sparks, sound effects and the music pipeline (original chiptune rendered to `.ogg`).
+3. M3: throws and throw techs (Grab button), guard gauge, rounds with a 99-second timer, KO and win screens.
+4. M3: title screen, menus, character select and versus screen.
+5. Before M5: decide hosting and TURN for online tests.
 
 ## Decisions
 
@@ -41,8 +40,28 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-02 | Blocking: hold away from the attacker; lows need crouch, air attacks need standing | Standard fighter rules |
 | 2026-12-02 | Damage scaling `max(30, 100 - 12 × hits so far)` %, juggle gravity +0.03 px per juggle hit | Matches the reference; stops infinites |
 | 2026-12-02 | Any air hit, launcher or knockdown hit sends the target airborne; landing = knockdown | Simple, readable juggle rules |
+| 2026-12-02 | Bitmap 5×7 pixel font for all in-game text | Browser text is anti-aliased and looks blurry when the canvas is scaled up |
+| 2026-12-02 | Fighter data and sprite sheets in JSON, validated on load | The editor can save them; mistakes show the exact field |
+| 2026-12-02 | Move frame i = animation frame i; timing comes from the move's durations | One source of truth for what you see and what hits |
+| 2026-12-02 | Extra hurtboxes live per sprite frame in the sheet | Limbs can be hit where they are drawn |
+| 2026-12-02 | One projectile per fighter at a time; opposing projectiles cancel | Standard; keeps zoning in check |
+| 2026-12-02 | Heavens Arena is 900 px wide; fighters at most 560 px apart; camera follows their midpoint | Room to move, both fighters always on screen |
+| 2026-12-02 | Own PNG encode/decode, no image dependencies | Art scripts run with plain Node |
+| 2026-12-02 | Raw image-model output (`art/raw/`) is not committed; game-size frames (`art/frames/`) are | Raw strips are large |
 
 ## Session log
+
+### 2026-12-02: M2 first playable (code)
+- Pixel font (`src/render/pixelFont.ts`) replaces all browser text: sharp at any scale.
+- Fighter data moved to `src/data/fighters/*.json`; `src/data/validate.ts` checks fighters and sheets on load with field-level messages.
+- Sprite sheets (`src/data/sprites/*.json` + `public/sprites/*.png`), `SpriteBank` loader, `pickAnim` maps states and move frames to animation frames, mirrored drawing for facing left.
+- Simulation: projectiles (spawn frame, offset, speed, deceleration, life, multi-hit with re-hit delay, blockable, clash), per-frame hurtboxes from the sheet, stage width in state, max separation 560 px.
+- Gon: Jajanken Paper projectile (`specialN`). Killua: yo-yo that goes out and returns (`specialN`, hits up to twice).
+- Placeholder Heavens Arena: parallax spotlights, crowd, screens, barrier wall, tiled ring; camera follows the fighters' midpoint.
+- Training mode (key 9): health refills when a combo ends; damage, combo and frame advantage readout.
+- Scripts: `make-placeholder-sprites.ts` (mannequin art whose attacks reach exactly to their hitboxes), `slice-strip.ts`, `pack-sprites.ts`; shared PNG and packing helpers in `scripts/lib/`.
+- Editor (`editor.html`, `src/editor/main.ts`) with dev-server save endpoints in `vite.config.ts`; checked in a browser by drawing and saving a hitbox.
+- Tests: 78 passing (projectiles, clash, limb hurtboxes, stages and camera, validator, sheet consistency, animation mapping, font). Bugs found by tests and fixed: projectile clash used pixel sizes in fixed-point space; yo-yo pushed the target out of reach of its return.
 
 ### 2026-12-02: M1 engine core
 - Simulation in `src/sim/`: fixed-point helpers (256 units per pixel), seeded PRNG, FNV-1a state hash, plain-data `GameState`.
@@ -80,6 +99,6 @@ The running record of where the project stands. Update it at the end of every wo
 ## Known issues
 
 - Grab, Hatsu and Max Hatsu buttons are read but do nothing yet (throws in M3, Nen in M4).
-- No projectiles yet; Jajanken Paper and similar moves need them (M2).
-- The stage is the fixed 640 px screen; scrolling camera and wider stages come with the first real stage (M2).
-- Hurtboxes are plain rectangles from height and width; per-frame hurtboxes come with sprites (M2).
+- All sprites are script-drawn placeholders until the art arrives.
+- Frame advantage for projectiles hit from far away reads large (it measures recovery, not distance); fine for now.
+- The editor can't add or remove sprite frames; that happens through the slice and pack scripts.
