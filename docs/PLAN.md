@@ -51,7 +51,7 @@ Reference values to start tuning from:
 | Simulation | Own engine, fixed 60 Hz step, integer fixed-point math (256 units per pixel) | Required for rollback: both players must compute identical results |
 | Randomness in the simulation | Seeded integer PRNG stored in game state | `Math.random` would break rollback |
 | Audio | Web Audio API, `.ogg` files | Low latency, one context |
-| Music | Original chiptune, composed as code (note data + synth script) and rendered to `.ogg` | No licensing issues; easy to tweak and re-render |
+| Music and sound | Original chiptune and sound effects, composed as note data and synthesized by `scripts/make-audio.ts` (`npm run audio`), encoded with ffmpeg to `.ogg` plus `.mp3` for browsers without Ogg | No licensing issues; easy to tweak and re-render |
 | Input | Keyboard + Gamepad API, packed into a button bitmask per tick | Same input shape offline and online |
 | Online | WebRTC data channels via PeerJS; public STUN, TURN later | Peer-to-peer, no game server needed |
 | Tests | Vitest | Determinism, frame data and input buffer tests |
@@ -268,13 +268,15 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [ ] Real Heavens Arena background art
 - **Done when:** Gon vs Killua is playable on one keyboard with real sprites.
 
-### M3: Feel and match flow
-- [ ] Hitstop, screen shake, hit sparks, sound effects
-- [ ] Music: original chiptune tracks (title, character select, one per stage), composed in code by a script and exported to `.ogg`
-- [ ] Combo counter, damage scaling, guard gauge, juggle limits, throw techs
-- [ ] Rounds, timer, KO, win screens, HUD (health, red health, aura, round wins, timer)
-- [ ] Title screen, menus, character select, versus screen
-- **Done when:** a full best-of-3 local match runs from title to results.
+### M3: Feel and match flow (done)
+- [x] Hitstop, screen shake, hit sparks, sound effects
+- [x] Music: original chiptune tracks (title, character select, Heavens Arena, victory), composed as note data by `scripts/make-audio.ts` and exported to `.ogg` and `.mp3`
+- [x] Combo counter, damage scaling, guard gauge (guard crush and dizzy), juggle limits
+- [x] Throws, back throws and throw techs (Grab button; Grab again within 7 ticks breaks it)
+- [x] Rounds, 99-second timer, KO, double KO, time over, draws, best of 3, victory poses
+- [x] HUD: health with red recent-damage trail, guard gauge, timer, round wins, announcements
+- [x] Title screen, main menu, controls screen, character select, versus screen, pause menu, results
+- **Done when:** a full best-of-3 local match runs from title to results. Verified in a browser.
 
 ### M4: Nen system
 - [ ] Aura bar with 3 stocks, Ren, Ko, Ken, Zetsu state

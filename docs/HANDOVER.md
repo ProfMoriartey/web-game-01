@@ -4,17 +4,16 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M2 code done. Gon vs Killua plays with script-drawn placeholder sprites on a scrolling placeholder Heavens Arena, with projectiles, per-frame hurtboxes, training mode and a frame/hitbox editor. Only the real art is missing.
-- **Current milestone:** M2 art (owner) in parallel with M3 code, feel and match flow (see `PLAN.md` section 6)
-- **Last updated:** 2026-12-02
+- **Phase:** M3 done. The game runs from the title screen through menus, character select and a best-of-3 match to the results screen, with throws, guard crush, sound effects and original music. Sprites are still script-drawn placeholders.
+- **Current milestone:** M4, Nen system (see `PLAN.md` section 6); M2 art (owner) in parallel
+- **Last updated:** 2026-12-03
 
 ## Next steps
 
-1. Art (owner): make the M2 strips in `ART_PROMPTS.md`, starting with `gon_ref_sheet` / `killua_ref_sheet`, then `gon_idle`. Follow `art/README.md` to slice and pack; each strip can go in on its own.
-2. M3: screen shake, better hit sparks, sound effects and the music pipeline (original chiptune rendered to `.ogg`).
-3. M3: throws and throw techs (Grab button), guard gauge, rounds with a 99-second timer, KO and win screens.
-4. M3: title screen, menus, character select and versus screen.
-5. Before M5: decide hosting and TURN for online tests.
+1. Art (owner): the M2 strips in `ART_PROMPTS.md`, plus the new grab and dizzy strips. Follow `art/README.md`.
+2. M4: aura bar with 3 stocks; Ren (hold Special + Grab) to charge; Ko (Heavy + Special); Ken (hold back + Grab); Zetsu after Ko.
+3. M4: Hatsu and Max Hatsu for Gon and Killua, with cut-ins and screen freeze; Max Hatsu breaks guard.
+4. Before M5: decide hosting and TURN for online tests.
 
 ## Decisions
 
@@ -48,8 +47,26 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-02 | Heavens Arena is 900 px wide; fighters at most 560 px apart; camera follows their midpoint | Room to move, both fighters always on screen |
 | 2026-12-02 | Own PNG encode/decode, no image dependencies | Art scripts run with plain Node |
 | 2026-12-02 | Raw image-model output (`art/raw/`) is not committed; game-size frames (`art/frames/`) are | Raw strips are large |
+| 2026-12-03 | Round flow lives in the simulation (phases intro, fight, ko, timeover, matchEnd) | Both players must agree on it online |
+| 2026-12-03 | Inputs are ignored outside the fight phase | No moving during intros or after a KO |
+| 2026-12-03 | Throws: separate throwing/thrown states, hold 30 ticks, tech by pressing Grab within 7 ticks; simultaneous grabs tech | Readable, standard throw game |
+| 2026-12-03 | Throws can't catch airborne fighters or fighters in hit/block stun | Standard; blockstun stays safe from throws |
+| 2026-12-03 | Guard gauge 100, blocked hit costs max(3, damage/6), refills 1/tick after 90 ticks; empty = 90-tick dizzy | Stops endless blocking |
+| 2026-12-03 | Time over: higher share of max health wins; equal = draw, nobody scores | Fair across fighters with different health |
+| 2026-12-03 | Music and sound effects composed and synthesized by a script, shipped as `.ogg` + `.mp3` | Original, tiny, re-renderable |
+| 2026-12-03 | Scene manager reads devices once per tick and gives scenes both menu presses and raw buttons | One read, no lost taps |
 
 ## Session log
+
+### 2026-12-03: M3 feel and match flow
+- Simulation: round state and rules in `GameState`; intro, fight, KO, double KO, time over, draw, best of 3, match end; victory pose mode; training rules (no clock, health never below 1).
+- Throws (`grab`, `grabBack` moves with a `grab` block in data): throwing/thrown modes, tech window, simultaneous-grab tech, back throw swaps sides.
+- Guard gauge with guard crush into a dizzy state; refill after a pause.
+- New events for sound: swing, grabbed, throw, tech, guardCrush, roundStart, fight, timeover, roundEnd, matchEnd.
+- Audio: `scripts/make-audio.ts` (4 songs, 20 effects), `src/audio/audio.ts` (unlocks on first input, panning, music crossfade, mute and volumes saved).
+- Scenes: scene manager with fades; title, main menu, controls, character select (two cursors; training picks a dummy), versus, match (HUD, announcements, pause, shake, red damage trail), results (rematch, character select, main menu).
+- Tests: 102 passing, including rounds, time over, draws, throws, techs, back throws, guard crush and menu input.
+- Browser walkthrough from title to results; fixed a covered head in the placeholder victory pose, the red trail not draining after a KO, and card label overlap.
 
 ### 2026-12-02: M2 first playable (code)
 - Pixel font (`src/render/pixelFont.ts`) replaces all browser text: sharp at any scale.
@@ -101,4 +118,6 @@ The running record of where the project stands. Update it at the end of every wo
 - Grab, Hatsu and Max Hatsu buttons are read but do nothing yet (throws in M3, Nen in M4).
 - All sprites are script-drawn placeholders until the art arrives.
 - Frame advantage for projectiles hit from far away reads large (it measures recovery, not distance); fine for now.
+- Some older Safari versions can't play Ogg; the game falls back to `.mp3`, which may add a tiny gap at the music loop point.
+- No sound or volume options screen yet (only mute); planned for M7.
 - The editor can't add or remove sprite frames; that happens through the slice and pack scripts.

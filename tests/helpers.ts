@@ -8,7 +8,7 @@ export const roster = FIGHTERS;
 
 /** Gon (P1, left) vs Killua (P2, right), optionally a set distance apart in pixels. */
 export function match(distance?: number): GameState {
-  const s = createMatch(FIGHTERS.gon!, FIGHTERS.killua!);
+  const s = createMatch(FIGHTERS.gon!, FIGHTERS.killua!, { skipIntro: true });
   if (distance !== undefined) {
     s.fighters[0].x = px(320 - distance / 2);
     s.fighters[1].x = px(320 + distance / 2);

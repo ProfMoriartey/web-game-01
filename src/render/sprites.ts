@@ -40,17 +40,20 @@ export function drawFrame(
   x: number,
   y: number,
   facing: 1 | -1,
+  scale = 1,
 ): void {
-  const left = facing === 1 ? x - frame.ax : x + frame.ax - frame.w;
-  const top = y - frame.ay;
+  const w = frame.w * scale;
+  const h = frame.h * scale;
+  const left = facing === 1 ? x - frame.ax * scale : x + frame.ax * scale - w;
+  const top = y - frame.ay * scale;
   if (facing === 1) {
-    ctx.drawImage(img, frame.x, frame.y, frame.w, frame.h, left, top, frame.w, frame.h);
+    ctx.drawImage(img, frame.x, frame.y, frame.w, frame.h, left, top, w, h);
     return;
   }
   ctx.save();
-  ctx.translate(left + frame.w, top);
+  ctx.translate(left + w, top);
   ctx.scale(-1, 1);
-  ctx.drawImage(img, frame.x, frame.y, frame.w, frame.h, 0, 0, frame.w, frame.h);
+  ctx.drawImage(img, frame.x, frame.y, frame.w, frame.h, 0, 0, w, h);
   ctx.restore();
 }
 

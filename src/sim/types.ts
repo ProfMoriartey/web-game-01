@@ -24,7 +24,9 @@ export type MoveId =
   | 'specialF'
   | 'specialB'
   | 'specialU'
-  | 'specialD';
+  | 'specialD'
+  | 'grab'
+  | 'grabBack';
 
 /** A box relative to the fighter: x forward from the body centre, y up from the feet. */
 export type Box = [x: number, y: number, w: number, h: number];
@@ -88,11 +90,25 @@ export interface MoveDef {
   /** Recovery ticks if an air move lands before it ends. */
   landLag?: number;
   projectile?: ProjectileDef;
+  /** Makes the move a throw: on contact the target is held, then released with damage. */
+  grab?: GrabDef;
+}
+
+export interface GrabDef {
+  damage: number;
+  /** Ticks the target is held before the throw lands (the tech window is inside this). */
+  hold: number;
+  /** [away, up] pixels per tick when released. */
+  launch: [number, number];
+  /** Back throw: the target ends up on the other side. */
+  swap?: boolean;
 }
 
 export interface FighterDef {
   id: string;
   name: string;
+  /** Nen type shown on character select. */
+  nen?: string;
   /** Placeholder body colour until sprites exist. */
   color: string;
   health: number;
@@ -132,8 +148,12 @@ export interface Projectile extends Omit<
   hit: Hit;
 }
 
-export interface Move extends Omit<MoveDef, 'hits' | 'motion' | 'chain' | 'projectile' | 'anim'> {
+export interface Move extends Omit<
+  MoveDef,
+  'hits' | 'motion' | 'chain' | 'projectile' | 'anim' | 'grab'
+> {
   id: MoveId;
+  grab: (Omit<GrabDef, 'launch'> & { launch: [number, number] }) | null;
   anim: string;
   hits: Hit[];
   /** Extra hurtbox per animation frame (a stretched arm can be hit), from the sprite sheet. */
@@ -228,7 +248,11 @@ export type Mode =
   | 'launched'
   | 'knockdown'
   | 'getup'
-  | 'ko';
+  | 'ko'
+  | 'dizzy'
+  | 'throwing'
+  | 'thrown'
+  | 'win';
 
 export interface FighterState {
   side: 0 | 1;
@@ -258,7 +282,34 @@ export interface FighterState {
   juggle: number;
   slideVx: number;
   slideT: number;
+  /** Guard gauge: blocking drains it; empty means a guard crush (dizzy). */
+  guard: number;
+  /** Ticks before the guard gauge starts refilling. */
+  guardWait: number;
   input: InputState;
+}
+
+export type Phase = 'intro' | 'fight' | 'ko' | 'timeover' | 'matchEnd';
+
+export interface Rules {
+  roundsToWin: number;
+  /** Round length in ticks; 0 = no timer. */
+  roundTicks: number;
+  /** Training: no timer, no KO, no rounds. */
+  training: boolean;
+}
+
+export interface RoundState {
+  number: number;
+  phase: Phase;
+  phaseT: number;
+  /** Ticks left on the round clock. */
+  timer: number;
+  wins: [number, number];
+  /** Winner of the current round once decided: side, 2 for a draw, -1 while fighting. */
+  winner: -1 | 0 | 1 | 2;
+  /** Winner of the match once over, else -1. */
+  matchWinner: -1 | 0 | 1;
 }
 
 export interface GameState {
@@ -271,6 +322,8 @@ export interface GameState {
   simTick: number;
   seed: number;
   hitstop: number;
+  rules: Rules;
+  round: RoundState;
   fighters: [FighterState, FighterState];
 }
 
@@ -282,4 +335,13 @@ export type GameEvent =
   | { type: 'land'; side: 0 | 1 }
   | { type: 'projectile'; owner: 0 | 1 }
   | { type: 'clash'; x: number; y: number }
-  | { type: 'reset' };
+  | { type: 'swing'; side: 0 | 1; moveId: MoveId }
+  | { type: 'grabbed'; attacker: 0 | 1 }
+  | { type: 'throw'; attacker: 0 | 1; damage: number }
+  | { type: 'tech'; x: number; y: number }
+  | { type: 'guardCrush'; side: 0 | 1 }
+  | { type: 'roundStart'; round: number }
+  | { type: 'fight' }
+  | { type: 'timeover' }
+  | { type: 'roundEnd'; winner: 0 | 1 | 2 }
+  | { type: 'matchEnd'; winner: 0 | 1 };

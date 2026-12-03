@@ -67,6 +67,22 @@ export function pickAnim(f: FighterState, d: Fighter, sheet: SheetDef): AnimPick
     case 'getup':
       pick = progress('getup', f.modeT, 18);
       break;
+    case 'throwing': {
+      const move = f.moveId ? d.moves[f.moveId] : undefined;
+      const n = move ? (sheet.anims[move.anim]?.frames.length ?? 1) : 1;
+      // Hold the reaching frame, then the follow-through near the end of the hold.
+      pick = move ? nth(move.anim, Math.min(n - 1, f.modeT < 20 ? 2 : 3)) : loop('idle');
+      break;
+    }
+    case 'thrown':
+      pick = nth('thrown', 0);
+      break;
+    case 'dizzy':
+      pick = loop('dizzy');
+      break;
+    case 'win':
+      pick = loop('win');
+      break;
     default:
       pick = loop('idle');
   }

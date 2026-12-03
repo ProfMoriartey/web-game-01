@@ -25,5 +25,24 @@ export const AIR_HIT_LAUNCH: [number, number] = [px(1.4), px(3.2)];
 /** Each hit after the first does 12% less, down to 30%. */
 export const SCALING_STEP = 12;
 export const SCALING_FLOOR = 30;
-/** Ticks after a KO before the M1 test match resets. */
-export const KO_RESET_TICKS = 120;
+/* Throws */
+/** Press Grab within this many ticks of being grabbed to break the throw. */
+export const TECH_TICKS = 7;
+export const TECH_PUSH = px(28);
+export const TECH_STUN = 16;
+/** Recovery after a throw lands. */
+export const THROW_RECOVERY = 12;
+
+/* Guard gauge */
+export const GUARD_MAX = 100;
+/** Ticks without blocking before the gauge refills (then 1 point per tick). */
+export const GUARD_REGEN_DELAY = 90;
+export const DIZZY_TICKS = 90;
+
+/* Rounds */
+export const ROUND_SECONDS = 99;
+export const INTRO_TICKS = 100;
+/** From KO or time over until the next round starts. */
+export const ROUND_END_TICKS = 200;
+/** When the winner strikes their victory pose. */
+export const WIN_POSE_TICKS = 80;

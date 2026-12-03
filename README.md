@@ -31,13 +31,14 @@ npm run build      # type-check and build into dist/
 | Grab / Hatsu / Max Hatsu (later milestones) | F / G / H                 | U / I / O  |
 | Dash / backdash                             | Double-tap forward / back | Same       |
 
-Gamepads work too (1st pad is player 1). <kbd>9</kbd> toggles training mode (health refills, damage, combo and frame advantage readout). In the dev build, <kbd>`</kbd> toggles debug (boxes, states, frame data, FPS) and <kbd>0</kbd> resets the match.
+Gamepads work too (1st pad is player 1). <kbd>Enter</kbd> or <kbd>Esc</kbd> pauses a match, <kbd>M</kbd> mutes. In menus, Light or <kbd>Enter</kbd> selects and Heavy or <kbd>Esc</kbd> goes back. Training mode (from the main menu) refills health and shows damage, combo and frame advantage. In the dev build, <kbd>`</kbd> toggles debug (boxes, states, frame data, FPS).
 
 ### Tools (dev only)
 
 - **Frame and hitbox editor:** run `npm run dev`, open `http://localhost:5173/editor.html`. Step through any animation, drag out hitboxes and hurtboxes, set frame timing, damage and stun, and save straight into `src/data/`.
 - **Art pipeline:** `npm run sprites:slice`, `npm run sprites:pack`, `npm run sprites:placeholder`. See `art/README.md`.
+- **Music and sound effects:** `npm run audio` re-renders everything in `public/audio/` from the note data in `scripts/make-audio.ts` (needs ffmpeg).
 
 ## Status
 
-M2 code done: Gon vs Killua with placeholder sprites, projectiles, a scrolling Heavens Arena, training mode and the editor. Waiting on real art; next code milestone is M3 (feel and match flow).
+M3 done: a full game loop from title screen to results, with rounds, throws, guard crush, sound and music. Waiting on real art for Gon and Killua; next code milestone is M4 (Nen system).

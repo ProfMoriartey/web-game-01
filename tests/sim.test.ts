@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hurtRect } from '../src/sim/boxes';
 import { compileFighter, frameAt, frameData } from '../src/sim/compile';
-import { KO_RESET_TICKS } from '../src/sim/constants';
+import { ROUND_END_TICKS } from '../src/sim/constants';
 import { Btn } from '../src/sim/input';
 import { px } from '../src/sim/math/fixed';
 import { FIGHTER_DEFS } from '../src/data/fighters';
@@ -225,12 +225,14 @@ describe('hits', () => {
     expect(modes.has('launched')).toBe(true);
   });
 
-  it('a KO resets the test match', () => {
+  it('a KO ends the round and the next one starts fresh', () => {
     const s = match(20);
     s.fighters[1].health = 10;
-    const events = [...tap(s, Light), ...run(s, KO_RESET_TICKS + 120)];
+    const events = [...tap(s, Light), ...run(s, ROUND_END_TICKS + 20)];
     expect(events.some((e) => e.type === 'ko')).toBe(true);
-    expect(events.some((e) => e.type === 'reset')).toBe(true);
+    expect(events.find((e) => e.type === 'roundEnd')).toMatchObject({ winner: 0 });
+    expect(s.round.wins).toEqual([1, 0]);
+    expect(s.round.number).toBe(2);
     expect(s.fighters[1].health).toBe(960);
   });
 });

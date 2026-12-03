@@ -2,6 +2,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../app/config';
 import type { StageDef } from '../data/stages';
 import { hitRect, hurtRect, type Rect } from '../sim/boxes';
 import { frameData } from '../sim/compile';
+import { GUARD_MAX } from '../sim/constants';
 import { toPx } from '../sim/math/fixed';
 import { projectileRect, type Roster } from '../sim/step';
 import type { Fighter, FighterState, GameState, Move, SheetDef } from '../sim/types';
@@ -34,6 +35,11 @@ export interface RenderContext {
   sparks: readonly Spark[];
   debug: boolean;
   training: TrainingInfo | null;
+  /** Health shown in red behind each bar (damage that just happened). */
+  red: readonly [number, number];
+  /** Ticks of screen shake left. */
+  shake: number;
+  pause: { items: readonly string[]; selected: number } | null;
 }
 
 /** Camera left edge in pixels: centred on the fighters, kept inside the stage. */
@@ -47,15 +53,17 @@ export function cameraX(state: GameState, stageWidth: number): number {
 
 export function drawMatch(ctx: CanvasRenderingContext2D, rc: RenderContext): void {
   const cam = cameraX(rc.state, rc.stage.width);
-  const sx = (x: number): number => Math.round(toPx(x) - cam);
-  const sy = (y: number): number => Math.round(GROUND_Y - toPx(y));
+  // Shake moves the world, never the HUD.
+  const jolt = rc.shake > 0 ? (rc.shake % 2 === 0 ? 2 : -2) * Math.min(1, rc.shake / 4) : 0;
+  const sx = (x: number): number => Math.round(toPx(x) - cam + jolt);
+  const sy = (y: number): number => Math.round(GROUND_Y - toPx(y) + jolt / 2);
   const screen = (r: Rect): [number, number, number, number] => {
     const l = sx(r.l);
     const t = sy(r.t);
     return [l, t, sx(r.r) - l, sy(r.b) - t];
   };
 
-  paintPlaceholderStage(ctx, rc.stage, cam);
+  paintPlaceholderStage(ctx, rc.stage, cam - jolt);
 
   // Shadows first, then fighters (the one attacking drawn on top), then projectiles.
   const order = [...rc.state.fighters].sort(
@@ -90,7 +98,9 @@ export function drawMatch(ctx: CanvasRenderingContext2D, rc: RenderContext): voi
   for (const s of rc.sparks) drawSpark(ctx, s, sx(s.x), sy(s.y));
   drawHud(ctx, rc);
   if (rc.training) drawTraining(ctx, rc.training);
+  else drawAnnouncement(ctx, rc);
   if (rc.debug) drawDebug(ctx, rc);
+  if (rc.pause) drawPause(ctx, rc.pause.items, rc.pause.selected, rc.state.tick);
 }
 
 type ToScreen = (v: number) => number;
@@ -176,46 +186,141 @@ function drawSpark(ctx: CanvasRenderingContext2D, s: Spark, x: number, y: number
 
 function drawHud(ctx: CanvasRenderingContext2D, rc: RenderContext): void {
   const barW = 240;
+  const r = rc.state.round;
   for (const f of rc.state.fighters) {
     const d = rc.roster[f.fighterId] as Fighter;
-    const x = f.side === 0 ? 24 : SCREEN_WIDTH - 24 - barW;
+    const left = f.side === 0;
+    const x = left ? 24 : SCREEN_WIDTH - 24 - barW;
+    const width = (v: number): number => Math.round((barW * Math.max(0, v)) / d.health);
+    const bar = (w: number, y: number, h: number, color: string): void => {
+      ctx.fillStyle = color;
+      ctx.fillRect(left ? x + barW - w : x, y, w, h);
+    };
+    // Health: dark track, red recent damage, then the health itself.
     ctx.fillStyle = '#000000';
     ctx.fillRect(x - 1, 15, barW + 2, 12);
-    ctx.fillStyle = '#5b1f1f';
+    ctx.fillStyle = '#2a1420';
     ctx.fillRect(x, 16, barW, 10);
-    const fill = Math.round((barW * f.health) / d.health);
-    ctx.fillStyle = f.health > d.health * 0.25 ? '#f2c14e' : '#ff5a3c';
-    if (f.side === 0) ctx.fillRect(x + barW - fill, 16, fill, 10);
-    else ctx.fillRect(x, 16, fill, 10);
-    drawText(ctx, d.name, f.side === 0 ? x : x + barW, 30, '#ffffff', {
-      align: f.side === 0 ? 'left' : 'right',
+    bar(width(rc.red[f.side] ?? f.health), 16, 10, '#d8343a');
+    bar(width(f.health), 16, 10, f.health > d.health * 0.25 ? '#f2c14e' : '#ff8a3c');
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.fillRect(x, 16, barW, 1);
+
+    // Guard gauge under the health bar; flashes when nearly empty.
+    const gw = Math.round(((barW - 60) * f.guard) / GUARD_MAX);
+    const gx = left ? x + 60 : x;
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(gx - 1, 28, barW - 58, 5);
+    const low = f.guard < GUARD_MAX * 0.25 && Math.floor(rc.state.tick / 8) % 2 === 0;
+    ctx.fillStyle = f.mode === 'dizzy' ? '#ff5a3c' : low ? '#ffffff' : '#5aa8ff';
+    ctx.fillRect(left ? gx + (barW - 60) - gw : gx, 29, gw, 3);
+
+    drawText(ctx, d.name, left ? x : x + barW, 37, '#ffffff', {
+      align: left ? 'left' : 'right',
       shadow: '#000000',
     });
 
+    // Round wins as pips next to the timer.
+    for (let i = 0; i < rc.state.rules.roundsToWin && !rc.state.rules.training; i++) {
+      const px = left ? x + barW - 8 - i * 10 : x + i * 10;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(px, 37, 7, 7);
+      ctx.fillStyle = i < (r.wins[f.side] ?? 0) ? '#f2c14e' : '#3a3552';
+      ctx.fillRect(px + 1, 38, 5, 5);
+    }
+
     const opp = rc.state.fighters[1 - f.side] as FighterState;
     if (opp.comboTaken >= 2) {
-      drawText(
-        ctx,
-        `${opp.comboTaken} HITS`,
-        f.side === 0 ? 24 : SCREEN_WIDTH - 24,
-        64,
-        '#ffd34d',
-        {
-          scale: 2,
-          align: f.side === 0 ? 'left' : 'right',
-          shadow: '#5a2a00',
-        },
-      );
+      drawText(ctx, `${opp.comboTaken} HITS`, left ? 24 : SCREEN_WIDTH - 24, 70, '#ffd34d', {
+        scale: 2,
+        align: left ? 'left' : 'right',
+        shadow: '#5a2a00',
+      });
     }
   }
+
+  // Round clock.
+  const cx = SCREEN_WIDTH / 2;
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(cx - 18, 10, 36, 24);
+  ctx.fillStyle = '#2a2147';
+  ctx.fillRect(cx - 17, 11, 34, 22);
+  const secs =
+    rc.state.rules.roundTicks === 0 ? '--' : String(Math.ceil(r.timer / 60)).padStart(2, '0');
+  const urgent = rc.state.rules.roundTicks > 0 && r.timer <= 10 * 60;
+  drawText(ctx, secs, cx, 15, urgent ? '#ff5a3c' : '#ffffff', { scale: 2, align: 'center' });
+}
+
+/** Big centre text for round start, KO, time over and the winner. */
+function drawAnnouncement(ctx: CanvasRenderingContext2D, rc: RenderContext): void {
+  const r = rc.state.round;
+  const rules = rc.state.rules;
+  const name = (side: number): string => {
+    const f = rc.state.fighters[side];
+    return f ? (rc.roster[f.fighterId]?.name ?? f.fighterId).toUpperCase() : '';
+  };
+  let text = '';
+  let color = '#ffffff';
+  if (r.phase === 'intro') {
+    const final = r.wins[0] === rules.roundsToWin - 1 && r.wins[1] === rules.roundsToWin - 1;
+    text = r.phaseT < 60 ? (final ? 'FINAL ROUND' : `ROUND ${r.number}`) : 'FIGHT!';
+    color = r.phaseT < 60 ? '#ffffff' : '#f2c14e';
+  } else if (r.phase === 'fight' && r.phaseT < 30) {
+    text = 'FIGHT!';
+    color = '#f2c14e';
+  } else if (r.phase === 'ko' || r.phase === 'timeover') {
+    if (r.phaseT < 90) {
+      const both = rc.state.fighters.every((f) => f.health === 0);
+      text = r.phase === 'timeover' ? 'TIME' : both ? 'DOUBLE K.O.' : 'K.O.';
+      color = '#ff5a3c';
+    } else {
+      text = r.winner === 2 ? 'DRAW' : `${name(r.winner)} WINS`;
+    }
+  } else if (r.phase === 'matchEnd' && r.matchWinner !== -1) {
+    text = `${name(r.matchWinner)} WINS`;
+    color = '#f2c14e';
+  }
+  if (!text) return;
+  const scale = text.length > 10 ? 4 : 5;
+  drawText(ctx, text, SCREEN_WIDTH / 2, 130, color, { scale, align: 'center', shadow: '#000000' });
+}
+
+function drawPause(
+  ctx: CanvasRenderingContext2D,
+  items: readonly string[],
+  selected: number,
+  tick: number,
+): void {
+  ctx.fillStyle = 'rgba(8, 6, 18, 0.6)';
+  ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+  drawText(ctx, 'PAUSED', SCREEN_WIDTH / 2, 90, '#f2c14e', {
+    scale: 4,
+    align: 'center',
+    shadow: '#000000',
+  });
+  items.forEach((item, i) => {
+    const on = i === selected;
+    const y = 150 + i * 24;
+    drawText(ctx, item, SCREEN_WIDTH / 2, y, on ? '#f2c14e' : '#ffffff', {
+      scale: 2,
+      align: 'center',
+      shadow: '#000000',
+    });
+    if (on && Math.floor(tick / 16) % 2 === 0) {
+      drawText(ctx, '>', SCREEN_WIDTH / 2 - item.length * 6 - 14, y, '#f2c14e', {
+        scale: 2,
+        shadow: '#000000',
+      });
+    }
+  });
 }
 
 function drawTraining(ctx: CanvasRenderingContext2D, t: TrainingInfo): void {
   const adv = t.advantage === null ? '-' : t.advantage > 0 ? `+${t.advantage}` : `${t.advantage}`;
   const text = `TRAINING   DAMAGE ${t.damage}   COMBO ${t.combo}   ADVANTAGE ${adv}`;
   ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
-  ctx.fillRect(0, 44, SCREEN_WIDTH, 13);
-  drawText(ctx, text, SCREEN_WIDTH / 2, 47, '#7cfc9a', { align: 'center' });
+  ctx.fillRect(0, 50, SCREEN_WIDTH, 13);
+  drawText(ctx, text, SCREEN_WIDTH / 2, 53, '#7cfc9a', { align: 'center' });
 }
 
 function drawDebug(ctx: CanvasRenderingContext2D, rc: RenderContext): void {

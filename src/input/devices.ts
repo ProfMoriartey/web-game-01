@@ -9,6 +9,9 @@ export class InputDevices {
   private readonly held = new Set<string>();
   /** Keys pressed since the last read: a tap shorter than one tick still counts once. */
   private readonly tapped = new Set<string>();
+  /** Menu keys (Enter, Escape, gamepad Start) pressed since they were last taken. */
+  private readonly system = new Set<string>();
+  private padStart = [false, false];
   /** Keys that belong to the game, so the page doesn't scroll on arrows or space. */
   private readonly gameKeys = new Set<string>();
 
@@ -17,10 +20,25 @@ export class InputDevices {
     target.addEventListener('keydown', (e) => {
       if (this.gameKeys.has(e.code)) e.preventDefault();
       if (!e.repeat) this.tapped.add(e.code);
+      if (!e.repeat && SYSTEM_KEYS.has(e.code)) this.system.add(e.code);
+      if (SYSTEM_KEYS.has(e.code)) e.preventDefault();
       this.held.add(e.code);
     });
     target.addEventListener('keyup', (e) => this.held.delete(e.code));
     target.addEventListener('blur', () => this.held.clear());
+  }
+
+  /** Menu keys pressed since the last call ('Enter', 'Escape', 'Start'). */
+  takeSystem(): Set<string> {
+    const out = new Set(this.system);
+    this.system.clear();
+    const pads = connectedPads();
+    pads.forEach((pad, i) => {
+      const down = pad.buttons[9]?.pressed === true;
+      if (down && !this.padStart[i]) out.add('Start');
+      this.padStart[i] = down;
+    });
+    return out;
   }
 
   read(): [number, number] {
@@ -34,18 +52,21 @@ export class InputDevices {
   }
 }
 
-/** Gamepad 1 drives player 1, gamepad 2 drives player 2. */
-function readPads(): number[] {
-  let pads: (Gamepad | null)[];
+const SYSTEM_KEYS = new Set(['Enter', 'Escape', 'NumpadEnter']);
+
+function connectedPads(): Gamepad[] {
   try {
-    pads = navigator.getGamepads ? [...navigator.getGamepads()] : [];
+    const pads =
+      typeof navigator !== 'undefined' && navigator.getGamepads ? [...navigator.getGamepads()] : [];
+    return pads.filter((p): p is Gamepad => p !== null && p.connected).slice(0, 2);
   } catch {
     return [];
   }
-  return pads
-    .filter((p): p is Gamepad => p !== null && p.connected)
-    .slice(0, 2)
-    .map(padToMask);
+}
+
+/** Gamepad 1 drives player 1, gamepad 2 drives player 2. */
+function readPads(): number[] {
+  return connectedPads().map(padToMask);
 }
 
 export function padToMask(pad: Pick<Gamepad, 'buttons' | 'axes'>): number {

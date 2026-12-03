@@ -208,7 +208,7 @@ function drawFighter(def: FighterDef, pal: Palette, pose: Pose, fw: number, fh: 
   cv.disc([head[0] - headR * 0.6, head[1] + headR * 0.9], Math.max(1, headR * 0.45), pal.hairTip);
   cv.disc([head[0] + headR * 0.4, head[1] - headR * 0.15], 1, pal.outline);
   const hand =
-    punch && pose.reach ? pose.reach : dir(pose.cheer ? 80 : (pose.armF ?? -30), armLen, shoulder);
+    punch && pose.reach ? pose.reach : dir(pose.cheer ? 45 : (pose.armF ?? -30), armLen, shoulder);
   cv.line(shoulder, hand, limb, pal.sleeve);
   cv.disc(hand, limb * 0.7, pal.skin);
   cv.outline(pal.outline);
@@ -315,6 +315,17 @@ function basicAnims(
         { crouch: 0.25, ...guard },
       ],
     },
+    dizzy: {
+      fps: 4,
+      loop: true,
+      poses: [0, 1, 2, 3].map((i) => ({
+        lean: 0.5 * wave(i, 4),
+        armF: -100,
+        armB: -80,
+        crouch: 0.15,
+      })),
+    },
+    thrown: { poses: [{ lean: -1.4, tuck: true, armF: 150, armB: 170 }] },
     win: {
       fps: 6,
       loop: true,

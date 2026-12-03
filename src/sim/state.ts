@@ -1,7 +1,7 @@
-import { DEFAULT_STAGE_WIDTH, START_OFFSET } from './constants';
+import { DEFAULT_STAGE_WIDTH, GUARD_MAX, ROUND_SECONDS, START_OFFSET } from './constants';
 import { px } from './math/fixed';
 import { createInputState } from './input';
-import type { Fighter, FighterState, GameState } from './types';
+import type { Fighter, FighterState, GameState, Rules } from './types';
 
 export function createFighterState(side: 0 | 1, def: Fighter, centre: number): FighterState {
   return {
@@ -28,6 +28,8 @@ export function createFighterState(side: 0 | 1, def: Fighter, centre: number): F
     juggle: 0,
     slideVx: 0,
     slideT: 0,
+    guard: GUARD_MAX,
+    guardWait: 0,
     input: createInputState(),
   };
 }
@@ -36,12 +38,35 @@ export interface MatchOptions {
   seed?: number;
   /** Fighting width in pixels (from the stage). */
   stageWidth?: number;
+  roundsToWin?: number;
+  /** Round length in seconds; 0 = no timer. */
+  roundSeconds?: number;
+  training?: boolean;
+  /** Start straight in the fight, without the round intro (tests, training). */
+  skipIntro?: boolean;
 }
 
 export function createMatch(p1: Fighter, p2: Fighter, options: MatchOptions = {}): GameState {
   const width = px(options.stageWidth ?? DEFAULT_STAGE_WIDTH);
   const centre = width >> 1;
+  const training = options.training ?? false;
+  const rules: Rules = {
+    roundsToWin: options.roundsToWin ?? 2,
+    roundTicks: training ? 0 : (options.roundSeconds ?? ROUND_SECONDS) * 60,
+    training,
+  };
+  const fight = training || options.skipIntro === true;
   return {
+    rules,
+    round: {
+      number: 1,
+      phase: fight ? 'fight' : 'intro',
+      phaseT: 0,
+      timer: rules.roundTicks,
+      wins: [0, 0],
+      winner: -1,
+      matchWinner: -1,
+    },
     tick: 0,
     stage: { left: 0, right: width },
     projectiles: [],

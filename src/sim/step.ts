@@ -7,7 +7,16 @@ import {
   JUGGLE_GRAVITY,
   JUMP_SQUAT_TICKS,
   KNOCKDOWN_TICKS,
-  KO_RESET_TICKS,
+  DIZZY_TICKS,
+  GUARD_MAX,
+  GUARD_REGEN_DELAY,
+  INTRO_TICKS,
+  ROUND_END_TICKS,
+  TECH_PUSH,
+  TECH_STUN,
+  TECH_TICKS,
+  THROW_RECOVERY,
+  WIN_POSE_TICKS,
   LANDING_TICKS,
   MAX_SEPARATION,
   MIN_DASH_TICKS,
@@ -69,11 +78,13 @@ export function step(
   const fighters = state.fighters;
   const defs: Pair<Fighter> = [def(roster, fighters[0]), def(roster, fighters[1])];
   state.tick++;
+  // Outside the fight (intro, KO, time over) nobody can act.
+  const ins: readonly [number, number] = state.round.phase === 'fight' ? inputs : [0, 0];
 
   // Hitstop: the world freezes, but presses still register so they can be buffered.
   if (state.hitstop > 0) {
     for (const f of fighters) {
-      recordInput(f.input, inputs[f.side] & ALL_BUTTONS, state.simTick, f.facing);
+      recordInput(f.input, ins[f.side] & ALL_BUTTONS, state.simTick, f.facing);
     }
     state.hitstop--;
     return events;
@@ -81,7 +92,7 @@ export function step(
 
   state.simTick++;
   const t = state.simTick;
-  for (const f of fighters) recordInput(f.input, inputs[f.side] & ALL_BUTTONS, t, f.facing);
+  for (const f of fighters) recordInput(f.input, ins[f.side] & ALL_BUTTONS, t, f.facing);
 
   for (const f of fighters) {
     const opp = other(fighters, f);
@@ -89,6 +100,11 @@ export function step(
   }
 
   for (const f of fighters) control(state, f, defs[f.side], t, events);
+  for (const f of fighters) {
+    if (f.mode === 'move' && f.moveT === 0 && f.moveId) {
+      events.push({ type: 'swing', side: f.side, moveId: f.moveId });
+    }
+  }
   for (const f of fighters) physics(state.stage, f, defs[f.side], events);
   separate(state.stage, fighters, defs);
   limitSeparation(state.stage, fighters, defs);
@@ -99,8 +115,18 @@ export function step(
   // Find every hit first, then apply them, so attacks on the same tick trade.
   const found = fighters.map((f) => findHit(f, other(fighters, f), defs[f.side], other(defs, f)));
   const shots = state.projectiles.map((p) => findProjectileHit(state, p, defs));
+  if (found[0]?.grab && found[1]?.grab) {
+    // Both grabbed on the same tick: the throws cancel out.
+    tech(state, events);
+    found[0] = null;
+    found[1] = null;
+  }
   found.forEach((h, side) => {
     const att = fighters[side] as FighterState;
+    if (h?.grab) {
+      startThrow(att, other(fighters, att), h.index, events);
+      return;
+    }
     if (h)
       applyHit(
         state,
@@ -135,13 +161,9 @@ export function step(
   });
   state.projectiles = state.projectiles.filter((p) => p.life > 0 && p.hitsLeft > 0);
 
-  for (const f of fighters) advance(f, defs[f.side]);
-
-  const ko = fighters.find((f) => f.mode === 'ko' && f.modeT >= KO_RESET_TICKS);
-  if (ko) {
-    resetFighters(state, defs);
-    events.push({ type: 'reset' });
-  }
+  for (const f of fighters) advance(state, f, defs[f.side], events);
+  for (const f of fighters) updateGuard(f);
+  updateRound(state, defs, events);
   return events;
 }
 
@@ -249,12 +271,19 @@ function control(
     case 'move':
       moveControl(state, f, d, dir, t);
       return;
+    case 'thrown':
+      if (f.modeT < TECH_TICKS && buffered(f.input, BtnIndex.Grab, t)) {
+        consume(f.input, BtnIndex.Grab);
+        tech(state, events);
+      }
+      return;
     default:
       return;
   }
 }
 
 const ATTACK_BUTTONS = [
+  [Btn.Grab, BtnIndex.Grab],
   [Btn.Special, BtnIndex.Special],
   [Btn.Heavy, BtnIndex.Heavy],
   [Btn.Light, BtnIndex.Light],
@@ -295,6 +324,10 @@ export function pickMove(
   air: boolean,
 ): MoveId | null {
   const has = (id: MoveId): MoveId | null => (d.moves[id] ? id : null);
+  if (button === Btn.Grab) {
+    if (air) return null;
+    return isBack(dir) ? (has('grabBack') ?? has('grab')) : has('grab');
+  }
   if (air) {
     if (button === Btn.Light) return has('airLight');
     if (button === Btn.Heavy) return has('airHeavy');
@@ -358,7 +391,7 @@ function moveControl(state: GameState, f: FighterState, d: Fighter, dir: number,
   if (!f.connected) return;
   const air = move.stance === 'air';
   for (const [button, index] of ATTACK_BUTTONS) {
-    if (!buffered(f.input, index, t)) continue;
+    if (button === Btn.Grab || !buffered(f.input, index, t)) continue;
     const id = pickMove(d, f, button, dir, air);
     const next = id ? d.moves[id] : undefined;
     if (!next || !allowed(state, f, next)) continue;
@@ -548,10 +581,13 @@ interface FoundHit {
   hit: Hit;
   index: number;
   where: Rect;
+  /** A throw connected: hold the target instead of hitting it. */
+  grab: boolean;
 }
 
 function invulnerable(f: FighterState, d: Fighter): boolean {
   if (f.mode === 'knockdown' || f.mode === 'getup' || f.mode === 'ko') return true;
+  if (f.mode === 'thrown' || f.mode === 'throwing' || f.mode === 'win') return true;
   if (f.mode === 'backdash' && f.modeT < BACKDASH_INVULN_TICKS) return true;
   if (f.mode === 'move' && f.moveId) {
     const inv = d.moves[f.moveId]?.invuln;
@@ -588,6 +624,7 @@ function findHit(
   if (att.mode !== 'move' || !att.moveId) return null;
   const move = da.moves[att.moveId];
   if (!move || invulnerable(target, dt)) return null;
+  if (move.grab && !grabbable(target)) return null;
   const bodies = hurtRects(target, dt);
   for (let i = 0; i < move.hits.length; i++) {
     const hit = move.hits[i] as Hit;
@@ -595,9 +632,95 @@ function findHit(
     if (att.frame < hit.frames[0] || att.frame > hit.frames[1]) continue;
     const box = hitRect(att, hit.box);
     const body = bodies.find((r) => overlaps(box, r));
-    if (body) return { hit, index: i, where: intersection(box, body) };
+    if (body) return { hit, index: i, where: intersection(box, body), grab: move.grab !== null };
   }
   return null;
+}
+
+/** Throws only catch fighters standing on the ground who aren't already reeling. */
+const UNGRABBABLE: ReadonlySet<Mode> = new Set([
+  'hitstun',
+  'blockstun',
+  'launched',
+  'knockdown',
+  'getup',
+  'ko',
+  'thrown',
+  'throwing',
+  'win',
+]);
+
+function grabbable(f: FighterState): boolean {
+  return f.y === 0 && f.vy === 0 && !UNGRABBABLE.has(f.mode);
+}
+
+/* ---------------- Throws ---------------- */
+
+function startThrow(
+  att: FighterState,
+  tgt: FighterState,
+  index: number,
+  events: GameEvent[],
+): void {
+  // The hold length is read from the move at release; the timers just run in step.
+  att.hitMask |= 1 << index;
+  att.connected = true;
+  att.vx = 0;
+  att.slideT = 0;
+  setMode(att, 'throwing');
+  setMode(tgt, 'thrown');
+  tgt.vx = 0;
+  tgt.vy = 0;
+  tgt.slideT = 0;
+  tgt.moveId = null;
+  tgt.crouching = false;
+  events.push({ type: 'grabbed', attacker: att.side });
+}
+
+/** A throw is broken: both fighters are pushed apart and recover together. */
+function tech(state: GameState, events: GameEvent[]): void {
+  const [a, b] = state.fighters;
+  const aLeft = a.x <= b.x;
+  for (const f of state.fighters) {
+    setMode(f, 'blockstun', TECH_STUN);
+    f.moveId = null;
+    f.vx = 0;
+    f.crouching = false;
+    slide(f, TECH_PUSH, (f === a) === aLeft ? -1 : 1);
+  }
+  events.push({ type: 'tech', x: (a.x + b.x) >> 1, y: 32 * 256 });
+}
+
+function landThrow(
+  state: GameState,
+  att: FighterState,
+  tgt: FighterState,
+  d: Fighter,
+  events: GameEvent[],
+): void {
+  const g = att.moveId ? d.moves[att.moveId]?.grab : null;
+  att.moveId = null;
+  setMode(att, 'landing', THROW_RECOVERY);
+  if (!g) {
+    toNeutral(tgt);
+    return;
+  }
+  if (g.swap) {
+    const gap = Math.max(Math.abs(tgt.x - att.x), 16 * 256);
+    tgt.x = att.x - att.facing * gap;
+    clampToStage(state.stage, tgt, d);
+  }
+  const away = g.swap ? -att.facing : att.facing;
+  const floor = state.rules.training ? 1 : 0;
+  const damage = Math.min(g.damage, tgt.health - floor);
+  tgt.health -= damage;
+  tgt.comboTaken++;
+  setMode(tgt, 'launched');
+  tgt.vx = g.launch[0] * away;
+  tgt.vy = g.launch[1];
+  tgt.juggle++;
+  events.push({ type: 'throw', attacker: att.side, damage });
+  if (tgt.health === 0) events.push({ type: 'ko', loser: tgt.side });
 }
 
 function findProjectileHit(
@@ -656,12 +779,22 @@ function applyHit(
     tgt.vx = 0;
     slide(tgt, hit.push, away);
     events.push({ type: 'block', attacker, x, y });
+    tgt.guard -= guardDamage(hit.damage);
+    tgt.guardWait = GUARD_REGEN_DELAY;
+    if (tgt.guard <= 0) {
+      tgt.guard = 0;
+      setMode(tgt, 'dizzy', DIZZY_TICKS);
+      tgt.crouching = false;
+      tgt.slideT = 0;
+      events.push({ type: 'guardCrush', side: tgt.side });
+    }
     return;
   }
 
   const scale = Math.max(SCALING_FLOOR, 100 - SCALING_STEP * tgt.comboTaken);
-  const damage = Math.max(1, percent(hit.damage, scale));
-  tgt.health = Math.max(0, tgt.health - damage);
+  const floor = state.rules.training ? 1 : 0;
+  const damage = Math.max(1, Math.min(percent(hit.damage, scale), tgt.health - floor));
+  tgt.health = Math.max(floor, tgt.health - damage);
   tgt.comboTaken++;
   tgt.moveId = null;
   events.push({ type: 'hit', attacker, damage, combo: tgt.comboTaken, x, y });
@@ -683,6 +816,11 @@ function applyHit(
   if (tgt.health === 0) events.push({ type: 'ko', loser: tgt.side });
 }
 
+/** Guard gauge lost per blocked hit: one sixth of the damage, at least 3. */
+export function guardDamage(damage: number): number {
+  return Math.max(3, Math.floor(damage / 6));
+}
+
 function slide(f: FighterState, push: number, away: number): void {
   f.slideVx = Math.trunc(push / SLIDE_TICKS) * away;
   f.slideT = SLIDE_TICKS;
@@ -690,9 +828,32 @@ function slide(f: FighterState, push: number, away: number): void {
 
 /* ---------------- End of tick ---------------- */
 
-function advance(f: FighterState, d: Fighter): void {
+function advance(state: GameState, f: FighterState, d: Fighter, events: GameEvent[]): void {
   f.modeT++;
   switch (f.mode) {
+    case 'thrown': {
+      // Released without a throw if the thrower was interrupted.
+      const att = state.fighters[1 - f.side] as FighterState;
+      if (att.mode !== 'throwing') toNeutral(f);
+      return;
+    }
+    case 'throwing': {
+      const tgt = state.fighters[1 - f.side] as FighterState;
+      const hold = (f.moveId ? d.moves[f.moveId]?.grab?.hold : undefined) ?? 1;
+      if (tgt.mode !== 'thrown') {
+        // The throw was broken or interrupted.
+        if (f.mode === 'throwing') toNeutral(f);
+        return;
+      }
+      if (f.modeT >= hold) landThrow(state, f, tgt, d, events);
+      return;
+    }
+    case 'dizzy':
+      f.timer--;
+      if (f.timer > 0) return;
+      f.guard = GUARD_MAX;
+      toNeutral(f);
+      return;
     case 'move': {
       const move = f.moveId ? d.moves[f.moveId] : undefined;
       f.moveT++;
@@ -714,6 +875,84 @@ function advance(f: FighterState, d: Fighter): void {
       else toNeutral(f);
       return;
     default:
+      return;
+  }
+}
+
+function updateGuard(f: FighterState): void {
+  if (f.mode === 'blockstun' || f.mode === 'dizzy') return;
+  if (f.guardWait > 0) f.guardWait--;
+  else if (f.guard < GUARD_MAX) f.guard++;
+}
+
+/* ---------------- Rounds ---------------- */
+
+const POSE_READY: ReadonlySet<Mode> = new Set(['idle', 'walk', 'crouch']);
+
+function updateRound(state: GameState, defs: Pair<Fighter>, events: GameEvent[]): void {
+  const r = state.round;
+  const rules = state.rules;
+  const [a, b] = state.fighters;
+  r.phaseT++;
+  switch (r.phase) {
+    case 'intro':
+      if (r.phaseT === 1) events.push({ type: 'roundStart', round: r.number });
+      if (r.phaseT >= INTRO_TICKS) {
+        r.phase = 'fight';
+        r.phaseT = 0;
+        events.push({ type: 'fight' });
+      }
+      return;
+    case 'fight': {
+      if (rules.training) return;
+      const downA = a.health === 0;
+      const downB = b.health === 0;
+      if (downA || downB) {
+        r.phase = 'ko';
+        r.phaseT = 0;
+        r.winner = downA && downB ? 2 : downA ? 1 : 0;
+        return;
+      }
+      if (rules.roundTicks > 0) {
+        r.timer = Math.max(0, r.timer - 1);
+        if (r.timer === 0) {
+          // Higher share of health left wins (compared without division).
+          const shareA = a.health * defs[1].health;
+          const shareB = b.health * defs[0].health;
+          r.phase = 'timeover';
+          r.phaseT = 0;
+          r.winner = shareA > shareB ? 0 : shareB > shareA ? 1 : 2;
+          events.push({ type: 'timeover' });
+        }
+      }
+      return;
+    }
+    case 'ko':
+    case 'timeover': {
+      if (r.winner === 0 || r.winner === 1) {
+        const w = state.fighters[r.winner];
+        if (r.phaseT >= WIN_POSE_TICKS && POSE_READY.has(w.mode) && w.y === 0) setMode(w, 'win');
+      }
+      if (r.phaseT < ROUND_END_TICKS) return;
+      if (r.winner === 0 || r.winner === 1) r.wins[r.winner]++;
+      events.push({ type: 'roundEnd', winner: r.winner === -1 ? 2 : r.winner });
+      const champ = r.wins[0] >= rules.roundsToWin ? 0 : r.wins[1] >= rules.roundsToWin ? 1 : -1;
+      if (champ !== -1) {
+        r.phase = 'matchEnd';
+        r.phaseT = 0;
+        r.matchWinner = champ;
+        events.push({ type: 'matchEnd', winner: champ });
+        return;
+      }
+      r.number++;
+      r.phase = 'intro';
+      r.phaseT = 0;
+      r.timer = rules.roundTicks;
+      r.winner = -1;
+      resetFighters(state, defs);
+      return;
+    }
+    case 'matchEnd':
       return;
   }
 }

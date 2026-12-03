@@ -59,13 +59,14 @@ export function compileFighter(def: FighterDef, sheet?: SheetDef): Fighter {
           hit: compileHit({ ...p.hit, frames: [0, 0], box: [0, 0, 0, 0] }),
         }
       : null;
-    const { projectile: _p, anim: _a, ...rest } = m;
+    const { projectile: _p, anim: _a, grab: g, ...rest } = m;
     moves[id] = {
       ...rest,
       id,
       anim,
       hurt,
       projectile,
+      grab: g ? { ...g, launch: [px(g.launch[0]), px(g.launch[1])] } : null,
       hits: m.hits.map(compileHit),
       motion: (m.motion ?? []).map(([f, vx, vy]) => [f, px(vx), px(vy)]),
       chain: m.chain ?? [],

@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
     "sprites:placeholder": "node scripts/make-placeholder-sprites.ts",
     "sprites:slice": "node scripts/slice-strip.ts",
-    "sprites:pack": "node scripts/pack-sprites.ts"
+    "sprites:pack": "node scripts/pack-sprites.ts",
+    "audio": "node scripts/make-audio.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

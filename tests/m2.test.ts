@@ -89,13 +89,13 @@ describe('stages', () => {
   });
 
   it('fighters cannot walk further apart than the screen allows', () => {
-    const s = createMatch(FIGHTERS.gon!, FIGHTERS.killua!, { stageWidth: 2000 });
+    const s = createMatch(FIGHTERS.gon!, FIGHTERS.killua!, { stageWidth: 2000, skipIntro: true });
     run(s, 600, Left, Right);
     expect(s.fighters[1].x - s.fighters[0].x).toBeLessThanOrEqual(MAX_SEPARATION);
   });
 
   it('the camera follows the fighters and stays inside the stage', () => {
-    const s = createMatch(FIGHTERS.gon!, FIGHTERS.killua!, { stageWidth: 900 });
+    const s = createMatch(FIGHTERS.gon!, FIGHTERS.killua!, { stageWidth: 900, skipIntro: true });
     expect(cameraX(s, 900)).toBe(450 - 320);
     run(s, 600, Left, Left);
     expect(cameraX(s, 900)).toBe(0);

@@ -1,3 +1,4 @@
+import { TECH_TICKS as TECH_WINDOW } from '../sim/constants';
 import type { Box, FighterDef, HitDef, MoveDef, SheetDef } from '../sim/types';
 
 /**
@@ -66,6 +67,8 @@ const MOVE_IDS = [
   'specialB',
   'specialU',
   'specialD',
+  'grab',
+  'grabBack',
 ] as const;
 
 function hitFields(h: Obj, path: string): void {
@@ -102,6 +105,14 @@ function validateMove(m: Obj, path: string): void {
     m.motion.forEach((mv, i) => tuple(mv, 3, `${path}.motion[${i}]`));
   }
   if (m.invuln !== undefined) tuple(m.invuln, 2, `${path}.invuln`);
+  if (m.grab !== undefined) {
+    const g = obj(m.grab, `${path}.grab`);
+    int(g.damage, `${path}.grab.damage`, 0);
+    int(g.hold, `${path}.grab.hold`, TECH_WINDOW + 1);
+    tuple(g.launch, 2, `${path}.grab.launch`);
+    if (g.swap !== undefined && typeof g.swap !== 'boolean')
+      fail(`${path}.grab.swap`, 'expected true or false');
+  }
   if (m.projectile !== undefined) {
     const p = obj(m.projectile, `${path}.projectile`);
     const at = int(p.atFrame, `${path}.projectile.atFrame`, 0);
