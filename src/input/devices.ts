@@ -1,5 +1,15 @@
 import { Btn } from '../sim/input';
-import { ACTIONS, DEFAULT_PAD, keysToMask, loadKeyBindings, type KeyBindings } from './bindings';
+import {
+  ACTIONS,
+  DEFAULT_KEYS,
+  DEFAULT_PAD,
+  keysToMask,
+  loadKeyBindings,
+  rebind,
+  saveKeyBindings,
+  type Action,
+  type KeyBindings,
+} from './bindings';
 
 const STICK_DEADZONE = 0.5;
 
@@ -16,7 +26,7 @@ export class InputDevices {
   private readonly gameKeys = new Set<string>();
 
   constructor(target: Window = window) {
-    for (const p of this.keys) for (const a of ACTIONS) for (const c of p[a]) this.gameKeys.add(c);
+    this.refreshGameKeys();
     target.addEventListener('keydown', (e) => {
       if (this.gameKeys.has(e.code)) e.preventDefault();
       if (!e.repeat) this.tapped.add(e.code);
@@ -26,6 +36,28 @@ export class InputDevices {
     });
     target.addEventListener('keyup', (e) => this.held.delete(e.code));
     target.addEventListener('blur', () => this.held.clear());
+  }
+
+  private refreshGameKeys(): void {
+    this.gameKeys.clear();
+    for (const p of this.keys) for (const a of ACTIONS) for (const c of p[a]) this.gameKeys.add(c);
+  }
+
+  /** Changes one key and saves the bindings. Enter and Escape stay reserved for menus. */
+  bind(player: 0 | 1, action: Action, code: string): boolean {
+    if (SYSTEM_KEYS.has(code)) return false;
+    rebind(this.keys, player, action, code);
+    this.refreshGameKeys();
+    saveKeyBindings(this.keys);
+    return true;
+  }
+
+  resetBindings(): void {
+    const fresh = structuredClone(DEFAULT_KEYS);
+    this.keys[0] = fresh[0];
+    this.keys[1] = fresh[1];
+    this.refreshGameKeys();
+    saveKeyBindings(this.keys);
   }
 
   /** Menu keys pressed since the last call ('Enter', 'Escape', 'Start'). */

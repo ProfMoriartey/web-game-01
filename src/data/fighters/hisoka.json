@@ -39,12 +39,12 @@
             2
           ],
           "box": [
-            4,
+            3,
             37,
-            35,
+            29,
             17
           ],
-          "damage": 30,
+          "damage": 32,
           "guard": "mid",
           "hitstun": 14,
           "blockstun": 9,
@@ -79,12 +79,12 @@
             1
           ],
           "box": [
-            4,
+            3,
             35,
-            40,
+            33,
             17
           ],
-          "damage": 34,
+          "damage": 36,
           "guard": "mid",
           "hitstun": 16,
           "blockstun": 10,
@@ -121,10 +121,10 @@
           "box": [
             2,
             23,
-            43,
+            35,
             32
           ],
-          "damage": 50,
+          "damage": 53,
           "guard": "mid",
           "hitstun": 18,
           "blockstun": 12,
@@ -153,12 +153,12 @@
             3
           ],
           "box": [
-            6,
+            5,
             35,
-            52,
+            42,
             23
           ],
-          "damage": 72,
+          "damage": 76,
           "guard": "mid",
           "hitstun": 21,
           "blockstun": 14,
@@ -187,12 +187,12 @@
             3
           ],
           "box": [
-            6,
+            5,
             26,
-            46,
+            38,
             29
           ],
-          "damage": 66,
+          "damage": 70,
           "guard": "mid",
           "hitstun": 20,
           "blockstun": 13,
@@ -235,10 +235,10 @@
           "box": [
             0,
             37,
-            37,
+            30,
             55
           ],
-          "damage": 60,
+          "damage": 64,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 12,
@@ -269,9 +269,9 @@
             2
           ],
           "box": [
-            6,
+            5,
             0,
-            37,
+            30,
             12
           ],
           "damage": 24,
@@ -307,12 +307,12 @@
             2
           ],
           "box": [
-            6,
+            5,
             0,
-            55,
+            45,
             12
           ],
-          "damage": 62,
+          "damage": 66,
           "guard": "low",
           "hitstun": 20,
           "blockstun": 12,
@@ -346,7 +346,7 @@
           "box": [
             0,
             -4,
-            37,
+            30,
             35
           ],
           "damage": 40,
@@ -381,7 +381,7 @@
           "box": [
             2,
             -12,
-            43,
+            35,
             40
           ],
           "damage": 64,
@@ -438,10 +438,10 @@
       "kind": "special",
       "stance": "stand",
       "durations": [
+        3,
         4,
-        6,
-        6,
-        10
+        4,
+        6
       ],
       "hits": [],
       "pull": 7
@@ -475,7 +475,7 @@
           6
         ],
         "hit": {
-          "damage": 45,
+          "damage": 48,
           "guard": "mid",
           "hitstun": 16,
           "blockstun": 10,
@@ -507,7 +507,7 @@
             28,
             82
           ],
-          "damage": 76,
+          "damage": 81,
           "guard": "mid",
           "hitstun": 24,
           "blockstun": 16,

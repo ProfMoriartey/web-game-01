@@ -318,10 +318,19 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [x] Art prompts for all six fighters and four stages in `ART_PROMPTS.md`
 - **Done when:** all 8 fighters and 5 stages are playable offline and online.
 
-### M7: Polish
-- [ ] Options menu (volume, controls, screen shake, round count)
-- [ ] Balance pass with frame data tables
-- [ ] Loading and performance pass (atlas sizes, lazy loading)
+### M7: Polish (done)
+- [x] Options menu: music and effects volume, sound on/off, screen shake, match length (best of 1, 3 or 5), saved in the browser
+- [x] Controls screen with key remapping for both players, reset to defaults
+- [x] Frame data tables for every move (`docs/FRAME_DATA.md`, `npm run frame-data`)
+- [x] Balance pass with a CPU round robin (`docs/BALANCE.md`, `npm run balance`): reach of tall fighters' normals, Uvogin's armor and health, Leorio's warp punch speed, health and damage for the weaker kits
+- [x] Performance check: about 0.02 ms simulation and 0.6 ms drawing per frame (budget 16.7 ms); 2.2 MB build
+
+### After M7
+
+1. Real art for all fighters and stages (owner, from `ART_PROMPTS.md`), then a look-and-feel pass with it.
+2. Online test across the internet on the home server; tune input delay if needed.
+3. Balance from real matches.
+4. More fighters (Feitan, Knuckle, Morel, Pitou, Illumi) and Meruem as the arcade's secret boss.
 
 ## 7. Art pipeline
 

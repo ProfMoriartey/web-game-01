@@ -5,7 +5,7 @@ import { Btn } from '../src/sim/input';
 import { createMatch } from '../src/sim/state';
 import { guardDamage } from '../src/sim/step';
 import type { GameEvent, GameState } from '../src/sim/types';
-import { match, run, tap } from './helpers';
+import { match, run, tap, KH } from './helpers';
 
 const { Right, Down, Light, Heavy, Special, Grab, Hatsu, MaxHatsu } = Btn;
 const hits = (events: GameEvent[], side = 0): number[] =>
@@ -91,7 +91,7 @@ describe('Ken', () => {
     expect(s.fighters[1].mode).toBe('ken');
     const events = [...tap(s, Down | Light, 0, 0, Heavy | Grab), ...run(s, 12, 0, Heavy | Grab)];
     expect(events.some((e) => e.type === 'block')).toBe(true);
-    expect(s.fighters[1].health).toBe(960);
+    expect(s.fighters[1].health).toBe(KH);
     expect(s.fighters[1].guard).toBe(100 - (guardDamage(24) >> 1));
   });
 
@@ -145,7 +145,7 @@ describe('Hatsu', () => {
     const events = [...tap(s, MaxHatsu, 0, 0, block), ...run(s, 160, 0, block)];
     expect(events.find((e) => e.type === 'hatsu')).toMatchObject({ max: true });
     expect(events.some((e) => e.type === 'guardCrush')).toBe(true);
-    expect(s.fighters[1].health).toBeLessThan(960);
+    expect(s.fighters[1].health).toBeLessThan(KH);
   });
 
   it('a normal that hits can cancel into Hatsu', () => {

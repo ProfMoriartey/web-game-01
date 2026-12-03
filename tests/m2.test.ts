@@ -9,7 +9,7 @@ import { MAX_SEPARATION } from '../src/sim/constants';
 import { Btn } from '../src/sim/input';
 import { px } from '../src/sim/math/fixed';
 import { createMatch } from '../src/sim/state';
-import { match, run, tap } from './helpers';
+import { match, run, tap, KH } from './helpers';
 
 const { Left, Right, Special, Light } = Btn;
 
@@ -21,7 +21,7 @@ describe('projectiles', () => {
     expect(seen).toBe(true);
     expect(s.projectiles).toHaveLength(1);
     run(s, 80);
-    expect(s.fighters[1].health).toBe(960 - 70);
+    expect(s.fighters[1].health).toBe(KH - 70);
     expect(s.projectiles).toHaveLength(0);
   });
 
@@ -39,7 +39,7 @@ describe('projectiles', () => {
     tap(s, Special, 0, 0, Right);
     const events = run(s, 100, 0, Right);
     expect(events.some((e) => e.type === 'block')).toBe(true);
-    expect(s.fighters[1].health).toBe(960);
+    expect(s.fighters[1].health).toBe(KH);
   });
 
   it("Killua's yo-yo hits going out and coming back", () => {
@@ -77,7 +77,7 @@ describe('per-frame hurtboxes', () => {
     const still = match(52);
     tap(still, Light);
     run(still, 12);
-    expect(still.fighters[1].health).toBe(960);
+    expect(still.fighters[1].health).toBe(KH);
   });
 });
 

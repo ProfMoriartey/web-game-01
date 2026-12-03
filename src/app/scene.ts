@@ -2,6 +2,7 @@ import type { AudioEngine } from '../audio/audio';
 import type { InputDevices } from '../input/devices';
 import { MenuInput, type MenuFrame } from '../input/menuInput';
 import type { SpriteBank } from '../render/sprites';
+import type { GameSettings } from './settings';
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from './config';
 
 /** One screen of the game: title, menus, the match... */
@@ -20,6 +21,7 @@ export interface Services {
   devices: InputDevices;
   audio: AudioEngine;
   sprites: SpriteBank;
+  settings: GameSettings;
   /** Moves to another scene with a short fade. */
   go(next: Scene): void;
   debug: boolean;

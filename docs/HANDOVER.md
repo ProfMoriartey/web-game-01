@@ -4,16 +4,17 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M6 done. 8 fighters, 5 stages with their own music, Arcade (7 fights, Netero as boss), Versus, Versus CPU with 5 levels, Online and Training. All art is script-drawn placeholders.
-- **Current milestone:** M7, polish (see `PLAN.md` section 6); art (owner) in parallel
+- **Phase:** M7 done; every milestone in `PLAN.md` is complete. The game is feature-complete with placeholder art: 8 fighters, 5 stages, Arcade, Versus, Versus CPU, Online, Training, Options with key remapping.
+- **Current focus:** real art (owner), the cross-internet online test, then the "After M7" list in `PLAN.md`
 - **Last updated:** 2026-12-03
 
 ## Next steps
 
-1. Owner: set up the home server (`docs/HOSTING.md`) and play one online match across the internet; report ping, rollbacks and any desync.
-2. Art (owner): start with the reference sheets, then idle and walk strips, fighter by fighter (`ART_PROMPTS.md`, `art/README.md`).
-3. M7: options menu (volume, controls remapping, screen shake, round count, CPU level), balance pass with frame data tables, performance pass.
-4. Balance: play each matchup against the CPU at Expert and note anything that feels unfair.
+1. Owner: make the art from `ART_PROMPTS.md` (reference sheets first, then idle and walk per fighter); slice and pack with `art/README.md`.
+2. Owner: set up the home server (`docs/HOSTING.md`) and play one online match across the internet; report ping, rollbacks, any desync.
+3. Once real sprites are in: check anchors and hitboxes in the editor, then a look-and-feel pass (hit sparks, cut-ins, stage art).
+4. Balance from real matches; `npm run balance` after every data change to catch big swings.
+5. More fighters (Feitan, Knuckle, Morel, Pitou, Illumi; Meruem as secret arcade boss) when the owner wants them.
 
 ## Decisions
 
@@ -73,8 +74,19 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-03 | CPU runs outside the simulation with its own seeded random numbers; levels change reaction, blocking, aggression, combos, anti-air, throw breaks and Nen use | Offline only, easy to tune |
 | 2026-12-03 | Arcade: every other fighter once, Netero last (Uvogin for Netero players), levels rising to Hunter | A clear climb with a boss |
 | 2026-12-03 | Online matches use a random stage picked by the host (protocol version 2) | Variety without another lobby step |
+| 2026-12-03 | Match length option applies offline only; online stays best of 3 | Both machines must agree without another handshake |
+| 2026-12-03 | Tall fighters' normals keep 40% of their extra size as extra reach | Full scaling gave Uvogin nearly double Gon's reach (96% CPU win rate) |
+| 2026-12-03 | Balance checked with a CPU round robin at Expert; target: nobody far outside 30–70% | A cheap, repeatable guard against big outliers until real players weigh in |
+| 2026-12-03 | No performance work needed (0.6 ms of a 16.7 ms frame) | Measured on the busiest stage with the biggest fighter |
 
 ## Session log
+
+### 2026-12-03: M7 polish
+- Options screen (music, effects, sound, screen shake, match length) and Controls screen with live key remapping for both players and reset; saved in the browser. Main menu: Arcade, Versus, Vs CPU, Online, Training, Options.
+- `scripts/frame-data.ts` → `docs/FRAME_DATA.md` (startup, active, recovery, damage, guard, on hit, on block for every move).
+- `scripts/balance.sim.ts` (`npm run balance`) → `docs/BALANCE.md`. First run: Uvogin 96%, Leorio 80%, Killua 16%. Changes: tall fighters' normal reach, Uvogin armor only on charging moves and less health and damage, Leorio's warp punch slower and weaker, health and damage buffs for Killua, Kurapika, Chrollo and Hisoka, shorter Bungee Pull recovery. CPU fixes: sees warp attacks as threats, only throws projectiles that can reach, uses Bungee Pull. Final: 25–65%.
+- Performance: 0.02 ms simulation and 0.6 ms drawing per frame; 2.2 MB build.
+- Tests: 155 passing; tests now read fighter health from data instead of fixed numbers.
 
 ### 2026-12-03: M6 starter roster and content
 - Six new fighters in `src/data/fighters/*.json` (written with a scaling builder, then tuned): Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero; roster loads every fighter file automatically in `ROSTER_ORDER`.
@@ -164,7 +176,7 @@ None right now.
 - Grab, Hatsu and Max Hatsu buttons are read but do nothing yet (throws in M3, Nen in M4).
 - All sprites and stages are script-drawn placeholders until the art arrives.
 - Chrollo shows his own special animation while using a stolen move (the stolen move's sprite isn't in his sheet).
-- Balance is untested by real players.
+- Balance is only checked CPU against CPU; Killua and Chrollo are the weakest in the CPU's hands.
 - Frame advantage for projectiles hit from far away reads large (it measures recovery, not distance); fine for now.
 - Some older Safari versions can't play Ogg; the game falls back to `.mp3`, which may add a tiny gap at the music loop point.
 - No sound or volume options screen yet (only mute); planned for M7.

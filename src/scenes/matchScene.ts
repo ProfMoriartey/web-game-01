@@ -339,7 +339,7 @@ export class MatchScene implements Scene {
       debug: this.s.debug,
       training: this.training ? this.info : null,
       red: this.red,
-      shake: this.shake,
+      shake: this.s.settings.shake ? this.shake : 0,
       pause: this.paused ? { items: this.pauseItems(), selected: this.pauseSel } : null,
       cutin: this.cutin,
       status: this.driver.status(),
@@ -351,9 +351,12 @@ export class MatchScene implements Scene {
     const a = this.roster[this.p1];
     const b = this.roster[this.p2];
     if (!a || !b) throw new Error('Unknown fighter');
+    // Online both machines must agree, so match length is fixed there.
+    const offline = this.mode !== 'online' && this.mode !== 'nettest';
     const state = createMatch(a, b, {
       stageWidth: this.stage.width,
       training: this.training,
+      ...(offline ? { roundsToWin: this.s.settings.roundsToWin } : {}),
       ...(this.options.seed !== undefined ? { seed: this.options.seed } : {}),
     });
     this.red = [a.health, b.health];

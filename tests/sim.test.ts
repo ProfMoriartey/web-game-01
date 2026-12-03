@@ -5,7 +5,7 @@ import { ROUND_END_TICKS } from '../src/sim/constants';
 import { Btn } from '../src/sim/input';
 import { px } from '../src/sim/math/fixed';
 import { FIGHTER_DEFS } from '../src/data/fighters';
-import { match, play, roster, run, tap } from './helpers';
+import { match, play, roster, run, tap, KH } from './helpers';
 
 const { Left, Right, Up, Down, Light, Heavy, Special } = Btn;
 
@@ -120,14 +120,14 @@ describe('hits', () => {
     const events = [...tap(s, Light), ...run(s, 10)];
     const hit = events.find((e) => e.type === 'hit');
     expect(hit).toMatchObject({ attacker: 0, damage: 30 });
-    expect(s.fighters[1].health).toBe(960 - 30);
+    expect(s.fighters[1].health).toBe(KH - 30);
   });
 
   it('a whiffed jab does nothing', () => {
     const s = match(150);
     tap(s, Light);
     run(s, 20);
-    expect(s.fighters[1].health).toBe(960);
+    expect(s.fighters[1].health).toBe(KH);
   });
 
   it('hitstop freezes the action after contact', () => {
@@ -145,26 +145,26 @@ describe('hits', () => {
     const s = match(20);
     const events = [...tap(s, Light, 0, 0, Right), ...run(s, 10, 0, Right)];
     expect(events.some((e) => e.type === 'block')).toBe(true);
-    expect(s.fighters[1].health).toBe(960);
+    expect(s.fighters[1].health).toBe(KH);
   });
 
   it('a low hits a standing blocker but not a crouching one', () => {
     const standing = match(20);
     tap(standing, Down | Light, 0, 0, Right);
     run(standing, 10, 0, Right);
-    expect(standing.fighters[1].health).toBeLessThan(960);
+    expect(standing.fighters[1].health).toBeLessThan(KH);
 
     const crouching = match(20);
     tap(crouching, Down | Light, 0, 0, Right | Down);
     run(crouching, 10, 0, Right | Down);
-    expect(crouching.fighters[1].health).toBe(960);
+    expect(crouching.fighters[1].health).toBe(KH);
   });
 
   it('a jump-in must be blocked standing', () => {
     const s = match(70);
     run(s, 12, Up | Right, Right | Down);
-    for (let i = 0; i < 30 && s.fighters[1].health === 960; i++) tap(s, Light, 0, 0, Right | Down);
-    expect(s.fighters[1].health).toBeLessThan(960);
+    for (let i = 0; i < 30 && s.fighters[1].health === KH; i++) tap(s, Light, 0, 0, Right | Down);
+    expect(s.fighters[1].health).toBeLessThan(KH);
   });
 
   it('light attacks chain and later hits are scaled', () => {
@@ -172,7 +172,7 @@ describe('hits', () => {
     const events = [...tap(s, Light), ...run(s, 6), ...tap(s, Light), ...run(s, 20)];
     const hits = events.filter((e) => e.type === 'hit');
     expect(hits.map((h) => h.type === 'hit' && h.damage)).toEqual([30, 29]);
-    expect(s.fighters[1].health).toBe(960 - 59);
+    expect(s.fighters[1].health).toBe(KH - 59);
   });
 
   it('the combo ends when the target recovers', () => {
@@ -221,7 +221,7 @@ describe('hits', () => {
       run(s, 1, i === 0 ? Up | Heavy : 0);
       modes.add(s.fighters[1].mode);
     }
-    expect(s.fighters[1].health).toBeLessThan(960);
+    expect(s.fighters[1].health).toBeLessThan(KH);
     expect(modes.has('launched')).toBe(true);
   });
 
@@ -233,6 +233,6 @@ describe('hits', () => {
     expect(events.find((e) => e.type === 'roundEnd')).toMatchObject({ winner: 0 });
     expect(s.round.wins).toEqual([1, 0]);
     expect(s.round.number).toBe(2);
-    expect(s.fighters[1].health).toBe(960);
+    expect(s.fighters[1].health).toBe(KH);
   });
 });

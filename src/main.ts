@@ -1,6 +1,7 @@
 import { GameLoop } from './app/loop';
 import { SceneManager, type Services } from './app/scene';
 import { AudioEngine } from './audio/audio';
+import { loadSettings } from './app/settings';
 import { SHEETS } from './data/fighters';
 import { InputDevices } from './input/devices';
 import { drawDebugOverlay } from './render/debugOverlay';
@@ -21,6 +22,7 @@ const services: Services = {
   devices,
   audio: new AudioEngine(),
   sprites,
+  settings: loadSettings(),
   go: (next) => scenes.go(next),
   debug: false,
 };

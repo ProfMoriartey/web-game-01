@@ -4,7 +4,7 @@
   "nen": "Conjurer",
   "color": "#3e5fb8",
   "aura": "#c8a2ff",
-  "health": 980,
+  "health": 1000,
   "height": 62,
   "crouchHeight": 42,
   "width": 11,
@@ -44,7 +44,7 @@
             34,
             15
           ],
-          "damage": 30,
+          "damage": 36,
           "guard": "mid",
           "hitstun": 14,
           "blockstun": 9,
@@ -84,7 +84,7 @@
             40,
             15
           ],
-          "damage": 34,
+          "damage": 41,
           "guard": "mid",
           "hitstun": 16,
           "blockstun": 10,
@@ -124,7 +124,7 @@
             43,
             27
           ],
-          "damage": 50,
+          "damage": 61,
           "guard": "mid",
           "hitstun": 18,
           "blockstun": 12,
@@ -158,7 +158,7 @@
             51,
             20
           ],
-          "damage": 72,
+          "damage": 87,
           "guard": "mid",
           "hitstun": 21,
           "blockstun": 14,
@@ -192,7 +192,7 @@
             60,
             14
           ],
-          "damage": 66,
+          "damage": 80,
           "guard": "mid",
           "hitstun": 20,
           "blockstun": 13,
@@ -238,7 +238,7 @@
             37,
             47
           ],
-          "damage": 60,
+          "damage": 73,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 12,
@@ -274,7 +274,7 @@
             37,
             12
           ],
-          "damage": 24,
+          "damage": 26,
           "guard": "low",
           "hitstun": 12,
           "blockstun": 8,
@@ -312,7 +312,7 @@
             54,
             12
           ],
-          "damage": 62,
+          "damage": 75,
           "guard": "low",
           "hitstun": 20,
           "blockstun": 12,
@@ -349,7 +349,7 @@
             37,
             30
           ],
-          "damage": 40,
+          "damage": 44,
           "guard": "high",
           "hitstun": 16,
           "blockstun": 10,
@@ -384,7 +384,7 @@
             43,
             35
           ],
-          "damage": 64,
+          "damage": 70,
           "guard": "high",
           "hitstun": 18,
           "blockstun": 12,
@@ -456,7 +456,7 @@
             44,
             22
           ],
-          "damage": 90,
+          "damage": 109,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 14,
@@ -505,7 +505,7 @@
             28,
             80
           ],
-          "damage": 78,
+          "damage": 86,
           "guard": "mid",
           "hitstun": 24,
           "blockstun": 16,

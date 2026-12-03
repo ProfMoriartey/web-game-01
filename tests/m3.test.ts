@@ -11,7 +11,7 @@ import { Btn } from '../src/sim/input';
 import { createMatch } from '../src/sim/state';
 import { guardDamage } from '../src/sim/step';
 import type { GameState } from '../src/sim/types';
-import { match, run, tap } from './helpers';
+import { match, run, tap, KH } from './helpers';
 
 const { Left, Right, Light, Grab, Down } = Btn;
 
@@ -46,7 +46,7 @@ describe('round flow', () => {
   it('time over gives the round to whoever has more health left', () => {
     const s = match();
     s.fighters[0].health = 500; // 50% of 1000
-    s.fighters[1].health = 500; // 52% of 960
+    s.fighters[1].health = Math.ceil(KH * 0.55); // 55% of Killua's health
     s.round.timer = 2;
     const events = run(s, 5);
     expect(events.some((e) => e.type === 'timeover')).toBe(true);
@@ -110,7 +110,7 @@ describe('throws', () => {
     const events = [...tap(s, Grab, 0, 0, block), ...run(s, 80, 0, block)];
     expect(events.some((e) => e.type === 'grabbed')).toBe(true);
     expect(events.find((e) => e.type === 'throw')).toMatchObject({ attacker: 0, damage: 110 });
-    expect(s.fighters[1].health).toBe(960 - 110);
+    expect(s.fighters[1].health).toBe(KH - 110);
   });
 
   it('a throw misses from too far away', () => {
@@ -128,7 +128,7 @@ describe('throws', () => {
     const events = [...tap(s, 0, Grab), ...run(s, 40)];
     expect(events.some((e) => e.type === 'tech')).toBe(true);
     expect(events.some((e) => e.type === 'throw')).toBe(false);
-    expect(s.fighters[1].health).toBe(960);
+    expect(s.fighters[1].health).toBe(KH);
   });
 
   it('pressing Grab too late does not break it', () => {
@@ -145,7 +145,7 @@ describe('throws', () => {
     const events = [...tap(s, Grab, Grab), ...run(s, 30)];
     expect(events.some((e) => e.type === 'tech')).toBe(true);
     expect(s.fighters[0].health).toBe(1000);
-    expect(s.fighters[1].health).toBe(960);
+    expect(s.fighters[1].health).toBe(KH);
   });
 
   it('a back throw puts the opponent on the other side', () => {
@@ -153,7 +153,7 @@ describe('throws', () => {
     tap(s, Left | Grab);
     run(s, 90);
     expect(s.fighters[1].x).toBeLessThan(s.fighters[0].x);
-    expect(s.fighters[1].health).toBe(960 - 110);
+    expect(s.fighters[1].health).toBe(KH - 110);
   });
 
   it('cannot throw someone in the air or in blockstun', () => {

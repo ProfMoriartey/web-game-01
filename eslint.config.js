@@ -21,7 +21,7 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node } },
   },
   {
-    files: ['tests/**/*.ts'],
+    files: ['tests/**/*.ts', 'scripts/**/*.sim.ts'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
   },
   {

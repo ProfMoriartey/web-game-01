@@ -55,12 +55,12 @@ describe('roster', () => {
 });
 
 describe('Uvogin: super armor', () => {
-  it('a jab during his heavy hurts him but does not stop it', () => {
+  it('a jab during his charging heavy hurts him but does not stop it', () => {
     const s = vs('uvogin', 'gon', 36);
-    const events = [...tap(s, Heavy, Light), ...run(s, 40)];
+    const events = [...tap(s, Right | Heavy, Light), ...run(s, 40)];
     expect(events.some((e) => e.type === 'armor' && e.side === 0)).toBe(true);
     expect(hitsBy(events, 0).length).toBeGreaterThan(0);
-    expect(s.fighters[0].health).toBeLessThan(1250);
+    expect(s.fighters[0].health).toBeLessThan(FIGHTERS.uvogin!.health);
   });
 
   it('guard-breaking hits go through armor', () => {
@@ -76,13 +76,15 @@ describe('Uvogin: super armor', () => {
 describe('Leorio: warp punch', () => {
   it('lands on the opponent from across the screen', () => {
     const s = vs('leorio', 'gon', 300);
-    const events = [...tap(s, Special), ...run(s, 40)];
-    expect(hitsBy(events, 0)).toEqual([70]);
+    const events = [...tap(s, Special), ...run(s, 50)];
+    expect(hitsBy(events, 0)).toEqual([
+      FIGHTER_DEFS.leorio!.moves.specialN!.projectile!.hit.damage,
+    ]);
   });
 
   it('can be blocked', () => {
     const s = vs('leorio', 'gon', 300);
-    const events = [...tap(s, Special, 0, 0, Right), ...run(s, 40, 0, Right)];
+    const events = [...tap(s, Special, 0, 0, Right), ...run(s, 50, 0, Right)];
     expect(events.some((e) => e.type === 'block' && e.attacker === 0)).toBe(true);
   });
 });
@@ -116,10 +118,12 @@ describe('Kurapika: Emperor Time', () => {
     tap(s, Hatsu);
     run(s, 120);
     expect(s.fighters[0].install).toBeGreaterThan(0);
-    expect(s.fighters[0].health).toBeLessThan(980);
+    expect(s.fighters[0].health).toBeLessThan(FIGHTER_DEFS.kurapika!.health);
     s.fighters[0].x = s.fighters[1].x - px(20);
     const events = [...tap(s, Light), ...run(s, 10)];
-    expect(hitsBy(events, 0)).toEqual([37]);
+    expect(hitsBy(events, 0)).toEqual([
+      Math.floor((FIGHTER_DEFS.kurapika!.moves.lightA!.hits[0]!.damage * 125) / 100),
+    ]);
   });
 });
 

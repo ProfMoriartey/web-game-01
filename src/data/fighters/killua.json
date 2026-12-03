@@ -4,7 +4,7 @@
   "nen": "Transmuter",
   "color": "#5d7fd6",
   "aura": "#bcd8ff",
-  "health": 960,
+  "health": 1040,
   "height": 51,
   "crouchHeight": 34,
   "width": 11,
@@ -44,7 +44,7 @@
             22,
             14
           ],
-          "damage": 26,
+          "damage": 29,
           "guard": "mid",
           "hitstun": 13,
           "blockstun": 8,
@@ -84,7 +84,7 @@
             26,
             14
           ],
-          "damage": 30,
+          "damage": 34,
           "guard": "mid",
           "hitstun": 15,
           "blockstun": 9,
@@ -124,7 +124,7 @@
             32,
             22
           ],
-          "damage": 44,
+          "damage": 49,
           "guard": "mid",
           "hitstun": 17,
           "blockstun": 11,
@@ -158,7 +158,7 @@
             38,
             12
           ],
-          "damage": 64,
+          "damage": 72,
           "guard": "mid",
           "hitstun": 20,
           "blockstun": 13,
@@ -204,7 +204,7 @@
             30,
             18
           ],
-          "damage": 58,
+          "damage": 73,
           "guard": "mid",
           "hitstun": 19,
           "blockstun": 12,
@@ -238,7 +238,7 @@
             28,
             40
           ],
-          "damage": 54,
+          "damage": 60,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 12,
@@ -274,7 +274,7 @@
             24,
             12
           ],
-          "damage": 22,
+          "damage": 24,
           "guard": "low",
           "hitstun": 12,
           "blockstun": 8,
@@ -312,7 +312,7 @@
             36,
             12
           ],
-          "damage": 56,
+          "damage": 63,
           "guard": "low",
           "hitstun": 20,
           "blockstun": 12,
@@ -349,7 +349,7 @@
             26,
             24
           ],
-          "damage": 36,
+          "damage": 40,
           "guard": "high",
           "hitstun": 15,
           "blockstun": 9,
@@ -384,7 +384,7 @@
             28,
             30
           ],
-          "damage": 58,
+          "damage": 64,
           "guard": "high",
           "hitstun": 17,
           "blockstun": 11,
@@ -429,7 +429,7 @@
             30,
             26
           ],
-          "damage": 84,
+          "damage": 105,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 14,
@@ -470,7 +470,7 @@
             26,
             72
           ],
-          "damage": 72,
+          "damage": 81,
           "guard": "mid",
           "hitstun": 24,
           "blockstun": 16,

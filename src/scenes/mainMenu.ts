@@ -4,7 +4,7 @@ import type { MenuFrame } from '../input/menuInput';
 import { drawText } from '../render/pixelFont';
 import { COLORS, drawBackdrop, drawHint, drawMenu, drawPanel } from '../render/ui';
 import { CharacterSelectScene } from './characterSelect';
-import { ControlsScene } from './controls';
+import { OptionsScene } from './options';
 import { MatchScene } from './matchScene';
 import { OnlineMenuScene } from './online';
 import { VersusScene } from './versus';
@@ -21,15 +21,7 @@ export class MainMenuScene implements Scene {
   }
 
   private items(): string[] {
-    const items = [
-      'ARCADE',
-      'VERSUS',
-      'VS CPU',
-      'ONLINE',
-      'TRAINING',
-      'CONTROLS',
-      `SOUND: ${this.s.audio.settings.muted ? 'OFF' : 'ON'}`,
-    ];
+    const items = ['ARCADE', 'VERSUS', 'VS CPU', 'ONLINE', 'TRAINING', 'OPTIONS'];
     // Developer check of rollback on a fake laggy network, in one window.
     if (import.meta.env.DEV) items.push('NETPLAY TEST');
     return items;
@@ -55,8 +47,7 @@ export class MainMenuScene implements Scene {
     if (item === 'VS CPU') this.s.go(new CharacterSelectScene(this.s, 'cpu'));
     if (item === 'ONLINE') this.s.go(new OnlineMenuScene(this.s));
     if (item === 'TRAINING') this.s.go(new CharacterSelectScene(this.s, 'training'));
-    if (item === 'CONTROLS') this.s.go(new ControlsScene(this.s));
-    if (item.startsWith('SOUND')) this.s.audio.toggleMute();
+    if (item === 'OPTIONS') this.s.go(new OptionsScene(this.s));
     if (item === 'NETPLAY TEST') {
       const s = this.s;
       s.go(

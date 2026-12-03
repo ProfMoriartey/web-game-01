@@ -4,7 +4,7 @@
   "nen": "Enhancer",
   "color": "#7a5230",
   "aura": "#ffb35a",
-  "health": 1250,
+  "health": 1120,
   "height": 96,
   "crouchHeight": 64,
   "width": 26,
@@ -39,12 +39,12 @@
             2
           ],
           "box": [
-            4,
+            3,
             50,
-            46,
+            33,
             23
           ],
-          "damage": 39,
+          "damage": 34,
           "guard": "mid",
           "hitstun": 14,
           "blockstun": 9,
@@ -79,12 +79,12 @@
             1
           ],
           "box": [
-            4,
+            3,
             46,
-            54,
+            38,
             23
           ],
-          "damage": 44,
+          "damage": 39,
           "guard": "mid",
           "hitstun": 16,
           "blockstun": 10,
@@ -119,12 +119,12 @@
             3
           ],
           "box": [
-            2,
+            1,
             31,
-            58,
+            41,
             42
           ],
-          "damage": 65,
+          "damage": 57,
           "guard": "mid",
           "hitstun": 18,
           "blockstun": 12,
@@ -153,12 +153,12 @@
             3
           ],
           "box": [
-            6,
+            4,
             46,
-            69,
+            49,
             31
           ],
-          "damage": 94,
+          "damage": 83,
           "guard": "mid",
           "hitstun": 21,
           "blockstun": 14,
@@ -166,11 +166,7 @@
           "hitstop": 11
         }
       ],
-      "cancelable": true,
-      "armor": [
-        0,
-        1
-      ]
+      "cancelable": true
     },
     "heavyFwd": {
       "name": "Charging Punch",
@@ -191,12 +187,12 @@
             3
           ],
           "box": [
-            6,
+            4,
             35,
-            61,
+            43,
             38
           ],
-          "damage": 86,
+          "damage": 76,
           "guard": "mid",
           "hitstun": 20,
           "blockstun": 13,
@@ -243,10 +239,10 @@
           "box": [
             0,
             50,
-            50,
+            36,
             73
           ],
-          "damage": 78,
+          "damage": 69,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 12,
@@ -277,12 +273,12 @@
             2
           ],
           "box": [
-            6,
+            4,
             0,
-            50,
+            36,
             12
           ],
-          "damage": 31,
+          "damage": 27,
           "guard": "low",
           "hitstun": 12,
           "blockstun": 8,
@@ -315,12 +311,12 @@
             2
           ],
           "box": [
-            6,
+            4,
             0,
-            73,
+            52,
             12
           ],
-          "damage": 81,
+          "damage": 71,
           "guard": "low",
           "hitstun": 20,
           "blockstun": 12,
@@ -333,11 +329,7 @@
           ]
         }
       ],
-      "cancelable": true,
-      "armor": [
-        0,
-        1
-      ]
+      "cancelable": true
     },
     "airLight": {
       "name": "Air Elbow",
@@ -358,10 +350,10 @@
           "box": [
             0,
             -4,
-            50,
+            36,
             46
           ],
-          "damage": 52,
+          "damage": 46,
           "guard": "high",
           "hitstun": 16,
           "blockstun": 10,
@@ -391,12 +383,12 @@
             2
           ],
           "box": [
-            2,
+            1,
             -12,
-            58,
+            41,
             54
           ],
-          "damage": 83,
+          "damage": 73,
           "guard": "high",
           "hitstun": 18,
           "blockstun": 12,
@@ -488,10 +480,6 @@
           "push": 30,
           "hitstop": 10
         }
-      ],
-      "armor": [
-        0,
-        1
       ]
     },
     "specialU": {
@@ -528,10 +516,6 @@
             7
           ]
         }
-      ],
-      "armor": [
-        0,
-        1
       ]
     },
     "ko": {
@@ -725,7 +709,7 @@
         }
       ],
       "grab": {
-        "damage": 160,
+        "damage": 140,
         "hold": 30,
         "launch": [
           3,
@@ -765,7 +749,7 @@
         }
       ],
       "grab": {
-        "damage": 160,
+        "damage": 140,
         "hold": 30,
         "launch": [
           2.4,

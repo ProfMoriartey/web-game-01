@@ -205,7 +205,8 @@ export class CpuPlayer {
       (p) =>
         p.owner === opp.side &&
         Math.abs(toPx(p.x - me.x)) < 110 &&
-        Math.sign(p.vx) === Math.sign(me.x - p.x),
+        // Travelling toward us, or appearing on top of us (a warp attack).
+        (Math.sign(p.vx) === Math.sign(me.x - p.x) || Math.abs(toPx(p.x - me.x)) < 40),
     );
     const move = opp.mode === 'move' && opp.moveId ? od.moves[opp.moveId] : undefined;
     const key = move ? `${opp.moveId}@${opp.modeT - opp.moveT}` : '';
@@ -249,8 +250,19 @@ export class CpuPlayer {
     dist: number,
   ): void {
     const has = (id: MoveId): boolean => Boolean(d.moves[id]);
-    const projectile = d.moves.specialN?.projectile && !d.moves.specialN.steal;
+    const shot = d.moves.specialN?.projectile;
+    // Only throw a projectile that can reach from here (a yo-yo is short-ranged).
+    const projectile = Boolean(
+      shot && !d.moves.specialN?.steal && (shot.atTarget || projectileRange(shot) >= dist - 20),
+    );
     const attack = this.chance(this.level.aggression);
+
+    // Hisoka: yank a tagged opponent in, then go for a combo.
+    if (d.moves.specialB?.pull && opp.tag > 0 && dist > 50 && this.chance(0.7)) {
+      this.press(back | Special, 2, 12);
+      this.combo(me, d, fwd);
+      return;
+    }
 
     // Nen: Hatsu or Ko when it's likely to land, Ren from far away.
     if (me.aura >= 100 && dist < 60 && this.chance(this.level.nen * 0.25)) {
@@ -324,6 +336,19 @@ export class CpuPlayer {
     for (let i = 0; i < hold; i++) this.queue.push(mask);
     for (let i = 0; i < gap; i++) this.queue.push(mask & DIRS & ~Up);
   }
+}
+
+/** Furthest a projectile gets from its thrower, in pixels (simulated with its speed and slowdown). */
+function projectileRange(p: NonNullable<Move['projectile']>): number {
+  let x = p.offset[0];
+  let v = p.speed[0];
+  let best = x;
+  for (let t = 0; t < p.life; t++) {
+    x += v;
+    v += p.accel[0];
+    best = Math.max(best, x);
+  }
+  return toPx(best + p.box[0] + p.box[2]);
 }
 
 /** How far a move's hitboxes reach in front of the body, in pixels. */

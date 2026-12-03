@@ -5,6 +5,8 @@ import { step } from '../src/sim/step';
 import type { GameEvent, GameState } from '../src/sim/types';
 
 export const roster = FIGHTERS;
+/** Killua's health (tests use Killua as the usual opponent). */
+export const KH = FIGHTERS.killua!.health;
 
 /** Gon (P1, left) vs Killua (P2, right), optionally a set distance apart in pixels. */
 export function match(distance?: number): GameState {

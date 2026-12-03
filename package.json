@@ -12,13 +12,15 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.balance.json --noEmit",
     "sprites:placeholder": "node scripts/make-placeholder-sprites.ts",
     "sprites:slice": "node scripts/slice-strip.ts",
     "sprites:pack": "node scripts/pack-sprites.ts",
     "audio": "node scripts/make-audio.ts",
     "peer:local": "peerjs --host 127.0.0.1 --port 9000 --path /peerjs",
-    "dev:online": "VITE_PEER_HOST=127.0.0.1 VITE_PEER_PORT=9000 VITE_PEER_PATH=/peerjs VITE_PEER_SECURE=false VITE_ICE_SERVERS=[] vite"
+    "dev:online": "VITE_PEER_HOST=127.0.0.1 VITE_PEER_PORT=9000 VITE_PEER_PATH=/peerjs VITE_PEER_SECURE=false VITE_ICE_SERVERS=[] vite",
+    "frame-data": "node scripts/frame-data.ts",
+    "balance": "vitest run --config vitest.balance.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

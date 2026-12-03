@@ -4,7 +4,7 @@
   "nen": "Specialist",
   "color": "#1c1c26",
   "aura": "#b0b8ff",
-  "health": 990,
+  "health": 1000,
   "height": 65,
   "crouchHeight": 44,
   "width": 12,
@@ -44,7 +44,7 @@
             31,
             16
           ],
-          "damage": 30,
+          "damage": 33,
           "guard": "mid",
           "hitstun": 14,
           "blockstun": 9,
@@ -84,7 +84,7 @@
             36,
             16
           ],
-          "damage": 34,
+          "damage": 37,
           "guard": "mid",
           "hitstun": 16,
           "blockstun": 10,
@@ -124,7 +124,7 @@
             39,
             29
           ],
-          "damage": 50,
+          "damage": 55,
           "guard": "mid",
           "hitstun": 18,
           "blockstun": 12,
@@ -158,7 +158,7 @@
             47,
             21
           ],
-          "damage": 72,
+          "damage": 79,
           "guard": "mid",
           "hitstun": 21,
           "blockstun": 14,
@@ -192,7 +192,7 @@
             42,
             26
           ],
-          "damage": 66,
+          "damage": 73,
           "guard": "mid",
           "hitstun": 20,
           "blockstun": 13,
@@ -238,7 +238,7 @@
             34,
             49
           ],
-          "damage": 60,
+          "damage": 66,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 12,
@@ -312,7 +312,7 @@
             49,
             12
           ],
-          "damage": 62,
+          "damage": 68,
           "guard": "low",
           "hitstun": 20,
           "blockstun": 12,
@@ -450,7 +450,7 @@
             38,
             20
           ],
-          "damage": 88,
+          "damage": 97,
           "guard": "mid",
           "hitstun": 22,
           "blockstun": 14,
@@ -499,7 +499,7 @@
             28,
             78
           ],
-          "damage": 76,
+          "damage": 84,
           "guard": "mid",
           "hitstun": 24,
           "blockstun": 16,
