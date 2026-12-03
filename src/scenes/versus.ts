@@ -3,7 +3,7 @@ import type { Scene, Services } from '../app/scene';
 import { FIGHTER_DEFS, SHEETS } from '../data/fighters';
 import type { MenuFrame } from '../input/menuInput';
 import { drawText } from '../render/pixelFont';
-import { COLORS, drawBackdrop, drawFighterAnim } from '../render/ui';
+import { COLORS, drawBackdrop, drawFighterAnim, fitScale } from '../render/ui';
 
 const LENGTH = 150;
 
@@ -38,7 +38,17 @@ export class VersusScene implements Scene {
     ctx.fillStyle = 'rgba(90, 168, 255, 0.18)';
     ctx.fillRect(SCREEN_WIDTH / 2, 0, SCREEN_WIDTH / 2, SCREEN_HEIGHT);
     const slide = Math.max(0, 40 - this.t) * 6;
-    drawFighterAnim(ctx, this.s.sprites, SHEETS[this.p1], 'idle', this.t, 150 - slide, 280, 1, 4);
+    drawFighterAnim(
+      ctx,
+      this.s.sprites,
+      SHEETS[this.p1],
+      'idle',
+      this.t,
+      150 - slide,
+      280,
+      1,
+      fitScale(FIGHTER_DEFS[this.p1]?.height ?? 60, 220, 4),
+    );
     drawFighterAnim(
       ctx,
       this.s.sprites,
@@ -48,7 +58,7 @@ export class VersusScene implements Scene {
       SCREEN_WIDTH - 150 + slide,
       280,
       -1,
-      4,
+      fitScale(FIGHTER_DEFS[this.p2]?.height ?? 60, 220, 4),
     );
     const n1 = FIGHTER_DEFS[this.p1]?.name ?? this.p1;
     const n2 = FIGHTER_DEFS[this.p2]?.name ?? this.p2;

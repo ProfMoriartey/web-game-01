@@ -29,9 +29,20 @@ export type SoundName =
   | 'aura'
   | 'stock'
   | 'hatsu'
-  | 'ko_strike';
+  | 'ko_strike'
+  | 'armor'
+  | 'pull'
+  | 'steal';
 
-export type MusicName = 'title' | 'select' | 'heavens_arena' | 'victory';
+export type MusicName =
+  | 'title'
+  | 'select'
+  | 'heavens_arena'
+  | 'trick_tower'
+  | 'yorknew'
+  | 'whale_island'
+  | 'palace'
+  | 'victory';
 
 export interface AudioSettings {
   music: number;

@@ -65,6 +65,69 @@ const PALETTES: Record<string, Palette> = {
   },
 };
 
+Object.assign(PALETTES, {
+  kurapika: {
+    outfit: hex('#3e5fb8'),
+    sleeve: hex('#e8e2cf'),
+    legs: hex('#2c3f7a'),
+    skin: hex('#f4d2b0'),
+    hair: hex('#f2d36b'),
+    hairTip: hex('#d9b84a'),
+    outline: hex('#141b33'),
+    fx: hex('#c8a2ff'),
+  },
+  leorio: {
+    outfit: hex('#3a3a46'),
+    sleeve: hex('#3a3a46'),
+    legs: hex('#2a2a33'),
+    skin: hex('#e9c29a'),
+    hair: hex('#1b1b1b'),
+    hairTip: hex('#1b1b1b'),
+    outline: hex('#0f0f14'),
+    fx: hex('#9ee6a8'),
+  },
+  hisoka: {
+    outfit: hex('#e9e0f0'),
+    sleeve: hex('#e9e0f0'),
+    legs: hex('#7a4aa0'),
+    skin: hex('#f6dcc6'),
+    hair: hex('#d9467a'),
+    hairTip: hex('#ff6a9a'),
+    outline: hex('#2a1030'),
+    fx: hex('#ff7ac8'),
+  },
+  chrollo: {
+    outfit: hex('#1c1c26'),
+    sleeve: hex('#1c1c26'),
+    legs: hex('#2a2a36'),
+    skin: hex('#f1d6bf'),
+    hair: hex('#0e0e12'),
+    hairTip: hex('#e8e8f0'),
+    outline: hex('#050508'),
+    fx: hex('#b0b8ff'),
+  },
+  uvogin: {
+    outfit: hex('#7a5230'),
+    sleeve: hex('#c99a6a'),
+    legs: hex('#4a3420'),
+    skin: hex('#c99a6a'),
+    hair: hex('#5a3a1c'),
+    hairTip: hex('#7a5230'),
+    outline: hex('#20140a'),
+    fx: hex('#ffb35a'),
+  },
+  netero: {
+    outfit: hex('#e8e4d8'),
+    sleeve: hex('#e8e4d8'),
+    legs: hex('#c9c3b2'),
+    skin: hex('#e6c49e'),
+    hair: hex('#e6c49e'),
+    hairTip: hex('#f4f4f4'),
+    outline: hex('#2a261c'),
+    fx: hex('#ffe9a8'),
+  },
+} satisfies Record<string, Palette>);
+
 function paletteFor(def: FighterDef): Palette {
   return (
     PALETTES[def.id] ?? {
@@ -431,7 +494,7 @@ function build(def: FighterDef): { sheet: SheetDef; atlas: Image } {
       const pAnim = move.projectile.anim ?? `${id}_projectile`;
       meta[pAnim] = { fps: 12, loop: true };
       const size = Math.max(5, Math.round(move.projectile.box[3] / 2));
-      const kind = def.id === 'killua' ? 'yoyo' : 'orb';
+      const kind = def.id === 'killua' && id === 'specialN' ? 'yoyo' : 'orb';
       for (let i = 0; i < 4; i++) {
         const cv = drawProjectile(pal, kind, i, size);
         const b = opaqueBounds(cv.img);

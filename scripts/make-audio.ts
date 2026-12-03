@@ -232,6 +232,52 @@ const SONGS: Record<string, Song> = {
            B4/2 C5/2 D5/4 G5/4 F5/2 E5/2  E5/8 -/4 E5/2 G#5/2`,
     drums: 'k.h.s.h.k.k.s.h.',
   },
+  // Trick Tower: tense, D minor.
+  music_trick_tower: {
+    bpm: 140,
+    chords: ['D', 'A#', 'C', 'A', 'D', 'A#', 'G', 'A'],
+    quality: 'mMMMmMmM',
+    lead: `D5/2 F5/2 A5/4 G5/2 F5/2 E5/4  D5/2 -/2 D5/2 F5/2 A#5/4 A5/4
+           C5/2 E5/2 G5/4 F5/2 E5/2 D5/4  C#5/4 E5/4 A5/8
+           D6/4 C6/2 A5/2 F5/4 D5/4  A#5/4 A5/2 G5/2 F5/4 D5/4
+           G5/2 A5/2 A#5/4 A5/2 G5/2 F5/4  E5/4 C#5/4 A4/8`,
+    drums: 'k.h.s.h.k.h.s.hk',
+  },
+  // York New City: night, E minor.
+  music_yorknew: {
+    bpm: 120,
+    chords: ['E', 'A', 'B', 'E', 'C', 'D', 'B', 'E'],
+    quality: 'mmMmMMMm',
+    lead: `B4/2 E5/2 G5/2 B5/6 A5/2 G5/2  A5/4 C6/2 B5/2 A5/4 E5/4
+           F#5/2 A5/2 B5/4 D#5/4 F#5/4  E5/12 -/4
+           G5/2 E5/2 C5/4 G5/2 A5/2 B5/4  A5/2 F#5/2 D5/4 A5/2 B5/2 C6/4
+           B5/4 A5/4 F#5/4 D#5/4  E5/8 B4/4 -/4`,
+    drums: 'k...h.s.k.k.h.s.',
+    leadWave: 'pulse50',
+  },
+  // Whale Island: bright, G major.
+  music_whale_island: {
+    bpm: 132,
+    chords: ['G', 'C', 'D', 'G', 'E', 'C', 'D', 'G'],
+    quality: 'MMMMmMMM',
+    lead: `G5/2 B5/2 D6/4 B5/2 G5/2 D5/4  E5/2 G5/2 C6/4 B5/2 A5/2 G5/4
+           F#5/2 A5/2 D6/4 C6/2 B5/2 A5/4  G5/8 D5/4 B4/4
+           E5/4 G5/4 B5/4 E6/4  C6/2 B5/2 A5/4 G5/4 E5/4
+           D5/2 F#5/2 A5/4 C6/4 B5/2 A5/2  G5/12 -/4`,
+    drums: 'k.hhs.h.k.hhs.hh',
+    leadWave: 'pulse50',
+  },
+  // East Gorteau palace: dark, F minor.
+  music_palace: {
+    bpm: 116,
+    chords: ['F', 'C#', 'D#', 'C', 'F', 'C#', 'A#', 'C'],
+    quality: 'mMMMmMmM',
+    lead: `F5/4 G#5/4 C6/6 A#5/2  G#5/4 F5/4 C#5/8
+           D#5/4 G5/4 A#5/4 G#5/2 G5/2  E5/8 C5/8
+           F5/2 G5/2 G#5/4 C6/4 C#6/4  C6/4 G#5/4 F5/8
+           A#4/2 C#5/2 F5/4 A#5/4 G#5/2 G5/2  G5/4 E5/4 C5/8`,
+    drums: 'k.....s.k.k...s.',
+  },
   // Results: short victory fanfare, C major.
   music_victory: {
     bpm: 140,
@@ -337,6 +383,23 @@ const SFX: Record<string, Voice[]> = {
   sfx_ko_strike: [
     { wave: 'pulse25', f0: 120, f1: 520, dur: 0.25, vol: 0.25, hold: 0.6 },
     { wave: 'noise', f0: 2000, f1: 8000, dur: 0.25, vol: 0.15, hold: 0.5 },
+  ],
+  sfx_armor: [
+    { wave: 'pulse25', f0: 160, f1: 120, dur: 0.12, vol: 0.3, hold: 0.4 },
+    { wave: 'noise', f0: 1200, dur: 0.08, vol: 0.2, hold: 0.2 },
+  ],
+  sfx_pull: [{ wave: 'pulse12', f0: 900, f1: 200, dur: 0.25, vol: 0.2, hold: 0.5 }],
+  sfx_steal: [
+    { wave: 'pulse25', f0: freq('A5'), f1: freq('D5'), dur: 0.2, vol: 0.16, hold: 0.5 },
+    {
+      wave: 'pulse25',
+      f0: freq('D5'),
+      f1: freq('A5'),
+      dur: 0.2,
+      vol: 0.16,
+      hold: 0.5,
+      delay: 0.12,
+    },
   ],
   sfx_timeover: ['G5', 'E5', 'C5'].map((n, i) => ({
     wave: 'pulse25' as Wave,

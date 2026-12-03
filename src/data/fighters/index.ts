@@ -1,16 +1,31 @@
 import { compileFighter } from '../../sim/compile';
 import type { Fighter, FighterDef, SheetDef } from '../../sim/types';
 import { validateFighter, validateSheet } from '../validate';
-import gonSheet from '../sprites/gon.json';
-import killuaSheet from '../sprites/killua.json';
-import gonDef from './gon.json';
-import killuaDef from './killua.json';
 
-/** Fighter data and sprite sheet, side by side. Add new fighters here. */
-const ENTRIES: [FighterDef, SheetDef][] = [
-  [validateFighter(gonDef, 'gon.json'), validateSheet(gonSheet, 'sprites/gon.json')],
-  [validateFighter(killuaDef, 'killua.json'), validateSheet(killuaSheet, 'sprites/killua.json')],
+/** Character select order. Every fighter needs `<id>.json` here and `../sprites/<id>.json`. */
+export const ROSTER_ORDER = [
+  'gon',
+  'killua',
+  'kurapika',
+  'leorio',
+  'hisoka',
+  'chrollo',
+  'uvogin',
+  'netero',
 ];
+
+const defFiles = import.meta.glob<unknown>('./*.json', { eager: true, import: 'default' });
+const sheetFiles = import.meta.glob<unknown>('../sprites/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+const ENTRIES: [FighterDef, SheetDef][] = ROSTER_ORDER.map((id) => {
+  const def = defFiles[`./${id}.json`];
+  const sheet = sheetFiles[`../sprites/${id}.json`];
+  if (!def || !sheet) throw new Error(`Fighter ${id} is missing its data or sprite sheet`);
+  return [validateFighter(def, `${id}.json`), validateSheet(sheet, `sprites/${id}.json`)];
+});
 
 export const FIGHTER_DEFS: Record<string, FighterDef> = Object.fromEntries(
   ENTRIES.map(([d]) => [d.id, d]),

@@ -4,15 +4,16 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M5 done. Online versus works with rollback netcode, lobby codes and rematches; tested between two browsers over real WebRTC and under simulated lag. Hosting files for the owner's home server are ready. Sprites are still script-drawn placeholders.
-- **Current milestone:** M6, starter roster and content (see `PLAN.md` section 6); M2 art (owner) in parallel
+- **Phase:** M6 done. 8 fighters, 5 stages with their own music, Arcade (7 fights, Netero as boss), Versus, Versus CPU with 5 levels, Online and Training. All art is script-drawn placeholders.
+- **Current milestone:** M7, polish (see `PLAN.md` section 6); art (owner) in parallel
 - **Last updated:** 2026-12-03
 
 ## Next steps
 
-1. Owner: set up the home server with `docs/HOSTING.md` (domain, port forwards, `deploy/`), then play one online match with a friend on another network and report ping, rollbacks and any desync message.
-2. Art (owner): the M2 strips in `ART_PROMPTS.md`, then grab, dizzy and Nen strips.
-3. M6: four more fighters (Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero, in some order), more stages, versus CPU and arcade mode, more music.
+1. Owner: set up the home server (`docs/HOSTING.md`) and play one online match across the internet; report ping, rollbacks and any desync.
+2. Art (owner): start with the reference sheets, then idle and walk strips, fighter by fighter (`ART_PROMPTS.md`, `art/README.md`).
+3. M7: options menu (volume, controls remapping, screen shake, round count, CPU level), balance pass with frame data tables, performance pass.
+4. Balance: play each matchup against the CPU at Expert and note anything that feels unfair.
 
 ## Decisions
 
@@ -67,8 +68,23 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-03 | Online the match can't pause; the menu only offers to leave while the game runs on | Pausing would freeze the other player |
 | 2026-12-03 | The host picks the match seed and sends it with the fighters | Both machines start from identical state |
 | 2026-12-03 | PeerJS is loaded only when going online | Keeps the main download small |
+| 2026-12-03 | Signature mechanics are generic data fields (armor, atTarget, tag/pull, install, steal) | New fighters reuse them without engine changes |
+| 2026-12-03 | Chrollo's stolen move runs with the opponent's move data (`borrow`), projectiles remember whose move made them | Exact copy of the move, deterministic online |
+| 2026-12-03 | CPU runs outside the simulation with its own seeded random numbers; levels change reaction, blocking, aggression, combos, anti-air, throw breaks and Nen use | Offline only, easy to tune |
+| 2026-12-03 | Arcade: every other fighter once, Netero last (Uvogin for Netero players), levels rising to Hunter | A clear climb with a boss |
+| 2026-12-03 | Online matches use a random stage picked by the host (protocol version 2) | Variety without another lobby step |
 
 ## Session log
+
+### 2026-12-03: M6 starter roster and content
+- Six new fighters in `src/data/fighters/*.json` (written with a scaling builder, then tuned): Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero; roster loads every fighter file automatically in `ROSTER_ORDER`.
+- Engine: super armor, target-position projectiles, tags and pulls, installs with health drain, move stealing with merged fighter data, projectiles that remember their source fighter.
+- Stages: Trick Tower, York New City, Whale Island, East Gorteau Palace (placeholder painters with parallax); stage select screen; 4 new battle themes and 3 new sounds.
+- CPU (`src/cpu/player.ts`): 5 levels; Versus CPU mode; Arcade with ladder, continues and an ending screen; main menu now Arcade, Versus, Vs CPU, Online, Training, Controls, Sound.
+- Character select shows all 8 in one row and scales big fighters to fit; versus and results screens too.
+- Art prompts for the six fighters (about 28 pieces each) and four stages.
+- Tests: 150 passing, including each signature mechanic, every move of every fighter, CPU matches for every fighter, harder levels beating easier ones, block decisions by level, arcade ladder rules. Fixed: the CPU finished queued actions before blocking; easy CPUs retreated (and so blocked) too often.
+- Browser: Versus CPU on York New City, all stages, the arcade ladder; no errors.
 
 ### 2026-12-03: M5 online versus
 - `src/net/rollback.ts`: rollback session (prediction, snapshots, resimulation, stalls past 8 frames, clock-drift waits, checksums every 30 frames, desync detection).
@@ -146,7 +162,9 @@ None right now.
 ## Known issues
 
 - Grab, Hatsu and Max Hatsu buttons are read but do nothing yet (throws in M3, Nen in M4).
-- All sprites are script-drawn placeholders until the art arrives.
+- All sprites and stages are script-drawn placeholders until the art arrives.
+- Chrollo shows his own special animation while using a stolen move (the stolen move's sprite isn't in his sheet).
+- Balance is untested by real players.
 - Frame advantage for projectiles hit from far away reads large (it measures recovery, not distance); fine for now.
 - Some older Safari versions can't play Ogg; the game falls back to `.mp3`, which may add a tiny gap at the music loop point.
 - No sound or volume options screen yet (only mute); planned for M7.

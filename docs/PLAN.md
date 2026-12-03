@@ -225,13 +225,24 @@ Sizes are in game pixels at 640×360. The reference game sits at about 60 px for
 
 Later: Feitan, Knuckle, Morel, Pitou, Illumi, Meruem (arcade boss).
 
+How the signature mechanics work in data:
+
+| Fighter | Mechanic | Data field |
+| --- | --- | --- |
+| Kurapika | Emperor Time: 600 ticks of +25% damage, losing 1 health every 6 ticks | `install` on Hatsu |
+| Leorio | Warp punch appears on the opponent's position after a short delay | `projectile.atTarget` |
+| Hisoka | Bungee Gum tags on contact; Bungee Pull (back + Special) drags a tagged opponent in, reeling | `hit.tag`, `pull` |
+| Chrollo | Skill Hunter (Special) performs the opponent's last special; without one, a plain strike | `steal` |
+| Uvogin | Super armor on heavies and specials: hits hurt but don't interrupt; guard-breaking hits go through | `armor` |
+| Netero | Fastest startup in the cast and a long-range Kannon Palm | frame data |
+
 ### 5.8 Stages
 
 1. Heavens Arena ring (first stage)
 2. Hunter Exam: Trick Tower rooftop
 3. York New City night
 4. Whale Island shore
-5. NGL forest / East Gorteau palace
+5. East Gorteau palace courtyard
 
 Stage width about 560 px of fighting space, scrolling camera clamped to the stage.
 
@@ -297,11 +308,14 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [x] Home server setup: Docker Compose with Caddy (HTTPS), PeerJS server and coturn (TURN); `docs/HOSTING.md`
 - **Done when:** two browsers on different networks play a full match without desyncs. Verified locally between two browsers over WebRTC and under simulated lag; the cross-internet test waits for the home server.
 
-### M6: Starter roster and content
-- [ ] Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero
-- [ ] 4 more stages
-- [ ] Versus CPU and arcade mode with a basic CPU opponent
-- [ ] Music and full sound pass
+### M6: Starter roster and content (done; real art pending)
+- [x] Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero with full move lists, Ko, Hatsu and Max Hatsu
+- [x] Engine features for their signatures: super armor (Uvogin), attacks that appear at the opponent (Leorio), tag-and-pull (Hisoka), timed power-ups that drain health (Kurapika's Emperor Time), stealing the opponent's last special (Chrollo)
+- [x] 4 more stages: Trick Tower, York New City, Whale Island, East Gorteau Palace (placeholder painters), stage select
+- [x] CPU opponent with 5 levels (Easy, Normal, Hard, Expert, Hunter); Versus CPU mode
+- [x] Arcade mode: 7 CPU fights of rising difficulty on random stages, Netero as the final boss, continues, ending screen
+- [x] Music: a theme per stage (5 battle themes in total); new sound effects
+- [x] Art prompts for all six fighters and four stages in `ART_PROMPTS.md`
 - **Done when:** all 8 fighters and 5 stages are playable offline and online.
 
 ### M7: Polish

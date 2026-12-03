@@ -1,28 +1,35 @@
 import { SCREEN_WIDTH } from '../app/config';
 import type { Scene, Services } from '../app/scene';
-import { FIGHTER_DEFS, SHEETS } from '../data/fighters';
+import { FIGHTER_DEFS, ROSTER_ORDER, SHEETS } from '../data/fighters';
 import type { MenuFrame, PlayerMenu } from '../input/menuInput';
 import { drawText } from '../render/pixelFont';
-import { COLORS, drawBackdrop, drawFighterAnim, drawHint, drawPanel } from '../render/ui';
+import { COLORS, drawBackdrop, drawFighterAnim, drawHint, drawPanel, fitScale } from '../render/ui';
 import type { FighterDef } from '../sim/types';
+import { ArcadeScene } from './arcade';
 import { MainMenuScene } from './mainMenu';
-import { MatchScene } from './matchScene';
-import { VersusScene } from './versus';
+import { StageSelectScene } from './stageSelect';
 
-export type SelectMode = 'versus' | 'training';
+export type SelectMode = 'versus' | 'training' | 'cpu' | 'arcade';
 
 const CARD_W = 64;
 const CARD_H = 72;
 const GAP = 8;
-const PER_ROW = 6;
+const PER_ROW = 8;
+
+const TITLES: Record<SelectMode, [string, string]> = {
+  versus: ['CHOOSE YOUR HUNTER', 'CHOOSE YOUR HUNTER'],
+  training: ['CHOOSE YOUR HUNTER', 'CHOOSE THE DUMMY'],
+  cpu: ['CHOOSE YOUR HUNTER', 'CHOOSE YOUR OPPONENT'],
+  arcade: ['ARCADE: CHOOSE YOUR HUNTER', ''],
+};
 
 /**
- * Both players pick a fighter. In versus each player moves their own cursor; in training
- * player 1 picks their fighter, then the training dummy.
+ * Picking fighters. In versus each player moves their own cursor; in training and versus CPU
+ * player 1 picks both sides in turn; in arcade player 1 picks one fighter.
  */
 export class CharacterSelectScene implements Scene {
   private t = 0;
-  private readonly roster: FighterDef[] = Object.values(FIGHTER_DEFS);
+  private readonly roster: FighterDef[] = ROSTER_ORDER.map((id) => FIGHTER_DEFS[id] as FighterDef);
   private readonly cursor: [number, number];
   private readonly locked: [boolean, boolean] = [false, false];
   private doneT = 0;
@@ -37,13 +44,18 @@ export class CharacterSelectScene implements Scene {
       return i >= 0 ? i : fallback;
     };
     this.cursor = [at(start[0], 0), at(start[1], Math.min(1, this.roster.length - 1))];
+    if (mode === 'arcade') this.locked[1] = true;
   }
 
   enter(): void {
     this.s.audio.music('select');
   }
 
-  /** In training only player 1's inputs choose, first for side 1 then for side 2. */
+  private get single(): boolean {
+    return this.mode !== 'versus';
+  }
+
+  /** In single-player modes player 1 chooses side 1, then side 2. */
   private activeSide(): 0 | 1 {
     return this.locked[0] ? 1 : 0;
   }
@@ -51,31 +63,16 @@ export class CharacterSelectScene implements Scene {
   update(m: MenuFrame): void {
     this.t++;
     if (this.locked[0] && this.locked[1]) {
-      if (++this.doneT >= 40) {
-        const [a, b] = this.cursor.map((i) => (this.roster[i] as FighterDef).id) as [
-          string,
-          string,
-        ];
-        const training = this.mode === 'training';
-        this.s.go(
-          new VersusScene(
-            this.s,
-            a,
-            b,
-            training ? 'TRAINING' : '',
-            () => new MatchScene(this.s, a, b, training),
-          ),
-        );
-      }
+      if (++this.doneT >= 30) this.next();
       return;
     }
-    if (this.mode === 'training') {
-      const input = {
-        ...m.players[0],
-        confirm: m.players[0].confirm || m.start,
-        back: m.players[0].back || m.escape,
-      };
-      this.handle(this.activeSide(), input, true);
+    if (this.single) {
+      const p = m.players[0];
+      this.handle(this.activeSide(), {
+        ...p,
+        confirm: p.confirm || m.start,
+        back: p.back || m.escape,
+      });
     } else {
       this.handle(0, { ...m.players[0], confirm: m.players[0].confirm || m.start }, false);
       this.handle(1, m.players[1], false);
@@ -83,10 +80,17 @@ export class CharacterSelectScene implements Scene {
     }
   }
 
-  private handle(side: 0 | 1, p: PlayerMenu, single: boolean): void {
+  private next(): void {
+    this.doneT = -9999;
+    const [a, b] = this.cursor.map((i) => (this.roster[i] as FighterDef).id) as [string, string];
+    if (this.mode === 'arcade') this.s.go(ArcadeScene.start(this.s, a));
+    else this.s.go(new StageSelectScene(this.s, a, b, this.mode));
+  }
+
+  private handle(side: 0 | 1, p: PlayerMenu, single = true): void {
     if (p.back) {
       if (this.locked[side]) this.locked[side] = false;
-      else if (single && side === 1) this.locked[0] = false;
+      else if (single && side === 1 && this.mode !== 'arcade') this.locked[0] = false;
       else return this.leave();
       this.s.audio.play('menu_back');
       return;
@@ -115,23 +119,20 @@ export class CharacterSelectScene implements Scene {
 
   render(ctx: CanvasRenderingContext2D): void {
     drawBackdrop(ctx, this.t, 0.65);
-    const title =
-      this.mode === 'training'
-        ? this.locked[0]
-          ? 'CHOOSE THE DUMMY'
-          : 'CHOOSE YOUR HUNTER'
-        : 'CHOOSE YOUR HUNTER';
-    drawText(ctx, title, SCREEN_WIDTH / 2, 20, COLORS.accent, {
-      scale: 3,
+    const title = TITLES[this.mode][this.single && this.locked[0] ? 1 : 0];
+    drawText(ctx, title, SCREEN_WIDTH / 2, 16, COLORS.accent, {
+      scale: 2,
       align: 'center',
       shadow: '#5a2a00',
     });
 
-    // Big previews of the hovered fighters.
-    for (const side of [0, 1] as const) {
+    // Big previews of the hovered fighters, scaled so giants still fit.
+    const sides: (0 | 1)[] = this.mode === 'arcade' ? [0] : [0, 1];
+    for (const side of sides) {
       const f = this.roster[this.cursor[side]] as FighterDef;
-      const x = side === 0 ? 112 : SCREEN_WIDTH - 112;
+      const x = side === 0 ? 100 : SCREEN_WIDTH - 100;
       const anim = this.locked[side] ? 'win' : 'idle';
+      const scale = fitScale(f.height, 140, 3);
       drawFighterAnim(
         ctx,
         this.s.sprites,
@@ -139,20 +140,28 @@ export class CharacterSelectScene implements Scene {
         anim,
         this.t,
         x,
-        260,
+        300,
         side === 0 ? 1 : -1,
-        3,
+        scale,
       );
       const color = side === 0 ? COLORS.p1 : COLORS.p2;
-      drawText(ctx, f.name, x, 272, color, { scale: 3, align: 'center', shadow: '#000000' });
+      drawText(ctx, f.name, x, 310, color, { scale: 2, align: 'center', shadow: '#000000' });
       if (f.nen)
-        drawText(ctx, f.nen.toUpperCase(), x, 300, COLORS.muted, {
+        drawText(ctx, f.nen.toUpperCase(), x, 330, COLORS.muted, {
           align: 'center',
           shadow: '#000000',
         });
       const label =
-        this.mode === 'training' && side === 1 ? 'DUMMY' : side === 0 ? 'PLAYER 1' : 'PLAYER 2';
-      drawText(ctx, this.locked[side] ? `${label} READY` : label, x, 60, color, {
+        this.mode === 'versus'
+          ? side === 0
+            ? 'PLAYER 1'
+            : 'PLAYER 2'
+          : side === 0
+            ? 'YOU'
+            : this.mode === 'training'
+              ? 'DUMMY'
+              : 'CPU';
+      drawText(ctx, this.locked[side] ? `${label} READY` : label, x, 40, color, {
         align: 'center',
         shadow: '#000000',
       });
@@ -165,8 +174,12 @@ export class CharacterSelectScene implements Scene {
     const left = Math.round((SCREEN_WIDTH - gridW) / 2);
     this.roster.forEach((f, i) => {
       const x = left + (i % PER_ROW) * (CARD_W + GAP);
-      const y = 100 + Math.floor(i / PER_ROW) * (CARD_H + GAP);
+      const y = 56 + Math.floor(i / PER_ROW) * (CARD_H + GAP);
       drawPanel(ctx, x, y, CARD_W, CARD_H);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x + 1, y + 1, CARD_W - 2, CARD_H - 16);
+      ctx.clip();
       drawFighterAnim(
         ctx,
         this.s.sprites,
@@ -174,15 +187,22 @@ export class CharacterSelectScene implements Scene {
         'idle',
         0,
         x + CARD_W / 2,
-        y + CARD_H - 14,
+        y + CARD_H - 16,
         1,
         1,
       );
-      drawText(ctx, f.name, x + CARD_W / 2, y + CARD_H - 12, COLORS.text, { align: 'center' });
-      for (const side of [0, 1] as const) {
+      ctx.restore();
+      drawText(
+        ctx,
+        f.name.toUpperCase().slice(0, 9),
+        x + CARD_W / 2,
+        y + CARD_H - 12,
+        COLORS.text,
+        { align: 'center' },
+      );
+      for (const side of sides) {
         if (this.cursor[side] !== i) continue;
-        const blink = this.locked[side] || Math.floor(this.t / 10) % 3 !== 0;
-        if (!blink) continue;
+        if (!this.locked[side] && Math.floor(this.t / 10) % 3 === 0) continue;
         ctx.strokeStyle = side === 0 ? COLORS.p1 : COLORS.p2;
         ctx.lineWidth = 2;
         const inset = side === 0 ? 1 : 4;
@@ -190,15 +210,15 @@ export class CharacterSelectScene implements Scene {
         drawText(
           ctx,
           side === 0 ? '1P' : '2P',
-          side === 0 ? x + 3 : x + CARD_W - 14,
-          y + 3,
+          side === 0 ? x + 4 : x + CARD_W - 17,
+          y + 6,
           side === 0 ? COLORS.p1 : COLORS.p2,
         );
       }
     });
     drawHint(
       ctx,
-      this.mode === 'training'
+      this.single
         ? 'PLAYER 1: LEFT/RIGHT TO CHOOSE, LIGHT TO PICK, HEAVY TO GO BACK'
         : 'EACH PLAYER: LEFT/RIGHT TO CHOOSE, LIGHT TO PICK, HEAVY TO CHANGE',
     );

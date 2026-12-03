@@ -79,6 +79,7 @@ function hitFields(h: Obj, path: string): void {
   oneOf(h.guard, GUARDS, `${path}.guard`);
   for (const k of ['hitstun', 'blockstun', 'hitstop'] as const) int(h[k], `${path}.${k}`, 0);
   num(h.push, `${path}.push`, 0);
+  if (h.tag !== undefined) int(h.tag, `${path}.tag`, 1);
   if (h.guardBreak !== undefined && typeof h.guardBreak !== 'boolean')
     fail(`${path}.guardBreak`, 'expected true or false');
   if (h.launch !== undefined) tuple(h.launch, 2, `${path}.launch`);
@@ -110,6 +111,20 @@ function validateMove(m: Obj, path: string): void {
     m.motion.forEach((mv, i) => tuple(mv, 3, `${path}.motion[${i}]`));
   }
   if (m.invuln !== undefined) tuple(m.invuln, 2, `${path}.invuln`);
+  if (m.armor !== undefined) {
+    const [a, b] = tuple(m.armor, 2, `${path}.armor`) as [number, number];
+    if (a < 0 || b < a || b >= frames)
+      fail(`${path}.armor`, `must be within frames 0-${frames - 1}`);
+  }
+  if (m.install !== undefined) {
+    const i = obj(m.install, `${path}.install`);
+    int(i.ticks, `${path}.install.ticks`, 1);
+    int(i.damage, `${path}.install.damage`, 1);
+    int(i.drain, `${path}.install.drain`, 0);
+  }
+  if (m.pull !== undefined) num(m.pull, `${path}.pull`, 0.5);
+  if (m.steal !== undefined && typeof m.steal !== 'boolean')
+    fail(`${path}.steal`, 'expected true or false');
   if (m.cost !== undefined) int(m.cost, `${path}.cost`, 0);
   if (m.superFreeze !== undefined) int(m.superFreeze, `${path}.superFreeze`, 0);
   if (m.spendAll !== undefined && typeof m.spendAll !== 'boolean')
@@ -130,6 +145,8 @@ function validateMove(m: Obj, path: string): void {
     if (at >= frames) fail(`${path}.projectile.atFrame`, `must be within frames 0-${frames - 1}`);
     tuple(p.offset, 2, `${path}.projectile.offset`);
     tuple(p.speed, 2, `${path}.projectile.speed`);
+    if (p.atTarget !== undefined && typeof p.atTarget !== 'boolean')
+      fail(`${path}.projectile.atTarget`, 'expected true or false');
     if (p.accel !== undefined) tuple(p.accel, 2, `${path}.projectile.accel`);
     int(p.life, `${path}.projectile.life`, 1);
     box(p.box, `${path}.projectile.box`);

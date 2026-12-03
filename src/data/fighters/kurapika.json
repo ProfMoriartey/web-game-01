@@ -1,0 +1,748 @@
+{
+  "id": "kurapika",
+  "name": "Kurapika",
+  "nen": "Conjurer",
+  "color": "#3e5fb8",
+  "aura": "#c8a2ff",
+  "health": 980,
+  "height": 62,
+  "crouchHeight": 42,
+  "width": 11,
+  "walk": 1.8,
+  "back": 1.4,
+  "dash": 4.6,
+  "backdash": [
+    3.6,
+    2.6
+  ],
+  "jump": [
+    2.3,
+    7.4
+  ],
+  "gravity": 0.37,
+  "moves": {
+    "lightA": {
+      "name": "Chain Jab",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        3,
+        2,
+        3,
+        3,
+        5
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            32,
+            34,
+            15
+          ],
+          "damage": 30,
+          "guard": "mid",
+          "hitstun": 14,
+          "blockstun": 9,
+          "push": 5,
+          "hitstop": 6
+        }
+      ],
+      "chain": [
+        "lightB",
+        "crouchLight",
+        "heavy",
+        "heavyFwd",
+        "heavyUp",
+        "crouchHeavy"
+      ],
+      "cancelable": true
+    },
+    "lightB": {
+      "name": "Chain Snap",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        3,
+        3,
+        3,
+        7
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            1
+          ],
+          "box": [
+            4,
+            30,
+            40,
+            15
+          ],
+          "damage": 34,
+          "guard": "mid",
+          "hitstun": 16,
+          "blockstun": 10,
+          "push": 6,
+          "hitstop": 7
+        }
+      ],
+      "chain": [
+        "lightC",
+        "heavy",
+        "heavyFwd",
+        "heavyUp",
+        "crouchHeavy"
+      ],
+      "cancelable": true
+    },
+    "lightC": {
+      "name": "Spinning Kick",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        4,
+        3,
+        4,
+        4,
+        8
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            20,
+            43,
+            27
+          ],
+          "damage": 50,
+          "guard": "mid",
+          "hitstun": 18,
+          "blockstun": 12,
+          "push": 18,
+          "hitstop": 9
+        }
+      ],
+      "cancelable": true
+    },
+    "heavy": {
+      "name": "Chain Lash",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        5,
+        4,
+        3,
+        4,
+        6,
+        8
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            6,
+            30,
+            51,
+            20
+          ],
+          "damage": 72,
+          "guard": "mid",
+          "hitstun": 21,
+          "blockstun": 14,
+          "push": 20,
+          "hitstop": 11
+        }
+      ],
+      "cancelable": true
+    },
+    "heavyFwd": {
+      "name": "Chain Sweep",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        6,
+        4,
+        3,
+        4,
+        8,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            6,
+            20,
+            60,
+            14
+          ],
+          "damage": 66,
+          "guard": "mid",
+          "hitstun": 20,
+          "blockstun": 13,
+          "push": 16,
+          "hitstop": 10
+        }
+      ],
+      "motion": [
+        [
+          1,
+          2.4,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "cancelable": true
+    },
+    "heavyUp": {
+      "name": "Rising Chain",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        4,
+        4,
+        3,
+        4,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            0,
+            32,
+            37,
+            47
+          ],
+          "damage": 60,
+          "guard": "mid",
+          "hitstun": 22,
+          "blockstun": 12,
+          "push": 6,
+          "hitstop": 10,
+          "launch": [
+            0.6,
+            6.4
+          ]
+        }
+      ],
+      "cancelable": true
+    },
+    "crouchLight": {
+      "name": "Low Chain",
+      "kind": "normal",
+      "stance": "crouch",
+      "durations": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            6,
+            0,
+            37,
+            12
+          ],
+          "damage": 24,
+          "guard": "low",
+          "hitstun": 12,
+          "blockstun": 8,
+          "push": 8,
+          "hitstop": 6
+        }
+      ],
+      "chain": [
+        "crouchLight",
+        "lightB",
+        "crouchHeavy"
+      ],
+      "cancelable": true
+    },
+    "crouchHeavy": {
+      "name": "Ground Chain",
+      "kind": "normal",
+      "stance": "crouch",
+      "durations": [
+        6,
+        3,
+        4,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            6,
+            0,
+            54,
+            12
+          ],
+          "damage": 62,
+          "guard": "low",
+          "hitstun": 20,
+          "blockstun": 12,
+          "push": 14,
+          "hitstop": 10,
+          "knockdown": true,
+          "launch": [
+            1.2,
+            2.6
+          ]
+        }
+      ],
+      "cancelable": true
+    },
+    "airLight": {
+      "name": "Air Kick",
+      "kind": "normal",
+      "stance": "air",
+      "durations": [
+        3,
+        4,
+        6,
+        6
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            0,
+            -4,
+            37,
+            30
+          ],
+          "damage": 40,
+          "guard": "high",
+          "hitstun": 16,
+          "blockstun": 10,
+          "push": 8,
+          "hitstop": 8
+        }
+      ],
+      "chain": [
+        "airHeavy"
+      ],
+      "cancelable": true
+    },
+    "airHeavy": {
+      "name": "Falling Chain",
+      "kind": "normal",
+      "stance": "air",
+      "durations": [
+        5,
+        3,
+        4,
+        8
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            -12,
+            43,
+            35
+          ],
+          "damage": 64,
+          "guard": "high",
+          "hitstun": 18,
+          "blockstun": 12,
+          "push": 12,
+          "hitstop": 10
+        }
+      ],
+      "landLag": 6
+    },
+    "specialN": {
+      "name": "Dowsing Chain",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        6,
+        4,
+        3,
+        4,
+        14
+      ],
+      "hits": [],
+      "projectile": {
+        "atFrame": 2,
+        "offset": [
+          20,
+          34
+        ],
+        "speed": [
+          5,
+          0
+        ],
+        "life": 36,
+        "box": [
+          -10,
+          -5,
+          20,
+          10
+        ],
+        "hit": {
+          "damage": 55,
+          "guard": "mid",
+          "hitstun": 20,
+          "blockstun": 12,
+          "push": 10,
+          "hitstop": 8
+        }
+      }
+    },
+    "specialF": {
+      "name": "Chain Strike",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        7,
+        3,
+        3,
+        4,
+        14
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            8,
+            18,
+            44,
+            22
+          ],
+          "damage": 90,
+          "guard": "mid",
+          "hitstun": 22,
+          "blockstun": 14,
+          "push": 20,
+          "hitstop": 12,
+          "knockdown": true,
+          "launch": [
+            2.8,
+            3.6
+          ]
+        }
+      ],
+      "motion": [
+        [
+          1,
+          4.5,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    "specialU": {
+      "name": "Holy Chain Rise",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        3,
+        3,
+        4,
+        6,
+        14
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            -4,
+            0,
+            28,
+            80
+          ],
+          "damage": 78,
+          "guard": "mid",
+          "hitstun": 24,
+          "blockstun": 16,
+          "push": 8,
+          "hitstop": 11,
+          "launch": [
+            1,
+            7
+          ]
+        }
+      ],
+      "invuln": [
+        0,
+        1
+      ]
+    },
+    "ko": {
+      "name": "Ko: Chain Hammer",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        12,
+        4,
+        3,
+        3,
+        8,
+        18
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            8,
+            16,
+            40,
+            26
+          ],
+          "damage": 85,
+          "guard": "mid",
+          "hitstun": 26,
+          "blockstun": 18,
+          "push": 24,
+          "hitstop": 18,
+          "guardBreak": true,
+          "knockdown": true,
+          "launch": [
+            3.4,
+            4.2
+          ]
+        }
+      ],
+      "spendAll": true,
+      "motion": [
+        [
+          2,
+          2.5,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    "hatsu": {
+      "name": "Emperor Time",
+      "kind": "hatsu",
+      "stance": "stand",
+      "durations": [
+        6,
+        10,
+        10,
+        8
+      ],
+      "hits": [],
+      "cost": 100,
+      "superFreeze": 50,
+      "invuln": [
+        0,
+        3
+      ],
+      "install": {
+        "ticks": 600,
+        "damage": 125,
+        "drain": 6
+      }
+    },
+    "maxHatsu": {
+      "name": "Chain Jail",
+      "kind": "hatsu",
+      "stance": "stand",
+      "durations": [
+        8,
+        6,
+        4,
+        4,
+        4,
+        4,
+        6,
+        26
+      ],
+      "hits": [
+        {
+          "frames": [
+            3,
+            3
+          ],
+          "box": [
+            6,
+            6,
+            80,
+            40
+          ],
+          "damage": 60,
+          "guard": "mid",
+          "hitstun": 40,
+          "blockstun": 20,
+          "push": 2,
+          "hitstop": 8,
+          "guardBreak": true
+        },
+        {
+          "frames": [
+            5,
+            6
+          ],
+          "box": [
+            6,
+            6,
+            80,
+            40
+          ],
+          "damage": 240,
+          "guard": "mid",
+          "hitstun": 40,
+          "blockstun": 24,
+          "push": 24,
+          "hitstop": 22,
+          "guardBreak": true,
+          "knockdown": true,
+          "launch": [
+            3,
+            5
+          ]
+        }
+      ],
+      "cost": 200,
+      "superFreeze": 70,
+      "invuln": [
+        0,
+        4
+      ]
+    },
+    "grab": {
+      "name": "Chain Bind",
+      "kind": "throw",
+      "stance": "stand",
+      "durations": [
+        4,
+        2,
+        3,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            0,
+            12,
+            18,
+            30
+          ],
+          "damage": 0,
+          "guard": "unblockable",
+          "hitstun": 0,
+          "blockstun": 0,
+          "push": 0,
+          "hitstop": 0
+        }
+      ],
+      "grab": {
+        "damage": 105,
+        "hold": 30,
+        "launch": [
+          3,
+          4.2
+        ]
+      }
+    },
+    "grabBack": {
+      "name": "Chain Toss",
+      "kind": "throw",
+      "stance": "stand",
+      "durations": [
+        4,
+        2,
+        3,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            0,
+            12,
+            18,
+            30
+          ],
+          "damage": 0,
+          "guard": "unblockable",
+          "hitstun": 0,
+          "blockstun": 0,
+          "push": 0,
+          "hitstop": 0
+        }
+      ],
+      "grab": {
+        "damage": 105,
+        "hold": 30,
+        "launch": [
+          2.4,
+          4.6
+        ],
+        "swap": true
+      }
+    }
+  }
+}

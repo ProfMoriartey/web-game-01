@@ -1,7 +1,7 @@
 import { ALL_BUTTONS } from '../sim/input';
 
 /** Bump when online play changes in a way older builds can't follow. */
-export const NET_VERSION = 1;
+export const NET_VERSION = 2;
 
 export type NetMessage =
   | { type: 'hello'; version: number }
@@ -9,7 +9,7 @@ export type NetMessage =
   | { type: 'input'; start: number; masks: number[]; ack: number; frame: number; adv: number }
   | { type: 'checksum'; frame: number; hash: number }
   | { type: 'pick'; index: number; locked: boolean }
-  | { type: 'start'; p1: string; p2: string; seed: number }
+  | { type: 'start'; p1: string; p2: string; seed: number; stage: string }
   | { type: 'ping'; t: number }
   | { type: 'pong'; t: number }
   | { type: 'rematch'; want: boolean }
@@ -17,7 +17,7 @@ export type NetMessage =
 
 const int = (v: unknown, min: number, max: number): v is number =>
   typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
-const id = (v: unknown): v is string => typeof v === 'string' && /^[a-z0-9_]{1,32}$/.test(v);
+const id = (v: unknown): v is string => typeof v === 'string' && /^[a-zA-Z0-9_]{1,32}$/.test(v);
 const MAX_FRAME = 2 ** 31 - 1;
 
 /**
@@ -55,8 +55,8 @@ export function parseMessage(raw: unknown): NetMessage | null {
         ? { type: 'pick', index: m.index, locked: m.locked }
         : null;
     case 'start':
-      return id(m.p1) && id(m.p2) && int(m.seed, 0, 0xffffffff)
-        ? { type: 'start', p1: m.p1, p2: m.p2, seed: m.seed }
+      return id(m.p1) && id(m.p2) && id(m.stage) && int(m.seed, 0, 0xffffffff)
+        ? { type: 'start', p1: m.p1, p2: m.p2, seed: m.seed, stage: m.stage }
         : null;
     case 'ping':
     case 'pong':

@@ -1,3 +1,4 @@
+import type { CpuPlayer } from '../cpu/player';
 import { FIGHTERS } from '../data/fighters';
 import { LoopbackLink } from '../net/loopback';
 import type { NetLink } from '../net/link';
@@ -17,15 +18,19 @@ export interface MatchDriver {
   dispose(): void;
 }
 
-/** Both players on this machine. */
+/** Both players on this machine; player 2 may be the computer. */
 export class LocalDriver implements MatchDriver {
   readonly online = false;
   constructor(
     public state: GameState,
+    private readonly cpu: CpuPlayer | null = null,
     private readonly roster: Roster = FIGHTERS,
   ) {}
   tick(raw: readonly [number, number]): GameEvent[] {
-    return step(this.state, raw, this.roster);
+    const inputs: [number, number] = this.cpu
+      ? [raw[0], this.cpu.think(this.state, this.roster)]
+      : [raw[0], raw[1]];
+    return step(this.state, inputs, this.roster);
   }
   status(): null {
     return null;

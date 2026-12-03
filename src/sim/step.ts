@@ -61,6 +61,7 @@ import type {
   Mode,
   Move,
   MoveId,
+  Projectile,
   ProjectileState,
 } from './types';
 
@@ -84,7 +85,8 @@ export function step(
 ): GameEvent[] {
   const events: GameEvent[] = [];
   const fighters = state.fighters;
-  const defs: Pair<Fighter> = [def(roster, fighters[0]), def(roster, fighters[1])];
+  activeRoster = roster;
+  let defs: Pair<Fighter> = [def(roster, fighters[0]), def(roster, fighters[1])];
   state.tick++;
   // Outside the fight (intro, KO, time over) nobody can act.
   const ins: readonly [number, number] = state.round.phase === 'fight' ? inputs : [0, 0];
@@ -116,6 +118,8 @@ export function step(
   }
 
   for (const f of fighters) control(state, f, defs[f.side], t, events);
+  // A stolen move (Chrollo) may have started: look the fighters up again.
+  defs = [def(roster, fighters[0]), def(roster, fighters[1])];
   for (const f of fighters) {
     if (f.mode === 'move' && f.moveT === 0 && f.moveId) {
       events.push({ type: 'swing', side: f.side, moveId: f.moveId });
@@ -126,7 +130,7 @@ export function step(
   limitSeparation(state.stage, fighters, defs);
   transferCornerPush(state.stage, fighters, defs);
   for (const f of fighters) spawnProjectile(state, f, defs[f.side], events);
-  moveProjectiles(state, defs, events);
+  moveProjectiles(state, events);
 
   // Find every hit first, then apply them, so attacks on the same tick trade.
   const found = fighters.map((f) => findHit(f, other(fighters, f), defs[f.side], other(defs, f)));
@@ -184,10 +188,33 @@ export function step(
   return events;
 }
 
+/**
+ * The roster of the step being run. Set at the top of `step()` (which never runs re-entrantly)
+ * so deep helpers can look up other fighters' moves for stolen moves and projectiles.
+ */
+let activeRoster: Roster = {};
+
+/** Fighters with one borrowed move added, cached so the same pair is built once. */
+const borrowed = new Map<string, Fighter>();
+
 function def(roster: Roster, f: FighterState): Fighter {
   const d = roster[f.fighterId];
   if (!d) throw new Error(`Fighter not in roster: ${f.fighterId}`);
-  return d;
+  if (!f.borrow || !f.moveId) return d;
+  const move = roster[f.borrow]?.moves[f.moveId];
+  if (!move) return d;
+  const key = `${d.id}|${f.borrow}|${f.moveId}`;
+  let merged = borrowed.get(key);
+  if (!merged) {
+    merged = { ...d, moves: { ...d.moves, [f.moveId]: move } };
+    borrowed.set(key, merged);
+  }
+  return merged;
+}
+
+/** A fighter's data as it stands this tick, including a stolen move (for drawing). */
+export function effectiveFighter(roster: Roster, f: FighterState): Fighter {
+  return def(roster, f);
 }
 
 function other<T>(pair: Pair<T>, f: { side: 0 | 1 }): T {
@@ -222,6 +249,7 @@ function toNeutral(f: FighterState): void {
   f.comboTaken = 0;
   f.juggle = 0;
   f.moveId = null;
+  f.borrow = '';
 }
 
 /* ---------------- Control: turning input into actions ---------------- */
@@ -335,7 +363,20 @@ function allowed(state: GameState, f: FighterState, move: Move): boolean {
 }
 
 /** Starts a move and pays for it: aura, Zetsu after a Ko, the Hatsu screen freeze. */
-function beginMove(state: GameState, f: FighterState, move: Move, events: GameEvent[]): void {
+function beginMove(state: GameState, f: FighterState, own: Move, events: GameEvent[]): void {
+  let move = own;
+  let borrow = '';
+  if (own.steal) {
+    // Skill Hunter: use the opponent's last special instead, if there is one to take.
+    const opp = state.fighters[1 - f.side] as FighterState;
+    const id = opp.lastSpecial;
+    const stolen = id ? activeRoster[opp.fighterId]?.moves[id] : undefined;
+    if (id && stolen && !stolen.steal && !stolen.superFreeze && allowed(state, f, stolen)) {
+      move = stolen;
+      borrow = opp.fighterId;
+      events.push({ type: 'steal', side: f.side, moveId: id, from: opp.fighterId });
+    }
+  }
   if (move.spendAll) {
     const stocks = Math.floor(f.aura / AURA_STOCK);
     f.koStocks = stocks;
@@ -346,6 +387,15 @@ function beginMove(state: GameState, f: FighterState, move: Move, events: GameEv
     f.aura -= move.cost;
   }
   startMove(f, move);
+  f.borrow = borrow;
+  if (move.kind === 'special' && !borrow && !move.steal) f.lastSpecial = move.id;
+  if (move.install) {
+    f.install = move.install.ticks;
+    f.installPct = move.install.damage;
+    f.installDrain = move.install.drain;
+    events.push({ type: 'install', side: f.side });
+  }
+  if (move.pull) pullOpponent(state, f, move.pull, events);
   if (move.superFreeze) {
     state.superFreeze = Math.max(state.superFreeze, move.superFreeze);
     events.push({ type: 'hatsu', side: f.side, moveId: move.id, max: move.id === 'maxHatsu' });
@@ -477,8 +527,25 @@ export function pickMove(
   return has(heavy) ?? has('heavy');
 }
 
+/** Bungee Gum: a tagged opponent is yanked over, reeling, ready to be hit. */
+function pullOpponent(state: GameState, f: FighterState, speed: number, events: GameEvent[]): void {
+  const opp = state.fighters[1 - f.side] as FighterState;
+  if (opp.tag <= 0 || opp.mode === 'knockdown' || opp.mode === 'getup' || opp.mode === 'ko') return;
+  opp.tag = 0;
+  setMode(opp, 'hitstun', 30);
+  opp.moveId = null;
+  opp.borrow = '';
+  opp.vx = 0;
+  const gap = Math.abs(opp.x - f.x);
+  const toward = opp.x > f.x ? -1 : 1;
+  opp.slideVx = speed * toward;
+  opp.slideT = Math.min(24, Math.floor(Math.max(0, gap - 28 * 256) / speed));
+  events.push({ type: 'pull', side: f.side });
+}
+
 function startMove(f: FighterState, move: Move): void {
   setMode(f, 'move');
+  f.borrow = '';
   f.moveId = move.id;
   f.moveT = 0;
   f.frame = 0;
@@ -664,13 +731,17 @@ function spawnProjectile(state: GameState, f: FighterState, d: Fighter, events: 
   const move = d.moves[f.moveId];
   const p = move?.projectile;
   if (!move || !p || f.frame !== p.atFrame || f.moveT !== move.frameStarts[p.atFrame]) return;
+  // A warp attack appears at the opponent instead of in front of the thrower.
+  const opp = state.fighters[1 - f.side] as FighterState;
+  const at = p.atTarget ? { x: opp.x, y: 0 } : { x: f.x, y: f.y };
   state.projectiles.push({
     id: state.nextId++,
     owner: f.side,
+    fighter: f.borrow || f.fighterId,
     moveId: move.id,
     dir: f.facing,
-    x: f.x + p.offset[0] * f.facing,
-    y: f.y + p.offset[1],
+    x: at.x + p.offset[0] * f.facing,
+    y: at.y + p.offset[1],
     vx: p.speed[0] * f.facing,
     vy: p.speed[1],
     t: 0,
@@ -688,9 +759,13 @@ export function projectileRect(p: ProjectileState, box: Box): Rect {
   return { l, r: l + bw, b: p.y + by, t: p.y + by + bh };
 }
 
-function moveProjectiles(state: GameState, roster: Pair<Fighter>, events: GameEvent[]): void {
+function projectileOf(p: ProjectileState): Projectile | undefined {
+  return activeRoster[p.fighter]?.moves[p.moveId]?.projectile ?? undefined;
+}
+
+function moveProjectiles(state: GameState, events: GameEvent[]): void {
   for (const p of state.projectiles) {
-    const accel = roster[p.owner].moves[p.moveId]?.projectile?.accel;
+    const accel = projectileOf(p)?.accel;
     p.x += p.vx;
     p.y += p.vy;
     if (accel) {
@@ -704,8 +779,8 @@ function moveProjectiles(state: GameState, roster: Pair<Fighter>, events: GameEv
   }
   // Two opposing projectiles that touch cancel each other out.
   const [a, b] = [0, 1].map((o) => state.projectiles.find((p) => p.owner === o && p.life > 0));
-  const boxA = a && roster[a.owner].moves[a.moveId]?.projectile?.box;
-  const boxB = b && roster[b.owner].moves[b.moveId]?.projectile?.box;
+  const boxA = a && projectileOf(a)?.box;
+  const boxB = b && projectileOf(b)?.box;
   if (a && b && boxA && boxB && overlaps(projectileRect(a, boxA), projectileRect(b, boxB))) {
     a.life = 0;
     b.life = 0;
@@ -874,7 +949,7 @@ function findProjectileHit(
   defs: Pair<Fighter>,
 ): { hit: Hit; rehit: number; where: Rect } | null {
   if (p.life <= 0 || p.hitsLeft <= 0 || p.cooldown > 0) return null;
-  const proj = defs[p.owner].moves[p.moveId]?.projectile;
+  const proj = projectileOf(p);
   const target = state.fighters[1 - p.owner] as FighterState;
   const dt = defs[target.side];
   if (!proj || invulnerable(target, dt)) return null;
@@ -931,6 +1006,7 @@ function applyHit(
     tgt.vx = 0;
     slide(tgt, hit.push, away);
     events.push({ type: 'block', attacker, x, y });
+    tagTarget(tgt, hit, events);
     gainAura(att, Math.floor(hit.damage / 4), events);
     gainAura(tgt, Math.floor(hit.damage / 6), events);
     tgt.guard -= ken ? loss >> 1 : loss;
@@ -948,10 +1024,26 @@ function applyHit(
 
   const scale = Math.max(SCALING_FLOOR, 100 - SCALING_STEP * tgt.comboTaken);
   const floor = state.rules.training ? 1 : 0;
-  const raw = percent(percent(hit.damage * mult, scale), tgt.zetsu > 0 ? ZETSU_DAMAGE : 100);
+  const boost = att.install > 0 ? att.installPct : 100;
+  const raw = percent(
+    percent(percent(hit.damage * mult, scale), tgt.zetsu > 0 ? ZETSU_DAMAGE : 100),
+    boost,
+  );
   const damage = Math.max(1, Math.min(raw, tgt.health - floor));
   gainAura(att, Math.floor(damage / 2), events);
   gainAura(tgt, Math.floor(damage / 3), events);
+  tagTarget(tgt, hit, events);
+
+  // Super armor: the hit hurts but doesn't stop the move (guard-breaking hits do).
+  const tMove =
+    tgt.mode === 'move' && tgt.moveId ? def(activeRoster, tgt).moves[tgt.moveId] : undefined;
+  const armored =
+    tMove?.armor && tgt.frame >= tMove.armor[0] && tgt.frame <= tMove.armor[1] && !hit.guardBreak;
+  if (armored && damage < tgt.health) {
+    tgt.health -= damage;
+    events.push({ type: 'armor', side: tgt.side, x, y });
+    return;
+  }
   tgt.health = Math.max(floor, tgt.health - damage);
   tgt.comboTaken++;
   tgt.moveId = null;
@@ -972,6 +1064,12 @@ function applyHit(
     slide(tgt, hit.push, away);
   }
   if (tgt.health === 0) events.push({ type: 'ko', loser: tgt.side });
+}
+
+function tagTarget(tgt: FighterState, hit: Hit, events: GameEvent[]): void {
+  if (!hit.tag) return;
+  tgt.tag = hit.tag;
+  events.push({ type: 'tagged', side: tgt.side });
 }
 
 /** Guard gauge lost per blocked hit: one sixth of the damage, at least 3. */
@@ -1017,6 +1115,7 @@ function advance(state: GameState, f: FighterState, d: Fighter, events: GameEven
       f.moveT++;
       if (!move || f.moveT >= move.totalTicks) {
         f.moveId = null;
+        f.borrow = '';
         if (f.y > 0) setMode(f, 'air');
         else toNeutral(f);
       }
@@ -1047,6 +1146,12 @@ function gainAura(f: FighterState, amount: number, events: GameEvent[]): void {
 
 function updateMeters(state: GameState, f: FighterState): void {
   if (f.zetsu > 0) f.zetsu--;
+  if (f.tag > 0) f.tag--;
+  if (f.install > 0) {
+    f.install--;
+    // Emperor Time and similar power-ups burn health while they last (never the last point).
+    if (f.installDrain > 0 && f.install % f.installDrain === 0 && f.health > 1) f.health--;
+  }
   if (state.rules.training && f.mode !== 'ken' && f.mode !== 'move') f.aura = AURA_MAX;
   updateGuard(f);
 }

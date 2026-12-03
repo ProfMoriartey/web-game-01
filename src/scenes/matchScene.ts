@@ -10,6 +10,7 @@ import { toPx } from '../sim/math/fixed';
 import { createMatch } from '../sim/state';
 import type { Roster } from '../sim/step';
 import type { FighterState, GameEvent, GameState, Mode } from '../sim/types';
+import { CPU_LEVELS, CpuPlayer } from '../cpu/player';
 import { CharacterSelectScene } from './characterSelect';
 import { MainMenuScene } from './mainMenu';
 import { LocalDriver, NetDriver, NetTestDriver, type MatchDriver } from './matchDrivers';
@@ -24,13 +25,18 @@ const ONLINE_ITEMS = ['RESUME', 'LEAVE MATCH'];
 /** Ticks after the match ends before the results screen. */
 const RESULTS_DELAY = 150;
 
-export type MatchMode = 'versus' | 'training' | 'online' | 'nettest';
+export type MatchMode = 'versus' | 'training' | 'cpu' | 'arcade' | 'online' | 'nettest';
 
 export interface MatchOptions {
   /** Online: the connection to the other player. */
   link?: NetLink;
   /** Online: both machines must start from the same seed. */
   seed?: number;
+  stage?: string;
+  /** Versus CPU and arcade: the computer's difficulty (index into CPU_LEVELS). */
+  cpuLevel?: number;
+  /** What comes after the match (arcade); defaults to the results screen. */
+  onEnd?: (winner: 0 | 1, wins: [number, number]) => Scene;
 }
 
 /** A match between two fighters: local versus, training, online, or the netplay test. */
@@ -57,8 +63,8 @@ export class MatchScene implements Scene {
     private readonly p2: string,
     trainingOrMode: boolean | MatchMode,
     private readonly options: MatchOptions = {},
-    stageId = 'heavensArena',
   ) {
+    const stageId = options.stage ?? 'heavensArena';
     this.mode =
       typeof trainingOrMode === 'boolean'
         ? trainingOrMode
@@ -76,7 +82,7 @@ export class MatchScene implements Scene {
   }
 
   enter(): void {
-    this.s.audio.music('heavens_arena');
+    this.s.audio.music(this.stage.music);
   }
 
   exit(): void {
@@ -130,10 +136,21 @@ export class MatchScene implements Scene {
     if (r.phase === 'matchEnd' && r.phaseT >= RESULTS_DELAY && r.matchWinner !== -1) {
       const wins: [number, number] = [r.wins[0], r.wins[1]];
       const link = this.options.link;
-      if (this.mode === 'online' && link) {
+      const { s, p1, p2, mode } = this;
+      if (this.options.onEnd) this.leave(this.options.onEnd(r.matchWinner, wins));
+      else if (this.mode === 'online' && link) {
         this.leave(new OnlineResultsScene(this.s, link, this.p1, this.p2, r.matchWinner, wins));
       } else if (this.mode === 'nettest') this.leave(new MainMenuScene(this.s));
-      else this.leave(new ResultsScene(this.s, this.p1, this.p2, r.matchWinner, wins));
+      else {
+        const replay = (): Scene =>
+          new MatchScene(s, p1, p2, mode, {
+            ...this.options,
+            seed: Math.floor(Math.random() * 0xffffffff),
+          });
+        const reselect = (): Scene =>
+          new CharacterSelectScene(s, mode === 'cpu' ? 'cpu' : 'versus', [p1, p2]);
+        this.leave(new ResultsScene(s, p1, p2, r.matchWinner, wins, replay, reselect));
+      }
     }
   }
 
@@ -169,9 +186,11 @@ export class MatchScene implements Scene {
     }
     if (this.pauseSel === 1) this.restart();
     if (this.pauseSel === 2) {
-      this.leave(
-        new CharacterSelectScene(this.s, this.training ? 'training' : 'versus', [this.p1, this.p2]),
-      );
+      const back =
+        this.mode === 'training' || this.mode === 'cpu' || this.mode === 'arcade'
+          ? this.mode
+          : 'versus';
+      this.leave(new CharacterSelectScene(this.s, back, [this.p1, this.p2]));
     }
     if (this.pauseSel === 3) this.leave(new MainMenuScene(this.s));
   }
@@ -340,6 +359,14 @@ export class MatchScene implements Scene {
     this.red = [a.health, b.health];
     if (this.mode === 'online' && this.options.link) return new NetDriver(state, this.options.link);
     if (this.mode === 'nettest') return new NetTestDriver(state);
+    if (this.mode === 'cpu' || this.mode === 'arcade') {
+      const level =
+        CPU_LEVELS[this.options.cpuLevel ?? 1] ?? (CPU_LEVELS[1] as (typeof CPU_LEVELS)[number]);
+      return new LocalDriver(
+        state,
+        new CpuPlayer(1, level, Math.floor(Math.random() * 0xffffffff)),
+      );
+    }
     return new LocalDriver(state);
   }
 }

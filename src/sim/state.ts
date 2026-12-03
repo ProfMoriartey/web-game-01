@@ -33,6 +33,12 @@ export function createFighterState(side: 0 | 1, def: Fighter, centre: number): F
     aura: 0,
     koStocks: 0,
     zetsu: 0,
+    tag: 0,
+    install: 0,
+    installPct: 100,
+    installDrain: 0,
+    lastSpecial: null,
+    borrow: '',
     input: createInputState(),
   };
 }

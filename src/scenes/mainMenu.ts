@@ -22,7 +22,9 @@ export class MainMenuScene implements Scene {
 
   private items(): string[] {
     const items = [
+      'ARCADE',
       'VERSUS',
+      'VS CPU',
       'ONLINE',
       'TRAINING',
       'CONTROLS',
@@ -48,7 +50,9 @@ export class MainMenuScene implements Scene {
     if (!m.any.confirm) return;
     this.s.audio.play('menu_select');
     const item = this.items()[this.sel] ?? '';
+    if (item === 'ARCADE') this.s.go(new CharacterSelectScene(this.s, 'arcade'));
     if (item === 'VERSUS') this.s.go(new CharacterSelectScene(this.s, 'versus'));
+    if (item === 'VS CPU') this.s.go(new CharacterSelectScene(this.s, 'cpu'));
     if (item === 'ONLINE') this.s.go(new OnlineMenuScene(this.s));
     if (item === 'TRAINING') this.s.go(new CharacterSelectScene(this.s, 'training'));
     if (item === 'CONTROLS') this.s.go(new ControlsScene(this.s));
@@ -74,8 +78,8 @@ export class MainMenuScene implements Scene {
       align: 'center',
       shadow: '#5a2a00',
     });
-    drawPanel(ctx, SCREEN_WIDTH / 2 - 130, 100, 260, 26 + this.items().length * 24);
-    drawMenu(ctx, this.items(), this.sel, SCREEN_WIDTH / 2, 114, this.t, 24);
+    drawPanel(ctx, SCREEN_WIDTH / 2 - 130, 84, 260, 22 + this.items().length * 22);
+    drawMenu(ctx, this.items(), this.sel, SCREEN_WIDTH / 2, 96, this.t, 22);
     drawHint(ctx, 'UP/DOWN TO CHOOSE   LIGHT OR ENTER TO SELECT   HEAVY OR ESC TO GO BACK');
   }
 }

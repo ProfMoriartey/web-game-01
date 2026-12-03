@@ -97,3 +97,8 @@ export function drawHint(ctx: CanvasRenderingContext2D, text: string): void {
     shadow: '#000000',
   });
 }
+
+/** Largest whole-number scale (1 to `max`) that keeps a fighter of `height` within `room` pixels. */
+export function fitScale(height: number, room: number, max: number): number {
+  return Math.max(1, Math.min(max, Math.floor(room / height)));
+}

@@ -43,4 +43,4 @@ Gamepads work too (1st pad is player 1). <kbd>Enter</kbd> or <kbd>Esc</kbd> paus
 
 ## Status
 
-M5 done: online versus with rollback netcode and lobby codes, ready to host on a home server (`docs/HOSTING.md`). Waiting on real art for Gon and Killua; next code milestone is M6 (starter roster and content).
+M6 done: 8 fighters (Gon, Killua, Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero), 5 stages, Arcade, Versus, Versus CPU (5 levels), Online and Training. All art is still script-drawn placeholders until the real sprites are made from `docs/ART_PROMPTS.md`. Next code milestone: M7 (polish).

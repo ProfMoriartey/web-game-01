@@ -121,7 +121,9 @@ describe('messages from the other player', () => {
     expect(
       parseMessage({ type: 'input', start: 5, masks: [1, 2], ack: 3, frame: 9, adv: 1 }),
     ).not.toBeNull();
-    expect(parseMessage({ type: 'start', p1: 'gon', p2: 'killua', seed: 42 })).not.toBeNull();
+    expect(
+      parseMessage({ type: 'start', p1: 'gon', p2: 'killua', seed: 42, stage: 'yorknew' }),
+    ).not.toBeNull();
   });
 
   it('drops malformed or hostile ones', () => {
@@ -143,7 +145,9 @@ describe('messages from the other player', () => {
         adv: 0,
       }),
     ).toBeNull();
-    expect(parseMessage({ type: 'start', p1: '../x', p2: 'killua', seed: 1 })).toBeNull();
+    expect(
+      parseMessage({ type: 'start', p1: '../x', p2: 'killua', seed: 1, stage: 'yorknew' }),
+    ).toBeNull();
     expect(parseMessage({ type: 'checksum', frame: 30, hash: 1.5 })).toBeNull();
   });
 });

@@ -49,8 +49,10 @@ export interface HitDef {
   knockdown?: boolean;
   /** Sends the target airborne: [away speed, up speed] in pixels per tick. */
   launch?: [number, number];
-  /** If blocked, the guard breaks at once (Ko, Max Hatsu). */
+  /** If blocked, the guard breaks at once (Ko, Max Hatsu). Also breaks armor. */
   guardBreak?: boolean;
+  /** Marks the target for this many ticks, hit or blocked (Hisoka's Bungee Gum). */
+  tag?: number;
 }
 
 /** A thrown attack that travels on its own (Jajanken Paper, yo-yo). */
@@ -63,6 +65,8 @@ export interface ProjectileDef {
   speed: [number, number];
   /** Added to the speed every tick: a negative forward value slows it and brings it back (yo-yo). */
   accel?: [number, number];
+  /** Appears at the opponent's position instead of the thrower's (Leorio's warp punch). */
+  atTarget?: boolean;
   /** Ticks before it disappears. */
   life: number;
   box: Box;
@@ -101,8 +105,24 @@ export interface MoveDef {
   spendAll?: boolean;
   /** Ticks the whole screen freezes for the cut-in when the move starts (Hatsu). */
   superFreeze?: number;
+  /** Super armor between these frames: hits still hurt but don't interrupt (Uvogin). */
+  armor?: [number, number];
+  /** Timed power-up when the move starts (Kurapika's Emperor Time). */
+  install?: InstallDef;
+  /** If the opponent is tagged, yank them over at this speed in px per tick (Hisoka). */
+  pull?: number;
+  /** Uses the opponent's last special move instead, if they have used one (Chrollo). */
+  steal?: boolean;
   /** Makes the move a throw: on contact the target is held, then released with damage. */
   grab?: GrabDef;
+}
+
+export interface InstallDef {
+  ticks: number;
+  /** Damage dealt during the power-up, in percent (120 = +20%). */
+  damage: number;
+  /** Lose 1 health every this many ticks while it lasts (0 = no drain). */
+  drain: number;
 }
 
 export interface GrabDef {
@@ -232,6 +252,8 @@ export interface SheetDef {
 export interface ProjectileState {
   id: number;
   owner: 0 | 1;
+  /** Fighter whose move made it (differs from the owner's fighter for stolen moves). */
+  fighter: string;
   moveId: MoveId;
   /** Facing of the thrower: sets which way it hits and how its box is mirrored. */
   dir: 1 | -1;
@@ -308,6 +330,16 @@ export interface FighterState {
   koStocks: number;
   /** Ticks of Zetsu left after a Ko: no aura gain and 25% more damage taken. */
   zetsu: number;
+  /** Ticks left on a Bungee Gum tag. */
+  tag: number;
+  /** Power-up (install) ticks left, its damage percent and health drain rate. */
+  install: number;
+  installPct: number;
+  installDrain: number;
+  /** The last special move this fighter used (Chrollo can steal it). */
+  lastSpecial: MoveId | null;
+  /** While using a stolen move: whose move it is ('' = own). */
+  borrow: string;
   input: InputState;
 }
 
@@ -373,4 +405,9 @@ export type GameEvent =
   | { type: 'koStrike'; side: 0 | 1; stocks: number }
   | { type: 'ren'; side: 0 | 1 }
   | { type: 'ken'; side: 0 | 1 }
-  | { type: 'stock'; side: 0 | 1 };
+  | { type: 'stock'; side: 0 | 1 }
+  | { type: 'armor'; side: 0 | 1; x: number; y: number }
+  | { type: 'tagged'; side: 0 | 1 }
+  | { type: 'pull'; side: 0 | 1 }
+  | { type: 'install'; side: 0 | 1 }
+  | { type: 'steal'; side: 0 | 1; moveId: MoveId; from: string };

@@ -1,6 +1,7 @@
 import { SCREEN_WIDTH } from '../app/config';
 import type { Scene, Services } from '../app/scene';
-import { FIGHTER_DEFS, SHEETS } from '../data/fighters';
+import { FIGHTER_DEFS, ROSTER_ORDER, SHEETS } from '../data/fighters';
+import { STAGE_ORDER, STAGES } from '../data/stages';
 import type { MenuFrame } from '../input/menuInput';
 import { CODE_ALPHABET, isLobbyCode, makeLobbyCode } from '../net/config';
 import { NetLink } from '../net/link';
@@ -20,15 +21,26 @@ function newSeed(): number {
   return Math.floor(Math.random() * 0xffffffff);
 }
 
+function randomStage(): string {
+  return STAGE_ORDER[Math.floor(Math.random() * STAGE_ORDER.length)] ?? 'heavensArena';
+}
+
 /** Both players go to the versus screen, then the online match. */
-function startMatch(s: Services, link: NetLink, p1: string, p2: string, seed: number): void {
+function startMatch(
+  s: Services,
+  link: NetLink,
+  p1: string,
+  p2: string,
+  seed: number,
+  stage: string,
+): void {
   s.go(
     new VersusScene(
       s,
       p1,
       p2,
       'ONLINE',
-      () => new MatchScene(s, p1, p2, 'online', { link, seed }),
+      () => new MatchScene(s, p1, p2, 'online', { link, seed, stage }),
       false,
     ),
   );
@@ -277,7 +289,7 @@ export class LobbyScene implements Scene {
  */
 export class OnlineSelectScene implements Scene {
   private t = 0;
-  private readonly roster: FighterDef[] = Object.values(FIGHTER_DEFS);
+  private readonly roster: FighterDef[] = ROSTER_ORDER.map((id) => FIGHTER_DEFS[id] as FighterDef);
   private readonly cursor: [number, number];
   private readonly locked: [boolean, boolean] = [false, false];
   private unlisten: (() => void) | null = null;
@@ -311,7 +323,14 @@ export class OnlineSelectScene implements Scene {
       }
       if (msg.type === 'start' && this.me === 1 && FIGHTER_DEFS[msg.p1] && FIGHTER_DEFS[msg.p2]) {
         this.started = true;
-        startMatch(this.s, this.link, msg.p1, msg.p2, msg.seed);
+        startMatch(
+          this.s,
+          this.link,
+          msg.p1,
+          msg.p2,
+          msg.seed,
+          STAGES[msg.stage] ? msg.stage : 'heavensArena',
+        );
       }
     });
     this.sendPick();
@@ -367,8 +386,9 @@ export class OnlineSelectScene implements Scene {
       ];
       const seed = newSeed();
       this.started = true;
-      this.link.send({ type: 'start', p1, p2, seed });
-      startMatch(this.s, this.link, p1, p2, seed);
+      const stage = randomStage();
+      this.link.send({ type: 'start', p1, p2, seed, stage });
+      startMatch(this.s, this.link, p1, p2, seed, stage);
     }
   }
 
@@ -441,7 +461,14 @@ export class OnlineResultsScene implements Scene {
       if (msg.type === 'rematch') this.want[1 - this.link.side] = msg.want;
       if (msg.type === 'start' && this.link.side === 1) {
         this.started = true;
-        startMatch(this.s, this.link, msg.p1, msg.p2, msg.seed);
+        startMatch(
+          this.s,
+          this.link,
+          msg.p1,
+          msg.p2,
+          msg.seed,
+          STAGES[msg.stage] ? msg.stage : 'heavensArena',
+        );
       }
     });
   }
@@ -474,8 +501,9 @@ export class OnlineResultsScene implements Scene {
     if (this.link.side === 0 && this.want[0] && this.want[1]) {
       const seed = newSeed();
       this.started = true;
-      this.link.send({ type: 'start', p1: this.p1, p2: this.p2, seed });
-      startMatch(this.s, this.link, this.p1, this.p2, seed);
+      const stage = randomStage();
+      this.link.send({ type: 'start', p1: this.p1, p2: this.p2, seed, stage });
+      startMatch(this.s, this.link, this.p1, this.p2, seed, stage);
     }
   }
 
