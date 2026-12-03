@@ -109,6 +109,11 @@ export function buffered(input: InputState, index: number, tick: number): boolea
   return at > (input.usedTick[index] ?? NEVER) && tick - at < BUFFER_TICKS;
 }
 
+/** True if the button was pressed within the buffer window, used or not (for chords). */
+export function recent(input: InputState, index: number, tick: number): boolean {
+  return tick - (input.pressTick[index] ?? NEVER) < BUFFER_TICKS;
+}
+
 export function consume(input: InputState, index: number): void {
   input.usedTick[index] = input.pressTick[index] ?? NEVER;
 }

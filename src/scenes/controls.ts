@@ -12,7 +12,10 @@ const ROWS: [string, string, string][] = [
   ['HEAVY', 'V', 'K'],
   ['SPECIAL', 'B', 'L'],
   ['GRAB (BACK+GRAB: BACK THROW)', 'F', 'U'],
-  ['HATSU / MAX HATSU (SOON)', 'G / H', 'I / O'],
+  ['HATSU 1 STOCK / MAX HATSU 2', 'G / H', 'I / O'],
+  ['KO: ALL STOCKS, BREAKS GUARD', 'V+B', 'K+L'],
+  ['REN: CHARGE AURA (HOLD)', 'B+F', 'L+U'],
+  ['KEN: FULL GUARD (HOLD)', 'V+F', 'K+U'],
   ['DASH / BACKDASH', 'TAP FWD x2', 'TAP BACK x2'],
   ['BREAK A THROW', 'GRAB WHEN GRABBED', ''],
   ['PAUSE', 'ENTER OR ESC', 'START (PAD)'],
@@ -38,11 +41,11 @@ export class ControlsScene implements Scene {
       align: 'center',
       shadow: '#5a2a00',
     });
-    drawPanel(ctx, 40, 64, SCREEN_WIDTH - 80, 250);
-    drawText(ctx, 'PLAYER 1', 390, 76, COLORS.p1, { align: 'center' });
-    drawText(ctx, 'PLAYER 2', 530, 76, COLORS.p2, { align: 'center' });
+    drawPanel(ctx, 40, 60, SCREEN_WIDTH - 80, 274);
+    drawText(ctx, 'PLAYER 1', 390, 70, COLORS.p1, { align: 'center' });
+    drawText(ctx, 'PLAYER 2', 530, 70, COLORS.p2, { align: 'center' });
     ROWS.forEach(([what, p1, p2], i) => {
-      const y = 98 + i * 20;
+      const y = 88 + i * 18;
       drawText(ctx, what, 56, y, COLORS.text);
       drawText(ctx, p1, 390, y, COLORS.accent, { align: 'center' });
       drawText(ctx, p2, 530, y, COLORS.accent, { align: 'center' });

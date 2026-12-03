@@ -3,6 +3,7 @@
   "name": "Gon",
   "nen": "Enhancer",
   "color": "#3f9d4a",
+  "aura": "#ffe066",
   "health": 1000,
   "height": 50,
   "crouchHeight": 34,
@@ -603,6 +604,214 @@
         ],
         "swap": true
       }
+    },
+    "ko": {
+      "name": "Ko: Rock",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        12,
+        4,
+        3,
+        3,
+        8,
+        18
+      ],
+      "spendAll": true,
+      "motion": [
+        [
+          2,
+          2.5,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            8,
+            14,
+            38,
+            26
+          ],
+          "damage": 90,
+          "guard": "mid",
+          "hitstun": 26,
+          "blockstun": 18,
+          "push": 24,
+          "hitstop": 18,
+          "guardBreak": true,
+          "knockdown": true,
+          "launch": [
+            3.6,
+            4.2
+          ]
+        }
+      ]
+    },
+    "hatsu": {
+      "name": "Jajanken: Rock",
+      "kind": "hatsu",
+      "stance": "stand",
+      "cost": 100,
+      "superFreeze": 50,
+      "invuln": [
+        0,
+        3
+      ],
+      "durations": [
+        8,
+        6,
+        4,
+        3,
+        3,
+        6,
+        22
+      ],
+      "motion": [
+        [
+          2,
+          5.5,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "hits": [
+        {
+          "frames": [
+            3,
+            4
+          ],
+          "box": [
+            6,
+            10,
+            44,
+            36
+          ],
+          "damage": 230,
+          "guard": "mid",
+          "hitstun": 30,
+          "blockstun": 20,
+          "push": 26,
+          "hitstop": 20,
+          "knockdown": true,
+          "launch": [
+            4.2,
+            4.8
+          ]
+        }
+      ]
+    },
+    "maxHatsu": {
+      "name": "Jajanken Barrage",
+      "kind": "hatsu",
+      "stance": "stand",
+      "cost": 200,
+      "superFreeze": 70,
+      "invuln": [
+        0,
+        5
+      ],
+      "durations": [
+        8,
+        6,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6,
+        26
+      ],
+      "motion": [
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "hits": [
+        {
+          "frames": [
+            3,
+            3
+          ],
+          "box": [
+            4,
+            10,
+            36,
+            36
+          ],
+          "damage": 70,
+          "guard": "mid",
+          "hitstun": 40,
+          "blockstun": 20,
+          "push": 2,
+          "hitstop": 8,
+          "guardBreak": true
+        },
+        {
+          "frames": [
+            5,
+            5
+          ],
+          "box": [
+            4,
+            10,
+            36,
+            36
+          ],
+          "damage": 70,
+          "guard": "mid",
+          "hitstun": 40,
+          "blockstun": 20,
+          "push": 2,
+          "hitstop": 8,
+          "guardBreak": true
+        },
+        {
+          "frames": [
+            7,
+            8
+          ],
+          "box": [
+            4,
+            6,
+            44,
+            44
+          ],
+          "damage": 240,
+          "guard": "mid",
+          "hitstun": 40,
+          "blockstun": 24,
+          "push": 30,
+          "hitstop": 24,
+          "guardBreak": true,
+          "knockdown": true,
+          "launch": [
+            5,
+            5.2
+          ]
+        }
+      ]
     }
   }
 }

@@ -176,12 +176,14 @@ Frame data falls out of `durations`: startup is the ticks before the first activ
 
 | Mechanic | Input | Effect |
 | --- | --- | --- |
-| Aura bar | Passive | 0–300 (3 stocks). Fills by hitting, getting hit and Ren |
-| Ren | Hold Special + Grab | Charges aura; the fighter can't act while charging |
-| Ko | Heavy + Special, 1 stock | One hit with all aura: breaks armor and guard. Afterwards the fighter is in Zetsu (takes +25% damage) for 120 ticks |
-| Ken | Hold back + Grab | Drains aura over time; halves chip damage and guard loss |
-| Hatsu | Hatsu button, 1 stock | Character ultimate with cut-in and screen freeze |
-| Max Hatsu | Max Hatsu button, 2 stocks | Stronger ultimate, breaks guard |
+| Aura bar | Passive | 0–300 (3 stocks of 100). Hitting gains half the damage dealt, getting hit a third; blocking gains a little |
+| Ren | Hold Special + Grab | Charges 2 aura per tick; the fighter can't act and can be hit or thrown |
+| Ko | Heavy + Special, needs 1 stock | Spends every full stock; damage × stocks spent; breaks guard if blocked. Afterwards Zetsu for 120 ticks: no aura gain, +25% damage taken |
+| Ken | Hold Heavy + Grab | Full guard from any direction (highs, lows, cross-ups) with half the guard loss; drains 1 aura per tick; throws still work |
+| Hatsu | Hatsu button, 1 stock | Character ultimate with cut-in and a 50-tick screen freeze |
+| Max Hatsu | Max Hatsu button, 2 stocks | Stronger ultimate (70-tick freeze), every hit breaks guard |
+
+Chords: pressing the second button up to 3 ticks after the first still counts (the single-button move that started is cancelled). Normals and specials that connect can cancel into Ko, Hatsu or Max Hatsu. Ken was planned as back + Grab, but that is the back throw, so it moved to Heavy + Grab.
 
 Nen types shape each fighter's style: Enhancer = rushdown with armor, Transmuter = mix-ups and status effects, Emitter = zoning, Conjurer = setups and summons, Manipulator = traps and control, Specialist = rule-breakers.
 
@@ -278,9 +280,12 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [x] Title screen, main menu, controls screen, character select, versus screen, pause menu, results
 - **Done when:** a full best-of-3 local match runs from title to results. Verified in a browser.
 
-### M4: Nen system
-- [ ] Aura bar with 3 stocks, Ren, Ko, Ken, Zetsu state
-- [ ] Hatsu and Max Hatsu with cut-ins and screen freeze
+### M4: Nen system (done)
+- [x] Aura bar with 3 stocks; aura gain from hitting, getting hit and blocking
+- [x] Ren (charge), Ko (all stocks, guard break, then Zetsu), Ken (aura full guard)
+- [x] Hatsu and Max Hatsu with cut-ins and screen freeze: Gon (Jajanken Rock, Jajanken Barrage), Killua (Narukami projectile, Godspeed: Whirlwind)
+- [x] Chord inputs with a 3-tick window; cancels from normals and specials into Ko and Hatsu
+- [x] HUD aura gauges, Zetsu and Ken labels, aura glow, new sounds
 - **Done when:** both fighters have working Hatsu and Max Hatsu, and Ko or Ken changes how a match plays.
 
 ### M5: Online versus

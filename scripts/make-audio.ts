@@ -314,6 +314,30 @@ const SFX: Record<string, Voice[]> = {
     })),
     { wave: 'noise', f0: 6000, dur: 0.2, vol: 0.2, hold: 0.1 },
   ],
+  sfx_aura: [
+    { wave: 'pulse12', f0: 180, f1: 420, dur: 0.5, vol: 0.18, hold: 0.7, vibrato: 0.04 },
+    { wave: 'noise', f0: 3000, f1: 6000, dur: 0.5, vol: 0.08, hold: 0.6 },
+  ],
+  sfx_stock: [
+    { wave: 'pulse25', f0: freq('E6'), dur: 0.08, vol: 0.18, hold: 0.5 },
+    { wave: 'pulse25', f0: freq('B6'), dur: 0.14, vol: 0.18, hold: 0.5, delay: 0.07 },
+  ],
+  sfx_hatsu: [
+    { wave: 'noise', f0: 1500, f1: 9000, dur: 0.5, vol: 0.25, hold: 0.6 },
+    ...['A4', 'E5', 'A5'].map((n) => ({
+      wave: 'pulse50' as Wave,
+      f0: freq(n),
+      dur: 0.7,
+      vol: 0.11,
+      hold: 0.6,
+      delay: 0.25,
+      vibrato: 0.01,
+    })),
+  ],
+  sfx_ko_strike: [
+    { wave: 'pulse25', f0: 120, f1: 520, dur: 0.25, vol: 0.25, hold: 0.6 },
+    { wave: 'noise', f0: 2000, f1: 8000, dur: 0.25, vol: 0.15, hold: 0.5 },
+  ],
   sfx_timeover: ['G5', 'E5', 'C5'].map((n, i) => ({
     wave: 'pulse25' as Wave,
     f0: freq(n),

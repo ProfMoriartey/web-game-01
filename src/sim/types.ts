@@ -26,7 +26,10 @@ export type MoveId =
   | 'specialU'
   | 'specialD'
   | 'grab'
-  | 'grabBack';
+  | 'grabBack'
+  | 'ko'
+  | 'hatsu'
+  | 'maxHatsu';
 
 /** A box relative to the fighter: x forward from the body centre, y up from the feet. */
 export type Box = [x: number, y: number, w: number, h: number];
@@ -46,6 +49,8 @@ export interface HitDef {
   knockdown?: boolean;
   /** Sends the target airborne: [away speed, up speed] in pixels per tick. */
   launch?: [number, number];
+  /** If blocked, the guard breaks at once (Ko, Max Hatsu). */
+  guardBreak?: boolean;
 }
 
 /** A thrown attack that travels on its own (Jajanken Paper, yo-yo). */
@@ -90,6 +95,12 @@ export interface MoveDef {
   /** Recovery ticks if an air move lands before it ends. */
   landLag?: number;
   projectile?: ProjectileDef;
+  /** Aura spent to use the move (100 = one stock). */
+  cost?: number;
+  /** Ko: spends every full stock; each hit's damage is multiplied by the stocks spent. */
+  spendAll?: boolean;
+  /** Ticks the whole screen freezes for the cut-in when the move starts (Hatsu). */
+  superFreeze?: number;
   /** Makes the move a throw: on contact the target is held, then released with damage. */
   grab?: GrabDef;
 }
@@ -111,6 +122,8 @@ export interface FighterDef {
   nen?: string;
   /** Placeholder body colour until sprites exist. */
   color: string;
+  /** Colour of the fighter's Nen aura glow. */
+  aura?: string;
   health: number;
   /** Standing height, crouching height and body width in pixels (PLAN.md section 5.7). */
   height: number;
@@ -170,6 +183,7 @@ export interface Fighter {
   id: string;
   name: string;
   color: string;
+  aura: string;
   health: number;
   height: number;
   crouchHeight: number;
@@ -252,7 +266,9 @@ export type Mode =
   | 'dizzy'
   | 'throwing'
   | 'thrown'
-  | 'win';
+  | 'win'
+  | 'ren'
+  | 'ken';
 
 export interface FighterState {
   side: 0 | 1;
@@ -286,6 +302,12 @@ export interface FighterState {
   guard: number;
   /** Ticks before the guard gauge starts refilling. */
   guardWait: number;
+  /** Nen aura, 0-300: three stocks of 100. */
+  aura: number;
+  /** Stocks spent on the current Ko (multiplies its damage). */
+  koStocks: number;
+  /** Ticks of Zetsu left after a Ko: no aura gain and 25% more damage taken. */
+  zetsu: number;
   input: InputState;
 }
 
@@ -322,6 +344,8 @@ export interface GameState {
   simTick: number;
   seed: number;
   hitstop: number;
+  /** Ticks the screen stays frozen for a Hatsu cut-in. */
+  superFreeze: number;
   rules: Rules;
   round: RoundState;
   fighters: [FighterState, FighterState];
@@ -330,7 +354,6 @@ export interface GameState {
 export type GameEvent =
   | { type: 'hit'; attacker: 0 | 1; damage: number; combo: number; x: number; y: number }
   | { type: 'block'; attacker: 0 | 1; x: number; y: number }
-  | { type: 'ko'; loser: 0 | 1 }
   | { type: 'jump'; side: 0 | 1 }
   | { type: 'land'; side: 0 | 1 }
   | { type: 'projectile'; owner: 0 | 1 }
@@ -344,4 +367,10 @@ export type GameEvent =
   | { type: 'fight' }
   | { type: 'timeover' }
   | { type: 'roundEnd'; winner: 0 | 1 | 2 }
-  | { type: 'matchEnd'; winner: 0 | 1 };
+  | { type: 'matchEnd'; winner: 0 | 1 }
+  | { type: 'hatsu'; side: 0 | 1; moveId: MoveId; max: boolean }
+  | { type: 'ko'; loser: 0 | 1 }
+  | { type: 'koStrike'; side: 0 | 1; stocks: number }
+  | { type: 'ren'; side: 0 | 1 }
+  | { type: 'ken'; side: 0 | 1 }
+  | { type: 'stock'; side: 0 | 1 };

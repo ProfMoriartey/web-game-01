@@ -78,6 +78,7 @@ export function compileFighter(def: FighterDef, sheet?: SheetDef): Fighter {
     id: def.id,
     name: def.name,
     color: def.color,
+    aura: def.aura ?? def.color,
     health: def.health,
     height: px(def.height),
     crouchHeight: px(def.crouchHeight),

@@ -46,3 +46,17 @@ export const INTRO_TICKS = 100;
 export const ROUND_END_TICKS = 200;
 /** When the winner strikes their victory pose. */
 export const WIN_POSE_TICKS = 80;
+
+/* Nen */
+export const AURA_STOCK = 100;
+export const AURA_MAX = 300;
+/** Aura gained per tick of Ren. */
+export const REN_GAIN = 2;
+/** Aura drained per tick of Ken. */
+export const KEN_DRAIN = 1;
+/** Zetsu after a Ko. */
+export const ZETSU_TICKS = 120;
+/** Extra damage taken in Zetsu, in percent. */
+export const ZETSU_DAMAGE = 125;
+/** A second button within this many ticks turns a single press into a chord (Ko, Ren, Ken). */
+export const CHORD_TICKS = 3;

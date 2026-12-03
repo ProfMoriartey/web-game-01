@@ -2,7 +2,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../app/config';
 import type { StageDef } from '../data/stages';
 import { hitRect, hurtRect, type Rect } from '../sim/boxes';
 import { frameData } from '../sim/compile';
-import { GUARD_MAX } from '../sim/constants';
+import { AURA_STOCK, GUARD_MAX } from '../sim/constants';
 import { toPx } from '../sim/math/fixed';
 import { projectileRect, type Roster } from '../sim/step';
 import type { Fighter, FighterState, GameState, Move, SheetDef } from '../sim/types';
@@ -40,6 +40,8 @@ export interface RenderContext {
   /** Ticks of screen shake left. */
   shake: number;
   pause: { items: readonly string[]; selected: number } | null;
+  /** Hatsu cut-in banner while the screen is frozen. */
+  cutin: { side: 0 | 1; name: string; t: number; total: number } | null;
 }
 
 /** Camera left edge in pixels: centred on the fighters, kept inside the stage. */
@@ -96,7 +98,9 @@ export function drawMatch(ctx: CanvasRenderingContext2D, rc: RenderContext): voi
     }
   }
   for (const s of rc.sparks) drawSpark(ctx, s, sx(s.x), sy(s.y));
+  if (rc.cutin) drawCutin(ctx, rc, rc.cutin);
   drawHud(ctx, rc);
+  drawAuraBars(ctx, rc);
   if (rc.training) drawTraining(ctx, rc.training);
   else drawAnnouncement(ctx, rc);
   if (rc.debug) drawDebug(ctx, rc);
@@ -117,6 +121,22 @@ function drawFighter(
   const sheet = rc.sheets[d.id];
   const img = sheet ? rc.sprites.get(sheet.image) : null;
   const flash = (f.mode === 'hitstun' || f.mode === 'launched') && f.modeT < 3;
+  const current = f.mode === 'move' && f.moveId ? d.moves[f.moveId] : undefined;
+  const nen =
+    f.mode === 'ren' || f.mode === 'ken' || current?.kind === 'hatsu' || current?.spendAll === true;
+  if (nen) {
+    const [bx, by, bw, bh] = screen(hurtRect(f, d));
+    drawAura(
+      ctx,
+      bx,
+      by,
+      bw,
+      bh,
+      rc.roster[f.fighterId]?.aura ?? '#ffffff',
+      rc.state.tick,
+      f.mode === 'ken',
+    );
+  }
 
   if (img && sheet) {
     const pick = pickAnim(f, d, sheet);
@@ -135,6 +155,15 @@ function drawFighter(
     const [x, y, w, h] = screen(hurtRect(f, d));
     ctx.fillStyle = flash ? '#ffffff' : d.color;
     ctx.fillRect(x, y, w, h);
+  }
+
+  if (f.zetsu > 0 && Math.floor(rc.state.tick / 6) % 2 === 0) {
+    const [zx, zy, zw] = screen(hurtRect(f, d));
+    drawText(ctx, 'ZETSU', zx + zw / 2, zy - 12, '#b78cff', { align: 'center', shadow: '#000000' });
+  }
+  if (f.mode === 'ken') {
+    const [kx, ky, kw] = screen(hurtRect(f, d));
+    drawText(ctx, 'KEN', kx + kw / 2, ky - 12, '#ffffff', { align: 'center', shadow: '#000000' });
   }
 
   if (!rc.debug) return;
@@ -161,6 +190,133 @@ function drawFighter(
       ctx.strokeStyle = 'rgba(255, 200, 60, 0.6)';
       ctx.strokeRect(hx + 0.5, hy + 0.5, hw - 1, hh - 1);
     }
+  }
+}
+
+/** Nen aura: a flickering glow around the body with sparks rising off it. */
+function drawAura(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  color: string,
+  tick: number,
+  steady: boolean,
+): void {
+  const pulse = steady ? 6 : 6 + ((tick >> 2) % 3) * 2;
+  ctx.save();
+  ctx.fillStyle = color;
+  // Outer and inner glow, then sparks rising off the body.
+  ctx.globalAlpha = 0.16;
+  ctx.fillRect(x - pulse - 3, y - pulse - 6, w + (pulse + 3) * 2, h + pulse + 6);
+  ctx.globalAlpha = steady ? 0.3 : 0.24;
+  ctx.fillRect(x - pulse, y - pulse - 2, w + pulse * 2, h + pulse + 2);
+  ctx.globalAlpha = 0.45;
+  ctx.fillRect(x - 2, y - 2, w + 4, h + 2);
+  ctx.globalAlpha = 0.95;
+  for (let i = 0; i < 10; i++) {
+    const px = x - pulse + ((i * 37 + tick * 3) % (w + pulse * 2));
+    const rise = (tick * 2 + i * 23) % (h + 20);
+    ctx.fillRect(px, y + h - rise, 2, 2);
+  }
+  ctx.restore();
+}
+
+function drawCutin(
+  ctx: CanvasRenderingContext2D,
+  rc: RenderContext,
+  c: { side: 0 | 1; name: string; t: number; total: number },
+): void {
+  const f = rc.state.fighters[c.side];
+  const d = rc.roster[f.fighterId];
+  const color = d?.aura ?? '#ffffff';
+  // Dim the frozen world, then a banner that slides in from the fighter's side.
+  ctx.fillStyle = 'rgba(4, 2, 12, 0.55)';
+  ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+  const slide = Math.max(0, 12 - c.t) * 50;
+  const dir = c.side === 0 ? -1 : 1;
+  ctx.save();
+  ctx.translate(dir * slide, 0);
+  ctx.fillStyle = '#0b0818';
+  ctx.fillRect(0, 118, SCREEN_WIDTH, 104);
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 118, SCREEN_WIDTH, 3);
+  ctx.fillRect(0, 219, SCREEN_WIDTH, 3);
+  ctx.globalAlpha = 0.25;
+  for (let i = 0; i < 14; i++) {
+    const ly = 126 + ((i * 29 + c.t * 9) % 90);
+    ctx.fillRect(0, ly, SCREEN_WIDTH, 1);
+  }
+  ctx.globalAlpha = 1;
+  const sheet = rc.sheets[f.fighterId];
+  const img = sheet ? rc.sprites.get(sheet.image) : null;
+  const anim = sheet?.anims.ren ?? sheet?.anims.idle;
+  const frame = anim?.frames[(c.t >> 3) % (anim?.frames.length ?? 1)];
+  const fx = c.side === 0 ? 150 : SCREEN_WIDTH - 150;
+  if (img && frame) drawFrame(ctx, img, frame, fx, 218, c.side === 0 ? 1 : -1, 3);
+  const tx = c.side === 0 ? 400 : 240;
+  drawText(ctx, c.name.toUpperCase(), tx, 150, color, {
+    scale: 3,
+    align: 'center',
+    shadow: '#000000',
+  });
+  drawText(ctx, (d?.name ?? '').toUpperCase(), tx, 186, '#ffffff', {
+    scale: 2,
+    align: 'center',
+    shadow: '#000000',
+  });
+  ctx.restore();
+}
+
+/** Aura gauges along the bottom: three stocks each, with the stock count. */
+function drawAuraBars(ctx: CanvasRenderingContext2D, rc: RenderContext): void {
+  const segW = 56;
+  for (const f of rc.state.fighters) {
+    const left = f.side === 0;
+    const x0 = left ? 44 : SCREEN_WIDTH - 44 - segW * 3 - 4;
+    const y = 338;
+    const color = rc.roster[f.fighterId]?.aura ?? '#ffffff';
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(x0 - 1, y - 1, segW * 3 + 6, 9);
+    for (let i = 0; i < 3; i++) {
+      const sx0 = left ? x0 + i * (segW + 2) : x0 + (2 - i) * (segW + 2);
+      const fillPart = Math.max(0, Math.min(AURA_STOCK, f.aura - i * AURA_STOCK));
+      const w = Math.round((segW * fillPart) / AURA_STOCK);
+      ctx.fillStyle = '#1d1a2e';
+      ctx.fillRect(sx0, y, segW, 7);
+      const full = fillPart >= AURA_STOCK;
+      ctx.fillStyle = f.zetsu > 0 ? '#5a4a7a' : full ? color : '#7a6f9a';
+      ctx.fillRect(left ? sx0 : sx0 + segW - w, y, w, 7);
+      if (full && f.zetsu === 0 && Math.floor((rc.state.tick + i * 10) / 20) % 3 === 0) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.fillRect(left ? sx0 : sx0 + segW - w, y, w, 2);
+      }
+    }
+    const stocks = Math.floor(f.aura / AURA_STOCK);
+    drawText(
+      ctx,
+      String(stocks),
+      left ? 24 : SCREEN_WIDTH - 24,
+      y - 4,
+      stocks > 0 ? color : '#7a6f9a',
+      {
+        scale: 2,
+        align: left ? 'left' : 'right',
+        shadow: '#000000',
+      },
+    );
+    drawText(
+      ctx,
+      f.zetsu > 0 ? 'ZETSU' : 'AURA',
+      left ? x0 : x0 + segW * 3 + 4,
+      y - 11,
+      f.zetsu > 0 ? '#b78cff' : '#c9c0ee',
+      {
+        align: left ? 'left' : 'right',
+        shadow: '#000000',
+      },
+    );
   }
 }
 
@@ -342,7 +498,7 @@ function drawDebug(ctx: CanvasRenderingContext2D, rc: RenderContext): void {
     ctx,
     'P1 WASD+C V B   P2 ARROWS+J K L   9 TRAINING   0 RESET   ` DEBUG',
     SCREEN_WIDTH / 2,
-    SCREEN_HEIGHT - 12,
+    SCREEN_HEIGHT - 50,
     '#c9c0ee',
     { align: 'center', shadow: '#000000' },
   );

@@ -33,6 +33,7 @@ export class MatchScene implements Scene {
   private info: TrainingInfo = { damage: 0, combo: 0, advantage: null };
   private adv: { attacker: 0 | 1; attFree: number | null; defFree: number | null } | null = null;
   private left = false;
+  private cutin: { side: 0 | 1; name: string; t: number; total: number } | null = null;
 
   constructor(
     private readonly s: Services,
@@ -52,6 +53,7 @@ export class MatchScene implements Scene {
   restart(): void {
     this.state = this.newMatch();
     this.sparks = [];
+    this.cutin = null;
     this.adv = null;
     this.info = { damage: 0, combo: 0, advantage: null };
   }
@@ -74,6 +76,7 @@ export class MatchScene implements Scene {
     for (const s of this.sparks) s.life--;
     this.sparks = this.sparks.filter((s) => s.life > 0);
     if (this.shake > 0) this.shake--;
+    if (this.cutin && ++this.cutin.t > this.cutin.total) this.cutin = null;
     this.updateRed();
     if (this.training) this.trainingTick();
 
@@ -190,6 +193,25 @@ export class MatchScene implements Scene {
         case 'timeover':
           play('timeover');
           break;
+        case 'hatsu': {
+          const f = this.state.fighters[e.side];
+          const name = this.roster[f.fighterId]?.moves[e.moveId]?.name ?? 'HATSU';
+          this.cutin = { side: e.side, name, t: 0, total: this.state.superFreeze };
+          play('hatsu');
+          break;
+        }
+        case 'koStrike':
+          play('ko_strike', this.state.fighters[e.side].x);
+          break;
+        case 'ren':
+          play('aura', this.state.fighters[e.side].x, 0.8);
+          break;
+        case 'ken':
+          play('aura', this.state.fighters[e.side].x, 0.5);
+          break;
+        case 'stock':
+          play('stock', this.state.fighters[e.side].x, 0.7);
+          break;
         default:
           break;
       }
@@ -238,6 +260,7 @@ export class MatchScene implements Scene {
       red: this.red,
       shake: this.shake,
       pause: this.paused ? { items: PAUSE_ITEMS, selected: this.pauseSel } : null,
+      cutin: this.cutin,
     });
   }
 

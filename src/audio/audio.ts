@@ -25,7 +25,11 @@ export type SoundName =
   | 'menu_back'
   | 'round'
   | 'fight'
-  | 'timeover';
+  | 'timeover'
+  | 'aura'
+  | 'stock'
+  | 'hatsu'
+  | 'ko_strike';
 
 export type MusicName = 'title' | 'select' | 'heavens_arena' | 'victory';
 

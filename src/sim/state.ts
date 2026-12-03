@@ -30,6 +30,9 @@ export function createFighterState(side: 0 | 1, def: Fighter, centre: number): F
     slideT: 0,
     guard: GUARD_MAX,
     guardWait: 0,
+    aura: 0,
+    koStocks: 0,
+    zetsu: 0,
     input: createInputState(),
   };
 }
@@ -74,6 +77,7 @@ export function createMatch(p1: Fighter, p2: Fighter, options: MatchOptions = {}
     simTick: 0,
     seed: options.seed ?? 1,
     hitstop: 0,
+    superFreeze: 0,
     fighters: [createFighterState(0, p1, centre), createFighterState(1, p2, centre)],
   };
 }

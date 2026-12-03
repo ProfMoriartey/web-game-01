@@ -83,6 +83,12 @@ export function pickAnim(f: FighterState, d: Fighter, sheet: SheetDef): AnimPick
     case 'win':
       pick = loop('win');
       break;
+    case 'ren':
+      pick = loop('ren');
+      break;
+    case 'ken':
+      pick = nth('ken', 0);
+      break;
     default:
       pick = loop('idle');
   }

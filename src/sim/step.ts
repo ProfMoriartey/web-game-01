@@ -6,7 +6,14 @@ import {
   GETUP_TICKS,
   JUGGLE_GRAVITY,
   JUMP_SQUAT_TICKS,
+  AURA_MAX,
+  AURA_STOCK,
+  CHORD_TICKS,
+  KEN_DRAIN,
   KNOCKDOWN_TICKS,
+  REN_GAIN,
+  ZETSU_DAMAGE,
+  ZETSU_TICKS,
   DIZZY_TICKS,
   GUARD_MAX,
   GUARD_REGEN_DELAY,
@@ -38,6 +45,7 @@ import {
   numpad,
   quarterCircleBack,
   quarterCircleForward,
+  recent,
   recordInput,
 } from './input';
 import { clamp, percent } from './math/fixed';
@@ -87,6 +95,14 @@ export function step(
       recordInput(f.input, ins[f.side] & ALL_BUTTONS, state.simTick, f.facing);
     }
     state.hitstop--;
+    return events;
+  }
+  // Hatsu cut-in: the same freeze, longer.
+  if (state.superFreeze > 0) {
+    for (const f of fighters) {
+      recordInput(f.input, ins[f.side] & ALL_BUTTONS, state.simTick, f.facing);
+    }
+    state.superFreeze--;
     return events;
   }
 
@@ -140,6 +156,7 @@ export function step(
           att.hitMask |= 1 << h.index;
           att.connected = true;
         },
+        h.mult,
       );
   });
   shots.forEach((h, i) => {
@@ -162,7 +179,7 @@ export function step(
   state.projectiles = state.projectiles.filter((p) => p.life > 0 && p.hitsLeft > 0);
 
   for (const f of fighters) advance(state, f, defs[f.side], events);
-  for (const f of fighters) updateGuard(f);
+  for (const f of fighters) updateMeters(state, f);
   updateRound(state, defs, events);
   return events;
 }
@@ -180,7 +197,14 @@ function other<T>(pair: Pair<T>, f: { side: 0 | 1 }): T {
 /* ---------------- Modes ---------------- */
 
 function canTurn(mode: Mode): boolean {
-  return mode === 'idle' || mode === 'walk' || mode === 'crouch' || mode === 'landing';
+  return (
+    mode === 'idle' ||
+    mode === 'walk' ||
+    mode === 'crouch' ||
+    mode === 'landing' ||
+    mode === 'ren' ||
+    mode === 'ken'
+  );
 }
 
 function setMode(f: FighterState, mode: Mode, timer = 0): void {
@@ -216,7 +240,7 @@ function control(
     case 'walk':
     case 'crouch':
     case 'dash': {
-      if (tryAttack(state, f, d, dir, t, false)) return;
+      if (tryAttack(state, f, d, dir, t, false, events)) return;
       if (isUp(dir)) {
         setMode(f, 'jumpSquat');
         f.jumpDir = dir === 7 ? -1 : dir === 9 ? 1 : 0;
@@ -266,10 +290,22 @@ function control(
       }
       return;
     case 'air':
-      if (!f.airAttackUsed) tryAttack(state, f, d, dir, t, true);
+      if (!f.airAttackUsed) tryAttack(state, f, d, dir, t, true, events);
       return;
     case 'move':
-      moveControl(state, f, d, dir, t);
+      moveControl(state, f, d, dir, t, events);
+      return;
+    case 'ren':
+      // Charging aura for as long as Special + Grab stay held.
+      if ((f.input.prev & Btn.Special) !== 0 && (f.input.prev & Btn.Grab) !== 0)
+        gainAura(f, REN_GAIN, events);
+      else toNeutral(f);
+      return;
+    case 'ken':
+      // Full guard for as long as Heavy + Grab stay held and aura lasts.
+      if ((f.input.prev & Btn.Heavy) !== 0 && (f.input.prev & Btn.Grab) !== 0 && f.aura > 0) {
+        f.aura = Math.max(0, f.aura - KEN_DRAIN);
+      } else toNeutral(f);
       return;
     case 'thrown':
       if (f.modeT < TECH_TICKS && buffered(f.input, BtnIndex.Grab, t)) {
@@ -289,9 +325,90 @@ const ATTACK_BUTTONS = [
   [Btn.Light, BtnIndex.Light],
 ] as const;
 
-/** A fighter can't throw a second projectile while their first is still out. */
+/**
+ * Whether a move can start now: one projectile at a time, and enough aura for Nen moves.
+ */
 function allowed(state: GameState, f: FighterState, move: Move): boolean {
-  return !move.projectile || !state.projectiles.some((p) => p.owner === f.side);
+  if (move.projectile && state.projectiles.some((p) => p.owner === f.side)) return false;
+  if (move.spendAll) return f.aura >= AURA_STOCK;
+  return f.aura >= (move.cost ?? 0);
+}
+
+/** Starts a move and pays for it: aura, Zetsu after a Ko, the Hatsu screen freeze. */
+function beginMove(state: GameState, f: FighterState, move: Move, events: GameEvent[]): void {
+  if (move.spendAll) {
+    const stocks = Math.floor(f.aura / AURA_STOCK);
+    f.koStocks = stocks;
+    f.aura -= stocks * AURA_STOCK;
+    f.zetsu = ZETSU_TICKS;
+    events.push({ type: 'koStrike', side: f.side, stocks });
+  } else if (move.cost) {
+    f.aura -= move.cost;
+  }
+  startMove(f, move);
+  if (move.superFreeze) {
+    state.superFreeze = Math.max(state.superFreeze, move.superFreeze);
+    events.push({ type: 'hatsu', side: f.side, moveId: move.id, max: move.id === 'maxHatsu' });
+  }
+}
+
+/** Two buttons pressed together. One of them may already have started a move (chord cancel). */
+function chord(f: FighterState, a: number, b: number, t: number): boolean {
+  return (
+    recent(f.input, a, t) &&
+    recent(f.input, b, t) &&
+    (buffered(f.input, a, t) || buffered(f.input, b, t))
+  );
+}
+
+/** Ko (Heavy + Special), Ren (Special + Grab), Ken (Heavy + Grab), Hatsu and Max Hatsu. */
+function tryNen(
+  state: GameState,
+  f: FighterState,
+  d: Fighter,
+  t: number,
+  events: GameEvent[],
+  attacksOnly = false,
+): boolean {
+  if (f.y > 0) return false;
+  const { Heavy, Special, Grab, Hatsu, MaxHatsu } = BtnIndex;
+  const use = (...idx: number[]): void => idx.forEach((i) => consume(f.input, i));
+  const ko = d.moves.ko;
+  if (ko && chord(f, Heavy, Special, t) && allowed(state, f, ko)) {
+    use(Heavy, Special);
+    beginMove(state, f, ko, events);
+    return true;
+  }
+  if (!attacksOnly && chord(f, Special, Grab, t)) {
+    use(Special, Grab);
+    setMode(f, 'ren');
+    f.moveId = null;
+    f.vx = 0;
+    f.crouching = false;
+    events.push({ type: 'ren', side: f.side });
+    return true;
+  }
+  if (!attacksOnly && chord(f, Heavy, Grab, t) && f.aura > 0) {
+    use(Heavy, Grab);
+    setMode(f, 'ken');
+    f.moveId = null;
+    f.vx = 0;
+    f.crouching = false;
+    events.push({ type: 'ken', side: f.side });
+    return true;
+  }
+  for (const [index, id] of [
+    [MaxHatsu, 'maxHatsu'],
+    [Hatsu, 'hatsu'],
+  ] as const) {
+    const move = d.moves[id];
+    if (move && buffered(f.input, index, t) && allowed(state, f, move)) {
+      use(index);
+      beginMove(state, f, move, events);
+      return true;
+    }
+  }
+  return false;
 }
 
 function tryAttack(
@@ -301,14 +418,16 @@ function tryAttack(
   dir: number,
   t: number,
   air: boolean,
+  events: GameEvent[],
 ): boolean {
+  if (!air && tryNen(state, f, d, t, events)) return true;
   for (const [button, index] of ATTACK_BUTTONS) {
     if (!buffered(f.input, index, t)) continue;
     const id = pickMove(d, f, button, dir, air);
     consume(f.input, index);
     const move = id ? d.moves[id] : undefined;
     if (move && allowed(state, f, move)) {
-      startMove(f, move);
+      beginMove(state, f, move, events);
       return true;
     }
   }
@@ -373,7 +492,14 @@ function startMove(f: FighterState, move: Move): void {
   }
 }
 
-function moveControl(state: GameState, f: FighterState, d: Fighter, dir: number, t: number): void {
+function moveControl(
+  state: GameState,
+  f: FighterState,
+  d: Fighter,
+  dir: number,
+  t: number,
+  events: GameEvent[],
+): void {
   const move = f.moveId ? d.moves[f.moveId] : undefined;
   if (!move) {
     toNeutral(f);
@@ -387,9 +513,21 @@ function moveControl(state: GameState, f: FighterState, d: Fighter, dir: number,
     }
   }
 
+  // A second button right after the first turns a single press into a chord (Ko, Ren, Ken).
+  const early = f.moveT <= CHORD_TICKS && !f.connected && move.kind !== 'hatsu';
+  if (early && move.stance !== 'air' && tryNen(state, f, d, t, events)) return;
+
   // Cancels: only after the move connected (hit or block).
   if (!f.connected) return;
   const air = move.stance === 'air';
+  // Normals and specials cancel into Nen moves (Ko, Hatsu) on contact.
+  if (
+    !air &&
+    move.kind !== 'hatsu' &&
+    move.kind !== 'throw' &&
+    tryNen(state, f, d, t, events, true)
+  )
+    return;
   for (const [button, index] of ATTACK_BUTTONS) {
     if (button === Btn.Grab || !buffered(f.input, index, t)) continue;
     const id = pickMove(d, f, button, dir, air);
@@ -399,7 +537,7 @@ function moveControl(state: GameState, f: FighterState, d: Fighter, dir: number,
     const special = next.kind === 'special' && move.kind === 'normal' && move.cancelable === true;
     if (chained || special) {
       consume(f.input, index);
-      startMove(f, next);
+      beginMove(state, f, next, events);
       return;
     }
   }
@@ -579,6 +717,8 @@ function moveProjectiles(state: GameState, roster: Pair<Fighter>, events: GameEv
 
 interface FoundHit {
   hit: Hit;
+  /** Damage multiplier (stocks spent on a Ko). */
+  mult: number;
   index: number;
   where: Rect;
   /** A throw connected: hold the target instead of hitting it. */
@@ -632,7 +772,10 @@ function findHit(
     if (att.frame < hit.frames[0] || att.frame > hit.frames[1]) continue;
     const box = hitRect(att, hit.box);
     const body = bodies.find((r) => overlaps(box, r));
-    if (body) return { hit, index: i, where: intersection(box, body), grab: move.grab !== null };
+    if (body) {
+      const mult = move.spendAll ? Math.max(1, att.koStocks) : 1;
+      return { hit, mult, index: i, where: intersection(box, body), grab: move.grab !== null };
+    }
   }
   return null;
 }
@@ -715,6 +858,8 @@ function landThrow(
   const damage = Math.min(g.damage, tgt.health - floor);
   tgt.health -= damage;
   tgt.comboTaken++;
+  gainAura(att, Math.floor(damage / 2), events);
+  gainAura(tgt, Math.floor(damage / 3), events);
   setMode(tgt, 'launched');
   tgt.vx = g.launch[0] * away;
   tgt.vy = g.launch[1];
@@ -760,8 +905,10 @@ function applyHit(
   where: Rect,
   events: GameEvent[],
   onContact: () => void,
+  mult = 1,
 ): void {
   onContact();
+  const att = state.fighters[attacker];
   const x = (where.l + where.r) >> 1;
   const y = (where.b + where.t) >> 1;
   state.hitstop = Math.max(state.hitstop, hit.hitstop);
@@ -773,13 +920,21 @@ function applyHit(
   const down = (mask & Btn.Down) !== 0;
   const grounded = tgt.y === 0;
 
-  if (grounded && CAN_BLOCK.has(tgt.mode) && holdingAway && guardOk(hit.guard, down)) {
+  // Ken guards against everything except throws and unblockables, from any direction.
+  const ken = tgt.mode === 'ken' && hit.guard !== 'unblockable';
+  const normalBlock =
+    grounded && CAN_BLOCK.has(tgt.mode) && holdingAway && guardOk(hit.guard, down);
+  if (ken || normalBlock) {
+    const loss = guardDamage(hit.damage * mult);
     setMode(tgt, 'blockstun', hit.blockstun);
-    tgt.crouching = down;
+    tgt.crouching = ken ? false : down;
     tgt.vx = 0;
     slide(tgt, hit.push, away);
     events.push({ type: 'block', attacker, x, y });
-    tgt.guard -= guardDamage(hit.damage);
+    gainAura(att, Math.floor(hit.damage / 4), events);
+    gainAura(tgt, Math.floor(hit.damage / 6), events);
+    tgt.guard -= ken ? loss >> 1 : loss;
+    if (hit.guardBreak) tgt.guard = 0;
     tgt.guardWait = GUARD_REGEN_DELAY;
     if (tgt.guard <= 0) {
       tgt.guard = 0;
@@ -793,7 +948,10 @@ function applyHit(
 
   const scale = Math.max(SCALING_FLOOR, 100 - SCALING_STEP * tgt.comboTaken);
   const floor = state.rules.training ? 1 : 0;
-  const damage = Math.max(1, Math.min(percent(hit.damage, scale), tgt.health - floor));
+  const raw = percent(percent(hit.damage * mult, scale), tgt.zetsu > 0 ? ZETSU_DAMAGE : 100);
+  const damage = Math.max(1, Math.min(raw, tgt.health - floor));
+  gainAura(att, Math.floor(damage / 2), events);
+  gainAura(tgt, Math.floor(damage / 3), events);
   tgt.health = Math.max(floor, tgt.health - damage);
   tgt.comboTaken++;
   tgt.moveId = null;
@@ -877,6 +1035,20 @@ function advance(state: GameState, f: FighterState, d: Fighter, events: GameEven
     default:
       return;
   }
+}
+
+/** Adds aura (not in Zetsu), reporting each new full stock. */
+function gainAura(f: FighterState, amount: number, events: GameEvent[]): void {
+  if (f.zetsu > 0 || amount <= 0) return;
+  const before = Math.floor(f.aura / AURA_STOCK);
+  f.aura = Math.min(AURA_MAX, f.aura + amount);
+  if (Math.floor(f.aura / AURA_STOCK) > before) events.push({ type: 'stock', side: f.side });
+}
+
+function updateMeters(state: GameState, f: FighterState): void {
+  if (f.zetsu > 0) f.zetsu--;
+  if (state.rules.training && f.mode !== 'ken' && f.mode !== 'move') f.aura = AURA_MAX;
+  updateGuard(f);
 }
 
 function updateGuard(f: FighterState): void {

@@ -60,6 +60,11 @@ Each strip becomes one or more game animations. `npm run sprites:slice -- art/ra
 | gon_win | 6 | win | `--fps 6 --loop` |
 | gon_grab | 6 | grab / grabBack | (both the same strip) |
 | gon_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| gon_ren | 4 | ren | `--fps 8 --loop` |
+| gon_ken | 2 | ken | `--range 1-1` |
+| gon_ko | 6 | ko | |
+| gon_hatsu | 7 | hatsu | |
+| gon_max_hatsu | 10 | maxHatsu | |
 | gon_hit | 4 | thrown | `--range 3-3` |
 | killua_idle | 6 | idle | `--fps 6 --loop` |
 | killua_walk | 8 | walk | `--fps 10 --loop` |
@@ -82,6 +87,11 @@ Each strip becomes one or more game animations. `npm run sprites:slice -- art/ra
 | killua_win | 6 | win | `--fps 6 --loop` |
 | killua_grab | 6 | grab / grabBack | (both the same strip) |
 | killua_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| killua_ren | 4 | ren | `--fps 8 --loop` |
+| killua_ken | 2 | ken | `--range 1-1` |
+| killua_ko | 6 | ko | |
+| killua_hatsu | 7 | hatsu | |
+| killua_max_hatsu | 10 | maxHatsu | |
 | killua_hit | 4 | thrown | `--range 3-3` |
 
 `gon_jajanken_scissors`, `killua_thunderbolt` and `killua_godspeed` are for moves added in later milestones.
@@ -111,6 +121,11 @@ Each strip becomes one or more game animations. `npm run sprites:slice -- art/ra
 | gon_win | Gon victory pose | M3 | todo |
 | gon_grab | Gon grab and throw | M3 | todo |
 | gon_dizzy | Gon dizzy after a guard crush | M3 | todo |
+| gon_ren | Gon charging aura (Ren) | M4 | todo |
+| gon_ken | Gon aura guard (Ken) | M4 | todo |
+| gon_ko | Gon Ko strike | M4 | todo |
+| gon_hatsu | Gon Hatsu | M4 | todo |
+| gon_max_hatsu | Gon Max Hatsu | M4 | todo |
 | gon_portrait | Gon character select portrait | M3 | todo |
 | gon_face_icon | Gon health bar icon | M3 | todo |
 | gon_hatsu_cutin | Gon ultimate cut-in | M4 | todo |
@@ -137,6 +152,11 @@ Each strip becomes one or more game animations. `npm run sprites:slice -- art/ra
 | killua_win | Killua victory pose | M3 | todo |
 | killua_grab | Killua grab and throw | M3 | todo |
 | killua_dizzy | Killua dizzy after a guard crush | M3 | todo |
+| killua_ren | Killua charging aura (Ren) | M4 | todo |
+| killua_ken | Killua aura guard (Ken) | M4 | todo |
+| killua_ko | Killua Ko strike | M4 | todo |
+| killua_hatsu | Killua Hatsu | M4 | todo |
+| killua_max_hatsu | Killua Max Hatsu | M4 | todo |
 | killua_portrait | Killua character select portrait | M3 | todo |
 | killua_face_icon | Killua health bar icon | M3 | todo |
 | killua_hatsu_cutin | Killua ultimate cut-in | M4 | todo |
@@ -246,6 +266,31 @@ Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter an
 ### gon_dizzy
 ```
 Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 4 frames in one horizontal row: dazed and stunned after his guard is broken, swaying on wobbly legs, arms hanging, eyes spinning, small stars circling his head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_ren
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 4 frames in one horizontal row: crouched in a wide stance, fists clenched at his sides, shouting as a golden-yellow Nen aura flares up around his whole body, the aura pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_ken
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 2 frames in one horizontal row: a firm defensive stance with arms crossed in front, a steady thin layer of golden-yellow Nen aura covering his entire body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_ko
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 6 frames in one horizontal row: gathering all his Nen into his right fist until the rest of his body has no aura, a long step forward, then a devastating straight punch with a blinding yellow flash on the fist. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_hatsu
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 7 frames in one horizontal row: Jajanken Rock at full power, chanting with his fist raised high, golden aura exploding around him, then a lunging punch with a huge burst of yellow aura and impact lines. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### gon_max_hatsu
+```
+Pixel art sprite animation strip of Gon Freecss from the 2011 Hunter x Hunter anime, exactly matching the anime design. 10 frames in one horizontal row: a furious barrage of Jajanken Rock punches, his golden aura blazing wildly, two fast punches then a final enormous Rock punch with a massive yellow explosion of aura. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
 ```
 
 ### gon_win
@@ -380,6 +425,31 @@ Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter
 ### killua_dizzy
 ```
 Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 4 frames in one horizontal row: dazed and stunned after his guard is broken, swaying on wobbly legs, arms hanging, eyes spinning, small sparks of static circling his head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_ren
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 4 frames in one horizontal row: crouched low, hands open at his sides, crackling blue-white electricity and Nen aura building around his body, sparks jumping off his hair. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_ken
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 2 frames in one horizontal row: a calm guarded stance, arms raised, a steady thin layer of blue-white Nen aura covering his whole body with faint static. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_ko
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 6 frames in one horizontal row: drawing all his aura into one palm, a sudden lunge, then a palm strike exploding with blue-white lightning. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_hatsu
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 7 frames in one horizontal row: Narukami, raising both hands as electricity gathers, then thrusting his palms forward and firing a jagged bolt of blue-white lightning (the bolt drawn leaving his hands). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### killua_max_hatsu
+```
+Pixel art sprite animation strip of Killua Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design. 10 frames in one horizontal row: Godspeed Whirlwind, hair standing up and glowing, body wrapped in lightning, a series of blur-fast lightning strikes with electric afterimages, ending in a huge lightning-charged kick. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
 ```
 
 ### killua_win

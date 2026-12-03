@@ -325,6 +325,22 @@ function basicAnims(
         crouch: 0.15,
       })),
     },
+    ren: {
+      fps: 8,
+      loop: true,
+      poses: [0, 1].map((i) => ({ crouch: 0.3 + 0.04 * i, armF: -60, armB: -120, lean: -0.1 })),
+    },
+    ken: {
+      poses: [
+        {
+          crouch: 0.12,
+          armF: 50,
+          armB: 60,
+          footF: [def.width * 0.7, 0] as Vec,
+          footB: [-def.width * 0.7, 0] as Vec,
+        },
+      ],
+    },
     thrown: { poses: [{ lean: -1.4, tuck: true, armF: 150, armB: 170 }] },
     win: {
       fps: 6,

@@ -69,6 +69,9 @@ const MOVE_IDS = [
   'specialD',
   'grab',
   'grabBack',
+  'ko',
+  'hatsu',
+  'maxHatsu',
 ] as const;
 
 function hitFields(h: Obj, path: string): void {
@@ -76,6 +79,8 @@ function hitFields(h: Obj, path: string): void {
   oneOf(h.guard, GUARDS, `${path}.guard`);
   for (const k of ['hitstun', 'blockstun', 'hitstop'] as const) int(h[k], `${path}.${k}`, 0);
   num(h.push, `${path}.push`, 0);
+  if (h.guardBreak !== undefined && typeof h.guardBreak !== 'boolean')
+    fail(`${path}.guardBreak`, 'expected true or false');
   if (h.launch !== undefined) tuple(h.launch, 2, `${path}.launch`);
 }
 
@@ -105,6 +110,12 @@ function validateMove(m: Obj, path: string): void {
     m.motion.forEach((mv, i) => tuple(mv, 3, `${path}.motion[${i}]`));
   }
   if (m.invuln !== undefined) tuple(m.invuln, 2, `${path}.invuln`);
+  if (m.cost !== undefined) int(m.cost, `${path}.cost`, 0);
+  if (m.superFreeze !== undefined) int(m.superFreeze, `${path}.superFreeze`, 0);
+  if (m.spendAll !== undefined && typeof m.spendAll !== 'boolean')
+    fail(`${path}.spendAll`, 'expected true or false');
+  if (m.spendAll && m.cost)
+    fail(`${path}.cost`, 'a spendAll move pays with every stock; leave cost out');
   if (m.grab !== undefined) {
     const g = obj(m.grab, `${path}.grab`);
     int(g.damage, `${path}.grab.damage`, 0);

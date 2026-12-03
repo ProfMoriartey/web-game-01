@@ -41,4 +41,4 @@ Gamepads work too (1st pad is player 1). <kbd>Enter</kbd> or <kbd>Esc</kbd> paus
 
 ## Status
 
-M3 done: a full game loop from title screen to results, with rounds, throws, guard crush, sound and music. Waiting on real art for Gon and Killua; next code milestone is M4 (Nen system).
+M4 done: the Nen system (aura, Ren, Ko, Ken, Hatsu and Max Hatsu) on top of a full game from title screen to results. Waiting on real art for Gon and Killua; next code milestone is M5 (online versus).

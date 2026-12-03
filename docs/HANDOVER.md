@@ -4,16 +4,17 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M3 done. The game runs from the title screen through menus, character select and a best-of-3 match to the results screen, with throws, guard crush, sound effects and original music. Sprites are still script-drawn placeholders.
-- **Current milestone:** M4, Nen system (see `PLAN.md` section 6); M2 art (owner) in parallel
+- **Phase:** M4 done. Full game from title to results with the Nen system: aura bar, Ren, Ko and Zetsu, Ken, Hatsu and Max Hatsu with cut-ins. Sprites are still script-drawn placeholders.
+- **Current milestone:** M5, online versus (see `PLAN.md` section 6); M2 art (owner) in parallel
 - **Last updated:** 2026-12-03
 
 ## Next steps
 
-1. Art (owner): the M2 strips in `ART_PROMPTS.md`, plus the new grab and dizzy strips. Follow `art/README.md`.
-2. M4: aura bar with 3 stocks; Ren (hold Special + Grab) to charge; Ko (Heavy + Special); Ken (hold back + Grab); Zetsu after Ko.
-3. M4: Hatsu and Max Hatsu for Gon and Killua, with cut-ins and screen freeze; Max Hatsu breaks guard.
-4. Before M5: decide hosting and TURN for online tests.
+1. Owner decision before M5 testing: where to host a private copy (for example a private static host) and whether to pay for a TURN relay.
+2. M5: rollback session (snapshots, prediction, resimulation, 2-tick delay, 8-tick max) on top of `step()`.
+3. M5: PeerJS transport with 6-character lobby codes; reliable and unordered channels; checksums every 30 ticks; desync log; rematch.
+4. M5: online lobby screen and a simulated-latency test mode.
+5. Art (owner): the M2 strips in `ART_PROMPTS.md`, then grab, dizzy, Ren, Ken, Ko, Hatsu and Max Hatsu strips.
 
 ## Decisions
 
@@ -55,8 +56,21 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-03 | Time over: higher share of max health wins; equal = draw, nobody scores | Fair across fighters with different health |
 | 2026-12-03 | Music and sound effects composed and synthesized by a script, shipped as `.ogg` + `.mp3` | Original, tiny, re-renderable |
 | 2026-12-03 | Scene manager reads devices once per tick and gives scenes both menu presses and raw buttons | One read, no lost taps |
+| 2026-12-03 | Nen inputs are two-button chords: Ko = Heavy + Special, Ren = Special + Grab, Ken = Heavy + Grab | Ken's planned back + Grab was already the back throw |
+| 2026-12-03 | A chord's second button may come up to 3 ticks late and cancels the move the first started | Players never press two buttons on the exact same frame |
+| 2026-12-03 | Ken is an aura-powered full guard (any direction, half guard loss) that throws still beat | Gives aura a defensive use with a clear counter |
+| 2026-12-03 | Ko spends all full stocks and multiplies damage by them; Zetsu after: no aura gain, +25% damage taken, 120 ticks | High risk, high reward |
+| 2026-12-03 | Hatsu screen freeze runs like hitstop (inputs still buffer, clock stops) | Deterministic and fair online |
+| 2026-12-03 | Aura gain: half of damage dealt, a third of damage taken; blocking gives a quarter and a sixth | Losing players build meter for comebacks |
 
 ## Session log
+
+### 2026-12-03: M4 Nen system
+- Simulation: aura (0–300), stock events, Ren and Ken modes, Ko (`spendAll`) with Zetsu, guard-breaking hits (`guardBreak`), Hatsu screen freeze (`superFreeze`), aura costs (`cost`), chord detection with a 3-tick window, cancels into Ko and Hatsu.
+- Data: Ko, Hatsu and Max Hatsu for Gon (Ko: Rock, Jajanken Rock, Jajanken Barrage) and Killua (Ko: Lightning Palm, Narukami, Godspeed: Whirlwind); aura colours; validator rules for the new fields.
+- Presentation: aura glow during Ren, Ken and Nen moves; cut-in banner; aura gauges with stock counts; Zetsu and Ken labels; four new sounds (aura, stock, hatsu, ko strike); controls screen lists the Nen inputs.
+- Training keeps aura full (except while Ken drains it).
+- Tests: 120 passing. Fixed: chords pressed after a special didn't cancel it; Narukami flew through the target before its third hit.
 
 ### 2026-12-03: M3 feel and match flow
 - Simulation: round state and rules in `GameState`; intro, fight, KO, double KO, time over, draw, best of 3, match end; victory pose mode; training rules (no clock, health never below 1).
