@@ -6,6 +6,7 @@ import { drawText } from '../render/pixelFont';
 import { COLORS, drawBackdrop, drawFighterAnim, drawHint, drawPanel } from '../render/ui';
 import type { FighterDef } from '../sim/types';
 import { MainMenuScene } from './mainMenu';
+import { MatchScene } from './matchScene';
 import { VersusScene } from './versus';
 
 export type SelectMode = 'versus' | 'training';
@@ -55,7 +56,16 @@ export class CharacterSelectScene implements Scene {
           string,
           string,
         ];
-        this.s.go(new VersusScene(this.s, a, b, this.mode === 'training'));
+        const training = this.mode === 'training';
+        this.s.go(
+          new VersusScene(
+            this.s,
+            a,
+            b,
+            training ? 'TRAINING' : '',
+            () => new MatchScene(this.s, a, b, training),
+          ),
+        );
       }
       return;
     }

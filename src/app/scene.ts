@@ -11,6 +11,8 @@ export interface Scene {
   render(ctx: CanvasRenderingContext2D): void;
   /** Called when the scene becomes current. */
   enter?(): void;
+  /** Called when another scene replaces this one. */
+  exit?(): void;
 }
 
 /** What every scene can use. */
@@ -55,6 +57,7 @@ export class SceneManager {
     if (this.dir === 1) {
       this.fade = Math.min(1, this.fade + 1 / FADE_TICKS);
       if (this.fade >= 1 && this.next) {
+        this.current?.exit?.();
         this.current = this.next;
         this.next = null;
         this.dir = -1;

@@ -4,24 +4,40 @@ import type { SoundName } from '../audio/audio';
 import { FIGHTERS, SHEETS } from '../data/fighters';
 import { STAGES, type StageDef } from '../data/stages';
 import type { MenuFrame } from '../input/menuInput';
+import type { NetLink } from '../net/link';
 import { cameraX, drawMatch, type Spark, type TrainingInfo } from '../render/matchRenderer';
 import { toPx } from '../sim/math/fixed';
 import { createMatch } from '../sim/state';
-import { step, type Roster } from '../sim/step';
+import type { Roster } from '../sim/step';
 import type { FighterState, GameEvent, GameState, Mode } from '../sim/types';
 import { CharacterSelectScene } from './characterSelect';
 import { MainMenuScene } from './mainMenu';
+import { LocalDriver, NetDriver, NetTestDriver, type MatchDriver } from './matchDrivers';
+import { OnlineResultsScene } from './online';
 import { ResultsScene } from './results';
 
 const SPARK_LIFE = 10;
 const FREE: ReadonlySet<Mode> = new Set(['idle', 'walk', 'crouch', 'dash', 'air']);
 const PAUSE_ITEMS = ['RESUME', 'RESTART', 'CHARACTER SELECT', 'MAIN MENU'];
+/** Online the game can't stop, so the menu only offers to leave. */
+const ONLINE_ITEMS = ['RESUME', 'LEAVE MATCH'];
 /** Ticks after the match ends before the results screen. */
 const RESULTS_DELAY = 150;
 
-/** A versus or training match between two fighters. */
+export type MatchMode = 'versus' | 'training' | 'online' | 'nettest';
+
+export interface MatchOptions {
+  /** Online: the connection to the other player. */
+  link?: NetLink;
+  /** Online: both machines must start from the same seed. */
+  seed?: number;
+}
+
+/** A match between two fighters: local versus, training, online, or the netplay test. */
 export class MatchScene implements Scene {
-  state: GameState;
+  readonly training: boolean;
+  private readonly mode: MatchMode;
+  private driver: MatchDriver;
   private readonly roster: Roster = FIGHTERS;
   private readonly stage: StageDef;
   private sparks: Spark[] = [];
@@ -39,19 +55,38 @@ export class MatchScene implements Scene {
     private readonly s: Services,
     private readonly p1: string,
     private readonly p2: string,
-    readonly training: boolean,
+    trainingOrMode: boolean | MatchMode,
+    private readonly options: MatchOptions = {},
     stageId = 'heavensArena',
   ) {
+    this.mode =
+      typeof trainingOrMode === 'boolean'
+        ? trainingOrMode
+          ? 'training'
+          : 'versus'
+        : trainingOrMode;
+    this.training = this.mode === 'training';
     this.stage = STAGES[stageId] ?? (STAGES.heavensArena as StageDef);
-    this.state = this.newMatch();
+    this.driver = this.newDriver();
+  }
+
+  /** The game state on screen (for debugging and browser tests). */
+  get state(): GameState {
+    return this.driver.state;
   }
 
   enter(): void {
     this.s.audio.music('heavens_arena');
   }
 
+  exit(): void {
+    this.driver.dispose();
+  }
+
   restart(): void {
-    this.state = this.newMatch();
+    if (this.driver.online) return;
+    this.driver.dispose();
+    this.driver = this.newDriver();
     this.sparks = [];
     this.cutin = null;
     this.adv = null;
@@ -60,18 +95,29 @@ export class MatchScene implements Scene {
 
   update(m: MenuFrame): void {
     if (this.left) return;
-    if (this.paused) return this.updatePause(m);
-    if (m.start || m.escape) {
+    const problem = this.driver.problem();
+    if (problem?.startsWith('OPPONENT')) {
+      if (m.any.confirm || m.any.back) this.leave(new MainMenuScene(this.s));
+      return;
+    }
+    const online = this.driver.online;
+    if (this.paused) {
+      this.updatePause(m);
+      if (!online || this.left) return;
+    } else if (m.start || m.escape) {
       this.paused = true;
       this.pauseSel = 0;
       this.s.audio.play('menu_select');
-      return;
+      if (!online) return;
     }
 
+    // Online the game keeps running under the menu, without this player's input.
+    const raw: readonly [number, number] = this.paused ? [0, 0] : m.raw;
     const before = this.state.round.number;
-    const events = step(this.state, m.raw, this.roster);
-    if (this.state.round.number !== before)
+    const events = this.driver.tick(raw);
+    if (this.state.round.number !== before) {
       this.red = this.state.fighters.map((f) => f.health) as [number, number];
+    }
     this.react(events);
     for (const s of this.sparks) s.life--;
     this.sparks = this.sparks.filter((s) => s.life > 0);
@@ -82,15 +128,28 @@ export class MatchScene implements Scene {
 
     const r = this.state.round;
     if (r.phase === 'matchEnd' && r.phaseT >= RESULTS_DELAY && r.matchWinner !== -1) {
-      this.left = true;
-      this.s.go(new ResultsScene(this.s, this.p1, this.p2, r.matchWinner, [...r.wins]));
+      const wins: [number, number] = [r.wins[0], r.wins[1]];
+      const link = this.options.link;
+      if (this.mode === 'online' && link) {
+        this.leave(new OnlineResultsScene(this.s, link, this.p1, this.p2, r.matchWinner, wins));
+      } else if (this.mode === 'nettest') this.leave(new MainMenuScene(this.s));
+      else this.leave(new ResultsScene(this.s, this.p1, this.p2, r.matchWinner, wins));
     }
   }
 
+  private leave(next: Scene): void {
+    this.left = true;
+    this.s.go(next);
+  }
+
+  private pauseItems(): string[] {
+    return this.driver.online ? ONLINE_ITEMS : PAUSE_ITEMS;
+  }
+
   private updatePause(m: MenuFrame): void {
+    const items = this.pauseItems();
     if (m.any.up || m.any.down) {
-      this.pauseSel =
-        (this.pauseSel + (m.any.up ? PAUSE_ITEMS.length - 1 : 1)) % PAUSE_ITEMS.length;
+      this.pauseSel = (this.pauseSel + (m.any.up ? items.length - 1 : 1)) % items.length;
       this.s.audio.play('menu_move');
     }
     if (m.escape || (m.any.back && !m.start)) {
@@ -101,17 +160,20 @@ export class MatchScene implements Scene {
     if (!m.any.confirm) return;
     this.s.audio.play('menu_select');
     this.paused = false;
+    if (this.driver.online) {
+      if (this.pauseSel === 1) {
+        this.options.link?.close();
+        this.leave(new MainMenuScene(this.s));
+      }
+      return;
+    }
     if (this.pauseSel === 1) this.restart();
     if (this.pauseSel === 2) {
-      this.left = true;
-      this.s.go(
+      this.leave(
         new CharacterSelectScene(this.s, this.training ? 'training' : 'versus', [this.p1, this.p2]),
       );
     }
-    if (this.pauseSel === 3) {
-      this.left = true;
-      this.s.go(new MainMenuScene(this.s));
-    }
+    if (this.pauseSel === 3) this.leave(new MainMenuScene(this.s));
   }
 
   /** Sounds, sparks and screen shake for what happened this tick. */
@@ -259,17 +321,25 @@ export class MatchScene implements Scene {
       training: this.training ? this.info : null,
       red: this.red,
       shake: this.shake,
-      pause: this.paused ? { items: PAUSE_ITEMS, selected: this.pauseSel } : null,
+      pause: this.paused ? { items: this.pauseItems(), selected: this.pauseSel } : null,
       cutin: this.cutin,
+      status: this.driver.status(),
+      problem: this.driver.problem(),
     });
   }
 
-  private newMatch(): GameState {
+  private newDriver(): MatchDriver {
     const a = this.roster[this.p1];
     const b = this.roster[this.p2];
     if (!a || !b) throw new Error('Unknown fighter');
-    const state = createMatch(a, b, { stageWidth: this.stage.width, training: this.training });
+    const state = createMatch(a, b, {
+      stageWidth: this.stage.width,
+      training: this.training,
+      ...(this.options.seed !== undefined ? { seed: this.options.seed } : {}),
+    });
     this.red = [a.health, b.health];
-    return state;
+    if (this.mode === 'online' && this.options.link) return new NetDriver(state, this.options.link);
+    if (this.mode === 'nettest') return new NetTestDriver(state);
+    return new LocalDriver(state);
   }
 }

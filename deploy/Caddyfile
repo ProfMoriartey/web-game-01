@@ -1,0 +1,24 @@
+# GAME_DOMAIN comes from deploy/.env. A real domain gets HTTPS automatically;
+# ":80" serves plain HTTP on your home network only.
+{$GAME_DOMAIN} {
+	encode gzip zstd
+
+	# Optional: keep the game private with a password. Make a hash with
+	#   docker compose exec web caddy hash-password
+	# then uncomment and fill in:
+	# basic_auth {
+	# 	friend <paste-hash-here>
+	# }
+
+	# Matchmaking server (PeerJS) under /peerjs.
+	handle /peerjs* {
+		reverse_proxy peerjs:9000
+	}
+
+	# The game itself (the contents of dist/ after `npm run build`).
+	handle {
+		root * /srv/site
+		file_server
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	}
+}

@@ -1,0 +1,37 @@
+# hunter-px-hunter on a home server: the game website, the matchmaking (signalling) server and a
+# TURN relay for players behind strict routers. Setup steps: docs/HOSTING.md
+services:
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      - GAME_DOMAIN=${GAME_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - peerjs
+
+  peerjs:
+    image: peerjs/peerjs-server
+    restart: unless-stopped
+    command: ['--port', '9000', '--path', '/peerjs', '--proxied', 'true']
+    expose:
+      - '9000'
+
+  turn:
+    image: coturn/coturn
+    restart: unless-stopped
+    # TURN needs many UDP ports; host networking is the simplest way to expose them.
+    network_mode: host
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+
+volumes:
+  caddy_data:
+  caddy_config:

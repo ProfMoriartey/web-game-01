@@ -53,7 +53,7 @@ Reference values to start tuning from:
 | Audio | Web Audio API, `.ogg` files | Low latency, one context |
 | Music and sound | Original chiptune and sound effects, composed as note data and synthesized by `scripts/make-audio.ts` (`npm run audio`), encoded with ffmpeg to `.ogg` plus `.mp3` for browsers without Ogg | No licensing issues; easy to tweak and re-render |
 | Input | Keyboard + Gamepad API, packed into a button bitmask per tick | Same input shape offline and online |
-| Online | WebRTC data channels via PeerJS; public STUN, TURN later | Peer-to-peer, no game server needed |
+| Online | WebRTC data channels via PeerJS; own signalling server and coturn TURN relay on the home server | Peer-to-peer, no game server needed; relay only as fallback |
 | Tests | Vitest | Determinism, frame data and input buffer tests |
 | Lint and format | ESLint + Prettier | Consistent code |
 | Art tools | An image model (prompts in `ART_PROMPTS.md`), our own slice and pack scripts (`scripts/`), Aseprite for touch-ups | See section 7 |
@@ -288,12 +288,14 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [x] HUD aura gauges, Zetsu and Ken labels, aura glow, new sounds
 - **Done when:** both fighters have working Hatsu and Max Hatsu, and Ko or Ken changes how a match plays.
 
-### M5: Online versus
-- [ ] Rollback session: snapshots, prediction, resimulation, 2-tick delay, 8-tick max
-- [ ] PeerJS transport, 6-character lobby codes, reliable and unordered channels
-- [ ] Checksums every 30 ticks, desync log, rematch
-- [ ] Simulated latency and packet loss for testing
-- **Done when:** two browsers on different networks play a full match without desyncs.
+### M5: Online versus (done; needs the home server set up to play across the internet)
+- [x] Rollback session: snapshots, prediction, resimulation, 2-tick delay, 8-tick max, clock-drift waits
+- [x] PeerJS transport with 6-character lobby codes; reliable and unordered channels; resent inputs survive packet loss
+- [x] Checksums every 30 ticks, desync detection, rematch handshake, disconnect handling
+- [x] Simulated latency and packet loss for tests, plus an in-game Netplay Test mode (dev builds)
+- [x] Online menu, code entry, lobby, online character select, online results
+- [x] Home server setup: Docker Compose with Caddy (HTTPS), PeerJS server and coturn (TURN); `docs/HOSTING.md`
+- **Done when:** two browsers on different networks play a full match without desyncs. Verified locally between two browsers over WebRTC and under simulated lag; the cross-internet test waits for the home server.
 
 ### M6: Starter roster and content
 - [ ] Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero

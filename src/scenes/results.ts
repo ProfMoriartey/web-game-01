@@ -5,6 +5,7 @@ import { drawText } from '../render/pixelFont';
 import { COLORS, drawBackdrop, drawFighterAnim, drawMenu, drawPanel } from '../render/ui';
 import { CharacterSelectScene } from './characterSelect';
 import { MainMenuScene } from './mainMenu';
+import { MatchScene } from './matchScene';
 import { VersusScene } from './versus';
 
 const ITEMS = ['REMATCH', 'CHARACTER SELECT', 'MAIN MENU'];
@@ -34,7 +35,10 @@ export class ResultsScene implements Scene {
     }
     if (!m.any.confirm || this.t < 30) return;
     this.s.audio.play('menu_select');
-    if (this.sel === 0) this.s.go(new VersusScene(this.s, this.p1, this.p2, false));
+    if (this.sel === 0) {
+      const { p1, p2, s } = this;
+      s.go(new VersusScene(s, p1, p2, '', () => new MatchScene(s, p1, p2, false)));
+    }
     if (this.sel === 1) this.s.go(new CharacterSelectScene(this.s, 'versus', [this.p1, this.p2]));
     if (this.sel === 2) this.s.go(new MainMenuScene(this.s));
   }

@@ -9,6 +9,7 @@ Private, non-commercial fan project. Hunter x Hunter belongs to Yoshihiro Togash
 - [Plan](docs/PLAN.md): goals, stack, architecture, game systems, milestones
 - [Handover](docs/HANDOVER.md): current state, next steps, decisions, session log
 - [Art prompts](docs/ART_PROMPTS.md): every art piece with its prompt and status
+- [Hosting](docs/HOSTING.md): running the game and online play on a home server
 
 ## Running it
 
@@ -37,8 +38,9 @@ Gamepads work too (1st pad is player 1). <kbd>Enter</kbd> or <kbd>Esc</kbd> paus
 
 - **Frame and hitbox editor:** run `npm run dev`, open `http://localhost:5173/editor.html`. Step through any animation, drag out hitboxes and hurtboxes, set frame timing, damage and stun, and save straight into `src/data/`.
 - **Art pipeline:** `npm run sprites:slice`, `npm run sprites:pack`, `npm run sprites:placeholder`. See `art/README.md`.
+- **Online play locally:** `npm run peer:local` in one terminal, `npm run dev:online` in another, then host and join from two browser windows.
 - **Music and sound effects:** `npm run audio` re-renders everything in `public/audio/` from the note data in `scripts/make-audio.ts` (needs ffmpeg).
 
 ## Status
 
-M4 done: the Nen system (aura, Ren, Ko, Ken, Hatsu and Max Hatsu) on top of a full game from title screen to results. Waiting on real art for Gon and Killua; next code milestone is M5 (online versus).
+M5 done: online versus with rollback netcode and lobby codes, ready to host on a home server (`docs/HOSTING.md`). Waiting on real art for Gon and Killua; next code milestone is M6 (starter roster and content).

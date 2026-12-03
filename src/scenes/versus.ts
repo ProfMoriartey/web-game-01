@@ -4,7 +4,6 @@ import { FIGHTER_DEFS, SHEETS } from '../data/fighters';
 import type { MenuFrame } from '../input/menuInput';
 import { drawText } from '../render/pixelFont';
 import { COLORS, drawBackdrop, drawFighterAnim } from '../render/ui';
-import { MatchScene } from './matchScene';
 
 const LENGTH = 150;
 
@@ -16,13 +15,18 @@ export class VersusScene implements Scene {
     private readonly s: Services,
     private readonly p1: string,
     private readonly p2: string,
-    private readonly training: boolean,
+    /** Small label at the top (TRAINING, ONLINE...). */
+    private readonly label: string,
+    /** The match to start afterwards. */
+    private readonly next: () => Scene,
+    /** Online: both players see the same timing, so no skipping. */
+    private readonly skippable = true,
   ) {}
 
   update(m: MenuFrame): void {
     this.t++;
-    if (this.t >= LENGTH || (this.t > 20 && m.any.confirm)) {
-      this.s.go(new MatchScene(this.s, this.p1, this.p2, this.training));
+    if (this.t >= LENGTH || (this.skippable && this.t > 20 && m.any.confirm)) {
+      this.s.go(this.next());
       this.t = -9999;
     }
   }
@@ -62,7 +66,8 @@ export class VersusScene implements Scene {
         shadow: '#5a2a00',
       });
     }
-    if (this.training)
-      drawText(ctx, 'TRAINING', SCREEN_WIDTH / 2, 40, COLORS.muted, { scale: 2, align: 'center' });
+    if (this.label) {
+      drawText(ctx, this.label, SCREEN_WIDTH / 2, 40, COLORS.muted, { scale: 2, align: 'center' });
+    }
   }
 }

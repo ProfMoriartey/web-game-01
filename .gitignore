@@ -6,3 +6,7 @@ coverage/
 .vite/
 art/raw/*
 !art/raw/.gitkeep
+.env
+.env.*.local
+deploy/.env
+deploy/site/

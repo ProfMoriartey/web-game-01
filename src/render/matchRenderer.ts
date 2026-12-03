@@ -40,6 +40,10 @@ export interface RenderContext {
   /** Ticks of screen shake left. */
   shake: number;
   pause: { items: readonly string[]; selected: number } | null;
+  /** Online status line (ping, rollbacks). */
+  status?: string | null;
+  /** Something wrong with the online match (disconnect, desync). */
+  problem?: string | null;
   /** Hatsu cut-in banner while the screen is frozen. */
   cutin: { side: 0 | 1; name: string; t: number; total: number } | null;
 }
@@ -104,7 +108,14 @@ export function drawMatch(ctx: CanvasRenderingContext2D, rc: RenderContext): voi
   if (rc.training) drawTraining(ctx, rc.training);
   else drawAnnouncement(ctx, rc);
   if (rc.debug) drawDebug(ctx, rc);
+  if (rc.status) {
+    drawText(ctx, rc.status, SCREEN_WIDTH / 2, SCREEN_HEIGHT - 12, '#9ec8ff', {
+      align: 'center',
+      shadow: '#000000',
+    });
+  }
   if (rc.pause) drawPause(ctx, rc.pause.items, rc.pause.selected, rc.state.tick);
+  if (rc.problem) drawProblem(ctx, rc.problem);
 }
 
 type ToScreen = (v: number) => number;
@@ -439,6 +450,25 @@ function drawAnnouncement(ctx: CanvasRenderingContext2D, rc: RenderContext): voi
   if (!text) return;
   const scale = text.length > 10 ? 4 : 5;
   drawText(ctx, text, SCREEN_WIDTH / 2, 130, color, { scale, align: 'center', shadow: '#000000' });
+}
+
+function drawProblem(ctx: CanvasRenderingContext2D, text: string): void {
+  if (text.startsWith('OPPONENT')) {
+    ctx.fillStyle = 'rgba(8, 6, 18, 0.75)';
+    ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    drawText(ctx, text, SCREEN_WIDTH / 2, 140, '#ff5a3c', {
+      scale: 3,
+      align: 'center',
+      shadow: '#000000',
+    });
+    drawText(ctx, 'PRESS ENTER', SCREEN_WIDTH / 2, 190, '#ffffff', {
+      scale: 2,
+      align: 'center',
+      shadow: '#000000',
+    });
+    return;
+  }
+  drawText(ctx, text, SCREEN_WIDTH / 2, 64, '#ff5a3c', { align: 'center', shadow: '#000000' });
 }
 
 function drawPause(

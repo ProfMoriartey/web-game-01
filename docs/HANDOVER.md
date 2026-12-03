@@ -4,17 +4,15 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M4 done. Full game from title to results with the Nen system: aura bar, Ren, Ko and Zetsu, Ken, Hatsu and Max Hatsu with cut-ins. Sprites are still script-drawn placeholders.
-- **Current milestone:** M5, online versus (see `PLAN.md` section 6); M2 art (owner) in parallel
+- **Phase:** M5 done. Online versus works with rollback netcode, lobby codes and rematches; tested between two browsers over real WebRTC and under simulated lag. Hosting files for the owner's home server are ready. Sprites are still script-drawn placeholders.
+- **Current milestone:** M6, starter roster and content (see `PLAN.md` section 6); M2 art (owner) in parallel
 - **Last updated:** 2026-12-03
 
 ## Next steps
 
-1. Owner decision before M5 testing: where to host a private copy (for example a private static host) and whether to pay for a TURN relay.
-2. M5: rollback session (snapshots, prediction, resimulation, 2-tick delay, 8-tick max) on top of `step()`.
-3. M5: PeerJS transport with 6-character lobby codes; reliable and unordered channels; checksums every 30 ticks; desync log; rematch.
-4. M5: online lobby screen and a simulated-latency test mode.
-5. Art (owner): the M2 strips in `ART_PROMPTS.md`, then grab, dizzy, Ren, Ken, Ko, Hatsu and Max Hatsu strips.
+1. Owner: set up the home server with `docs/HOSTING.md` (domain, port forwards, `deploy/`), then play one online match with a friend on another network and report ping, rollbacks and any desync message.
+2. Art (owner): the M2 strips in `ART_PROMPTS.md`, then grab, dizzy and Nen strips.
+3. M6: four more fighters (Kurapika, Leorio, Hisoka, Chrollo, Uvogin, Netero, in some order), more stages, versus CPU and arcade mode, more music.
 
 ## Decisions
 
@@ -62,8 +60,26 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-03 | Ko spends all full stocks and multiplies damage by them; Zetsu after: no aura gain, +25% damage taken, 120 ticks | High risk, high reward |
 | 2026-12-03 | Hatsu screen freeze runs like hitstop (inputs still buffer, clock stops) | Deterministic and fair online |
 | 2026-12-03 | Aura gain: half of damage dealt, a third of damage taken; blocking gives a quarter and a sixth | Losing players build meter for comebacks |
+| 2026-12-03 | Host on the owner's home server: Caddy (HTTPS) + PeerJS server + coturn, via Docker Compose | Free, private, own relay instead of a paid one |
+| 2026-12-03 | TURN refuses to relay into private IP ranges and has bandwidth quotas | Its password ships with the game; protects the home network |
+| 2026-12-03 | Online: host is player 1, guest player 2; each plays with their Player 1 controls | Same controls on every machine |
+| 2026-12-03 | Inputs go over an unordered, unreliable channel, each message repeating every unconfirmed input | Lost packets cost nothing; no head-of-line blocking |
+| 2026-12-03 | Online the match can't pause; the menu only offers to leave while the game runs on | Pausing would freeze the other player |
+| 2026-12-03 | The host picks the match seed and sends it with the fighters | Both machines start from identical state |
+| 2026-12-03 | PeerJS is loaded only when going online | Keeps the main download small |
 
 ## Session log
+
+### 2026-12-03: M5 online versus
+- `src/net/rollback.ts`: rollback session (prediction, snapshots, resimulation, stalls past 8 frames, clock-drift waits, checksums every 30 frames, desync detection).
+- `src/net/protocol.ts`: message types and validation of everything received from the other player.
+- `src/net/loopback.ts`: fake network with latency, jitter and loss (tests and Netplay Test mode).
+- `src/net/peer.ts`, `link.ts`, `config.ts`: PeerJS transport (reliable + fast channels), ping, lobby codes, server settings from `VITE_*` variables.
+- Scenes: Online menu, code entry (typing and paste), lobby (host code, join with timeout, version check), online character select, online results with rematch; match scene now runs through drivers (local, online, netplay test); online menu doesn't pause.
+- Hosting: `deploy/` (Docker Compose, Caddyfile, turnserver.conf, `.env.example`), root `.env.example`, `docs/HOSTING.md`; scripts `peer:local` and `dev:online`.
+- Tests: 129 passing, including two sessions staying in sync for 3,000 ticks with lag, jitter and 10% loss, matching an offline replay, stalls, high lag, desync detection, clock alignment, hostile messages and lobby codes.
+- Browser: two separate browsers hosted, joined by code, picked fighters and fought over WebRTC with a local signalling server; identical states, no errors. Netplay Test with 100 ms ± 50 ms and 5% loss: 11 rollbacks, deepest 6 frames, no desync.
+- Fixed during testing: the ONLINE menu item edit hadn't applied (found by the browser test).
 
 ### 2026-12-03: M4 Nen system
 - Simulation: aura (0–300), stock events, Ren and Ken modes, Ko (`spendAll`) with Zetsu, guard-breaking hits (`guardBreak`), Hatsu screen freeze (`superFreeze`), aura costs (`cost`), chord detection with a 3-tick window, cancels into Ko and Hatsu.
@@ -125,7 +141,7 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Open questions
 
-1. Online testing (M5): where to host a private copy, and whether to pay for a TURN relay.
+None right now.
 
 ## Known issues
 
@@ -134,4 +150,7 @@ The running record of where the project stands. Update it at the end of every wo
 - Frame advantage for projectiles hit from far away reads large (it measures recovery, not distance); fine for now.
 - Some older Safari versions can't play Ogg; the game falls back to `.mp3`, which may add a tiny gap at the music loop point.
 - No sound or volume options screen yet (only mute); planned for M7.
+- Online play hasn't been tested across the internet yet (needs the home server).
+- Online, sounds from a frame that gets rolled back have already played; rare and harmless.
+- Docker images in `deploy/docker-compose.yml` use their latest tags; pin versions once the setup works.
 - The editor can't add or remove sprite frames; that happens through the slice and pack scripts.
