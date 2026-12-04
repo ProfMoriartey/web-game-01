@@ -31,6 +31,22 @@ Every fighter is downscaled to their own height from `PLAN.md` section 5.7, so t
 | Hisoka | 72 px | Tall, lean |
 | Leorio | 73 px | Tall, average |
 | Uvogin | 96 px | Giant, very broad |
+| Kortopi | 42 px | Very short, round |
+| Kalluto | 47 px | Short, slim child |
+| Bisky | 48 px | Short, small |
+| Feitan | 50 px | Short, slim |
+| Machi | 54 px | Short, slim |
+| Shizuku | 55 px | Short, slim |
+| Neferpitou | 60 px | Average, slim and agile |
+| Shalnark | 63 px | Average, slim |
+| Bonolenov | 64 px | Average, sturdy |
+| Meruem | 64 px | Average, lean but powerful |
+| Nobunaga | 65 px | Average, lean |
+| Pakunoda | 66 px | Tall, slim |
+| Phinks | 67 px | Tall, athletic |
+| Shaiapouf | 68 px | Tall, slender |
+| Franklin | 92 px | Giant, very broad |
+| Youpi | 98 px | Giant, very broad and heavy |
 
 Prompts mention each character's build so the image model draws the right proportions; the exact pixel height is set when downscaling.
 
@@ -248,6 +264,425 @@ Each strip becomes one or more game animations. `npm run sprites:slice -- art/ra
 | netero_hatsu | 5 | hatsu |  |
 | netero_max_hatsu | 8 | maxHatsu |  |
 | netero_win | 6 | win | `--fps 6 --loop` |
+| nobunaga_idle | 6 | idle | `--fps 6 --loop` |
+| nobunaga_walk | 8 | walk | `--fps 10 --loop` |
+| nobunaga_dash | 6 | dash | `--fps 14 --loop` |
+| nobunaga_jump | 5 | jump | `--range 1-4` |
+| nobunaga_jump | 5 | backdash | `--range 2-4` |
+| nobunaga_crouch | 3 | crouch | `--range 3-3` |
+| nobunaga_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| nobunaga_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| nobunaga_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| nobunaga_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| nobunaga_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| nobunaga_heavy_forward | 6 | heavyFwd |  |
+| nobunaga_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| nobunaga_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| nobunaga_iai_draw | 5 | specialN |  |
+| nobunaga_lunging_cut | 5 | specialF |  |
+| nobunaga_iai_flash | 5 | specialB |  |
+| nobunaga_rising_draw | 5 | specialU |  |
+| nobunaga_en_iai_stance | 4 | specialD |  |
+| nobunaga_grab | 6 | grab / grabBack | (both the same strip) |
+| nobunaga_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| nobunaga_ren | 4 | ren | `--fps 8 --loop` |
+| nobunaga_ken | 2 | ken | `--range 1-1` |
+| nobunaga_ko | 6 | ko |  |
+| nobunaga_hatsu | 5 | hatsu |  |
+| nobunaga_max_hatsu | 9 | maxHatsu |  |
+| nobunaga_win | 6 | win | `--fps 6 --loop` |
+| feitan_idle | 6 | idle | `--fps 6 --loop` |
+| feitan_walk | 8 | walk | `--fps 10 --loop` |
+| feitan_dash | 6 | dash | `--fps 14 --loop` |
+| feitan_jump | 5 | jump | `--range 1-4` |
+| feitan_jump | 5 | backdash | `--range 2-4` |
+| feitan_crouch | 3 | crouch | `--range 3-3` |
+| feitan_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| feitan_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| feitan_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| feitan_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| feitan_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| feitan_heavy_forward | 6 | heavyFwd |  |
+| feitan_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| feitan_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| feitan_umbrella_gun | 4 | specialN |  |
+| feitan_umbrella_gun_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| feitan_shadow_step | 5 | specialF |  |
+| feitan_pain_packer_payback | 5 | specialB |  |
+| feitan_rising_blade | 5 | specialU |  |
+| feitan_pain_packer | 4 | specialD |  |
+| feitan_grab | 6 | grab / grabBack | (both the same strip) |
+| feitan_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| feitan_ren | 4 | ren | `--fps 8 --loop` |
+| feitan_ken | 2 | ken | `--range 1-1` |
+| feitan_ko | 6 | ko |  |
+| feitan_hatsu | 4 | hatsu |  |
+| feitan_max_hatsu | 7 | maxHatsu |  |
+| feitan_win | 6 | win | `--fps 6 --loop` |
+| machi_idle | 6 | idle | `--fps 6 --loop` |
+| machi_walk | 8 | walk | `--fps 10 --loop` |
+| machi_dash | 6 | dash | `--fps 14 --loop` |
+| machi_jump | 5 | jump | `--range 1-4` |
+| machi_jump | 5 | backdash | `--range 2-4` |
+| machi_crouch | 3 | crouch | `--range 3-3` |
+| machi_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| machi_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| machi_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| machi_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| machi_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| machi_heavy_forward | 6 | heavyFwd |  |
+| machi_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| machi_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| machi_nen_thread | 4 | specialN |  |
+| machi_nen_thread_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| machi_thread_lash | 5 | specialF |  |
+| machi_thread_pull | 4 | specialB |  |
+| machi_rising_kick | 5 | specialU |  |
+| machi_grab | 6 | grab / grabBack | (both the same strip) |
+| machi_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| machi_ren | 4 | ren | `--fps 8 --loop` |
+| machi_ken | 2 | ken | `--range 1-1` |
+| machi_ko | 6 | ko |  |
+| machi_hatsu | 4 | hatsu |  |
+| machi_max_hatsu | 5 | maxHatsu |  |
+| machi_win | 6 | win | `--fps 6 --loop` |
+| phinks_idle | 6 | idle | `--fps 6 --loop` |
+| phinks_walk | 8 | walk | `--fps 10 --loop` |
+| phinks_dash | 6 | dash | `--fps 14 --loop` |
+| phinks_jump | 5 | jump | `--range 1-4` |
+| phinks_jump | 5 | backdash | `--range 2-4` |
+| phinks_crouch | 3 | crouch | `--range 3-3` |
+| phinks_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| phinks_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| phinks_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| phinks_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| phinks_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| phinks_heavy_forward | 6 | heavyFwd |  |
+| phinks_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| phinks_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| phinks_straight_punch | 5 | specialN |  |
+| phinks_dashing_hook | 5 | specialF |  |
+| phinks_rising_uppercut | 5 | specialU |  |
+| phinks_arm_spin | 6 | specialD |  |
+| phinks_grab | 6 | grab / grabBack | (both the same strip) |
+| phinks_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| phinks_ren | 4 | ren | `--fps 8 --loop` |
+| phinks_ken | 2 | ken | `--range 1-1` |
+| phinks_ko | 6 | ko |  |
+| phinks_hatsu | 6 | hatsu |  |
+| phinks_max_hatsu | 7 | maxHatsu |  |
+| phinks_win | 6 | win | `--fps 6 --loop` |
+| shalnark_idle | 6 | idle | `--fps 6 --loop` |
+| shalnark_walk | 8 | walk | `--fps 10 --loop` |
+| shalnark_dash | 6 | dash | `--fps 14 --loop` |
+| shalnark_jump | 5 | jump | `--range 1-4` |
+| shalnark_jump | 5 | backdash | `--range 2-4` |
+| shalnark_crouch | 3 | crouch | `--range 3-3` |
+| shalnark_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| shalnark_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| shalnark_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| shalnark_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| shalnark_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| shalnark_heavy_forward | 6 | heavyFwd |  |
+| shalnark_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| shalnark_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| shalnark_antenna_throw | 4 | specialN |  |
+| shalnark_antenna_throw_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| shalnark_phone_strike | 5 | specialF |  |
+| shalnark_black_voice_come | 4 | specialB |  |
+| shalnark_rising_kick | 5 | specialU |  |
+| shalnark_grab | 6 | grab / grabBack | (both the same strip) |
+| shalnark_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| shalnark_ren | 4 | ren | `--fps 8 --loop` |
+| shalnark_ken | 2 | ken | `--range 1-1` |
+| shalnark_ko | 6 | ko |  |
+| shalnark_hatsu | 6 | hatsu |  |
+| shalnark_max_hatsu | 6 | maxHatsu |  |
+| shalnark_win | 6 | win | `--fps 6 --loop` |
+| franklin_idle | 6 | idle | `--fps 6 --loop` |
+| franklin_walk | 8 | walk | `--fps 10 --loop` |
+| franklin_dash | 6 | dash | `--fps 14 --loop` |
+| franklin_jump | 5 | jump | `--range 1-4` |
+| franklin_jump | 5 | backdash | `--range 2-4` |
+| franklin_crouch | 3 | crouch | `--range 3-3` |
+| franklin_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| franklin_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| franklin_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| franklin_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| franklin_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| franklin_heavy_forward | 6 | heavyFwd |  |
+| franklin_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| franklin_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| franklin_double_machine_gun | 4 | specialN |  |
+| franklin_double_machine_gun_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| franklin_finger_spread | 4 | specialF |  |
+| franklin_finger_spread_projectile | 4 | specialF_projectile | `--projectile --fps 12 --loop` |
+| franklin_rising_hammer | 5 | specialU |  |
+| franklin_grab | 6 | grab / grabBack | (both the same strip) |
+| franklin_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| franklin_ren | 4 | ren | `--fps 8 --loop` |
+| franklin_ken | 2 | ken | `--range 1-1` |
+| franklin_ko | 6 | ko |  |
+| franklin_hatsu | 4 | hatsu |  |
+| franklin_max_hatsu | 8 | maxHatsu |  |
+| franklin_win | 6 | win | `--fps 6 --loop` |
+| shizuku_idle | 6 | idle | `--fps 6 --loop` |
+| shizuku_walk | 8 | walk | `--fps 10 --loop` |
+| shizuku_dash | 6 | dash | `--fps 14 --loop` |
+| shizuku_jump | 5 | jump | `--range 1-4` |
+| shizuku_jump | 5 | backdash | `--range 2-4` |
+| shizuku_crouch | 3 | crouch | `--range 3-3` |
+| shizuku_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| shizuku_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| shizuku_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| shizuku_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| shizuku_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| shizuku_heavy_forward | 6 | heavyFwd |  |
+| shizuku_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| shizuku_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| shizuku_blinky_inhale | 5 | specialN |  |
+| shizuku_blinky_charge | 5 | specialF |  |
+| shizuku_rising_swing | 5 | specialU |  |
+| shizuku_grab | 6 | grab / grabBack | (both the same strip) |
+| shizuku_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| shizuku_ren | 4 | ren | `--fps 8 --loop` |
+| shizuku_ken | 2 | ken | `--range 1-1` |
+| shizuku_ko | 6 | ko |  |
+| shizuku_hatsu | 6 | hatsu |  |
+| shizuku_max_hatsu | 7 | maxHatsu |  |
+| shizuku_win | 6 | win | `--fps 6 --loop` |
+| pakunoda_idle | 6 | idle | `--fps 6 --loop` |
+| pakunoda_walk | 8 | walk | `--fps 10 --loop` |
+| pakunoda_dash | 6 | dash | `--fps 14 --loop` |
+| pakunoda_jump | 5 | jump | `--range 1-4` |
+| pakunoda_jump | 5 | backdash | `--range 2-4` |
+| pakunoda_crouch | 3 | crouch | `--range 3-3` |
+| pakunoda_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| pakunoda_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| pakunoda_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| pakunoda_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| pakunoda_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| pakunoda_heavy_forward | 6 | heavyFwd |  |
+| pakunoda_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| pakunoda_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| pakunoda_revolver_shot | 4 | specialN |  |
+| pakunoda_revolver_shot_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| pakunoda_heel_rush | 5 | specialF |  |
+| pakunoda_rising_kick | 5 | specialU |  |
+| pakunoda_grab | 6 | grab / grabBack | (both the same strip) |
+| pakunoda_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| pakunoda_ren | 4 | ren | `--fps 8 --loop` |
+| pakunoda_ken | 2 | ken | `--range 1-1` |
+| pakunoda_ko | 6 | ko |  |
+| pakunoda_hatsu | 4 | hatsu |  |
+| pakunoda_max_hatsu | 5 | maxHatsu |  |
+| pakunoda_win | 6 | win | `--fps 6 --loop` |
+| bonolenov_idle | 6 | idle | `--fps 6 --loop` |
+| bonolenov_walk | 8 | walk | `--fps 10 --loop` |
+| bonolenov_dash | 6 | dash | `--fps 14 --loop` |
+| bonolenov_jump | 5 | jump | `--range 1-4` |
+| bonolenov_jump | 5 | backdash | `--range 2-4` |
+| bonolenov_crouch | 3 | crouch | `--range 3-3` |
+| bonolenov_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| bonolenov_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| bonolenov_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| bonolenov_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| bonolenov_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| bonolenov_heavy_forward | 6 | heavyFwd |  |
+| bonolenov_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| bonolenov_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| bonolenov_battle_cantabile_mars | 4 | specialN |  |
+| bonolenov_battle_cantabile_mars_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| bonolenov_spinning_dance | 5 | specialF |  |
+| bonolenov_rising_kick | 5 | specialU |  |
+| bonolenov_battle_cantabile_prelude | 5 | specialD |  |
+| bonolenov_grab | 6 | grab / grabBack | (both the same strip) |
+| bonolenov_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| bonolenov_ren | 4 | ren | `--fps 8 --loop` |
+| bonolenov_ken | 2 | ken | `--range 1-1` |
+| bonolenov_ko | 6 | ko |  |
+| bonolenov_hatsu | 6 | hatsu |  |
+| bonolenov_max_hatsu | 8 | maxHatsu |  |
+| bonolenov_win | 6 | win | `--fps 6 --loop` |
+| kortopi_idle | 6 | idle | `--fps 6 --loop` |
+| kortopi_walk | 8 | walk | `--fps 10 --loop` |
+| kortopi_dash | 6 | dash | `--fps 14 --loop` |
+| kortopi_jump | 5 | jump | `--range 1-4` |
+| kortopi_jump | 5 | backdash | `--range 2-4` |
+| kortopi_crouch | 3 | crouch | `--range 3-3` |
+| kortopi_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| kortopi_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| kortopi_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| kortopi_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| kortopi_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| kortopi_heavy_forward | 6 | heavyFwd |  |
+| kortopi_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| kortopi_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| kortopi_gallery_fake | 5 | specialN |  |
+| kortopi_hairball_roll | 5 | specialF |  |
+| kortopi_rising_headbutt | 5 | specialU |  |
+| kortopi_grab | 6 | grab / grabBack | (both the same strip) |
+| kortopi_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| kortopi_ren | 4 | ren | `--fps 8 --loop` |
+| kortopi_ken | 2 | ken | `--range 1-1` |
+| kortopi_ko | 6 | ko |  |
+| kortopi_hatsu | 4 | hatsu |  |
+| kortopi_max_hatsu | 5 | maxHatsu |  |
+| kortopi_win | 6 | win | `--fps 6 --loop` |
+| kalluto_idle | 6 | idle | `--fps 6 --loop` |
+| kalluto_walk | 8 | walk | `--fps 10 --loop` |
+| kalluto_dash | 6 | dash | `--fps 14 --loop` |
+| kalluto_jump | 5 | jump | `--range 1-4` |
+| kalluto_jump | 5 | backdash | `--range 2-4` |
+| kalluto_crouch | 3 | crouch | `--range 3-3` |
+| kalluto_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| kalluto_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| kalluto_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| kalluto_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| kalluto_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| kalluto_heavy_forward | 6 | heavyFwd |  |
+| kalluto_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| kalluto_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| kalluto_paper_shower | 4 | specialN |  |
+| kalluto_paper_shower_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| kalluto_fan_cutter | 5 | specialF |  |
+| kalluto_paper_spiral | 5 | specialU |  |
+| kalluto_grab | 6 | grab / grabBack | (both the same strip) |
+| kalluto_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| kalluto_ren | 4 | ren | `--fps 8 --loop` |
+| kalluto_ken | 2 | ken | `--range 1-1` |
+| kalluto_ko | 6 | ko |  |
+| kalluto_hatsu | 4 | hatsu |  |
+| kalluto_max_hatsu | 5 | maxHatsu |  |
+| kalluto_win | 6 | win | `--fps 6 --loop` |
+| pitou_idle | 6 | idle | `--fps 6 --loop` |
+| pitou_walk | 8 | walk | `--fps 10 --loop` |
+| pitou_dash | 6 | dash | `--fps 14 --loop` |
+| pitou_jump | 5 | jump | `--range 1-4` |
+| pitou_jump | 5 | backdash | `--range 2-4` |
+| pitou_crouch | 3 | crouch | `--range 3-3` |
+| pitou_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| pitou_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| pitou_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| pitou_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| pitou_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| pitou_heavy_forward | 6 | heavyFwd |  |
+| pitou_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| pitou_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| pitou_claw_lunge | 5 | specialN |  |
+| pitou_pounce | 5 | specialF |  |
+| pitou_rising_claw | 5 | specialU |  |
+| pitou_grab | 6 | grab / grabBack | (both the same strip) |
+| pitou_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| pitou_ren | 4 | ren | `--fps 8 --loop` |
+| pitou_ken | 2 | ken | `--range 1-1` |
+| pitou_ko | 6 | ko |  |
+| pitou_hatsu | 4 | hatsu |  |
+| pitou_max_hatsu | 6 | maxHatsu |  |
+| pitou_win | 6 | win | `--fps 6 --loop` |
+| pouf_idle | 6 | idle | `--fps 6 --loop` |
+| pouf_walk | 8 | walk | `--fps 10 --loop` |
+| pouf_dash | 6 | dash | `--fps 14 --loop` |
+| pouf_jump | 5 | jump | `--range 1-4` |
+| pouf_jump | 5 | backdash | `--range 2-4` |
+| pouf_crouch | 3 | crouch | `--range 3-3` |
+| pouf_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| pouf_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| pouf_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| pouf_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| pouf_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| pouf_heavy_forward | 6 | heavyFwd |  |
+| pouf_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| pouf_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| pouf_beelzebub_swarm | 4 | specialN |  |
+| pouf_beelzebub_swarm_projectile | 4 | specialN_projectile | `--projectile --fps 12 --loop` |
+| pouf_wing_dash | 5 | specialF |  |
+| pouf_spiritual_message_answer | 5 | specialB |  |
+| pouf_rising_wings | 5 | specialU |  |
+| pouf_spiritual_message | 4 | specialD |  |
+| pouf_grab | 6 | grab / grabBack | (both the same strip) |
+| pouf_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| pouf_ren | 4 | ren | `--fps 8 --loop` |
+| pouf_ken | 2 | ken | `--range 1-1` |
+| pouf_ko | 6 | ko |  |
+| pouf_hatsu | 4 | hatsu |  |
+| pouf_max_hatsu | 7 | maxHatsu |  |
+| pouf_win | 6 | win | `--fps 6 --loop` |
+| youpi_idle | 6 | idle | `--fps 6 --loop` |
+| youpi_walk | 8 | walk | `--fps 10 --loop` |
+| youpi_dash | 6 | dash | `--fps 14 --loop` |
+| youpi_jump | 5 | jump | `--range 1-4` |
+| youpi_jump | 5 | backdash | `--range 2-4` |
+| youpi_crouch | 3 | crouch | `--range 3-3` |
+| youpi_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| youpi_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| youpi_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| youpi_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| youpi_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| youpi_heavy_forward | 6 | heavyFwd |  |
+| youpi_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| youpi_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| youpi_rage_burst | 4 | specialN |  |
+| youpi_body_charge | 5 | specialF |  |
+| youpi_rising_fist | 5 | specialU |  |
+| youpi_grab | 6 | grab / grabBack | (both the same strip) |
+| youpi_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| youpi_ren | 4 | ren | `--fps 8 --loop` |
+| youpi_ken | 2 | ken | `--range 1-1` |
+| youpi_ko | 6 | ko |  |
+| youpi_hatsu | 5 | hatsu |  |
+| youpi_max_hatsu | 7 | maxHatsu |  |
+| youpi_win | 6 | win | `--fps 6 --loop` |
+| meruem_idle | 6 | idle | `--fps 6 --loop` |
+| meruem_walk | 8 | walk | `--fps 10 --loop` |
+| meruem_dash | 6 | dash | `--fps 14 --loop` |
+| meruem_jump | 5 | jump | `--range 1-4` |
+| meruem_jump | 5 | backdash | `--range 2-4` |
+| meruem_crouch | 3 | crouch | `--range 3-3` |
+| meruem_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| meruem_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| meruem_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| meruem_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| meruem_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| meruem_heavy_forward | 6 | heavyFwd |  |
+| meruem_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| meruem_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| meruem_tail_strike | 5 | specialN |  |
+| meruem_royal_advance | 5 | specialF |  |
+| meruem_rising_tail | 5 | specialU |  |
+| meruem_grab | 6 | grab / grabBack | (both the same strip) |
+| meruem_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| meruem_ren | 4 | ren | `--fps 8 --loop` |
+| meruem_ken | 2 | ken | `--range 1-1` |
+| meruem_ko | 6 | ko |  |
+| meruem_hatsu | 4 | hatsu |  |
+| meruem_max_hatsu | 9 | maxHatsu |  |
+| meruem_win | 6 | win | `--fps 6 --loop` |
+| bisky_idle | 6 | idle | `--fps 6 --loop` |
+| bisky_walk | 8 | walk | `--fps 10 --loop` |
+| bisky_dash | 6 | dash | `--fps 14 --loop` |
+| bisky_jump | 5 | jump | `--range 1-4` |
+| bisky_jump | 5 | backdash | `--range 2-4` |
+| bisky_crouch | 3 | crouch | `--range 3-3` |
+| bisky_block | 4 | guard / guardLow | `--range 1-2` / `--range 3-4` |
+| bisky_hit | 4 | hit / thrown | `--range 1-2` / `--range 3-3` |
+| bisky_knockdown | 7 | launched / down / getup | `--range 1-3` / `--range 4-4` / `--range 5-7` |
+| bisky_light_combo | 9 | lightA / lightB / lightC | `--range 1-3` / `--range 4-6` / `--range 7-9` |
+| bisky_heavy | 10 | heavy / heavyUp | `--range 1-5` / `--range 6-10` |
+| bisky_heavy_forward | 6 | heavyFwd |  |
+| bisky_crouch_attacks | 9 | crouchLight / crouchHeavy | `--range 1-4` / `--range 5-9` |
+| bisky_air_attacks | 8 | airLight / airHeavy | `--range 1-4` / `--range 5-8` |
+| bisky_palm_blast | 5 | specialN |  |
+| bisky_dashing_fist | 5 | specialF |  |
+| bisky_rising_fist | 5 | specialU |  |
+| bisky_grab | 6 | grab / grabBack | (both the same strip) |
+| bisky_dizzy | 4 | dizzy | `--fps 4 --loop` |
+| bisky_ren | 4 | ren | `--fps 8 --loop` |
+| bisky_ken | 2 | ken | `--range 1-1` |
+| bisky_ko | 6 | ko |  |
+| bisky_hatsu | 4 | hatsu |  |
+| bisky_max_hatsu | 7 | maxHatsu |  |
+| bisky_win | 6 | win | `--fps 6 --loop` |
 
 `gon_jajanken_scissors`, `killua_thunderbolt` and `killua_godspeed` are for moves added in later milestones.
 
@@ -495,6 +930,477 @@ Each strip becomes one or more game animations. `npm run sprites:slice -- art/ra
 | stage_yorknew | York New City stage background | M6 | todo |
 | stage_whale_island | Whale Island stage background | M6 | todo |
 | stage_palace | East Gorteau palace stage background | M6 | todo |
+| nobunaga_ref_sheet | Nobunaga model sheet, reference for all Nobunaga art | M8 | todo |
+| nobunaga_idle | Nobunaga idle loop | M8 | todo |
+| nobunaga_walk | Nobunaga walk loop | M8 | todo |
+| nobunaga_dash | Nobunaga forward dash | M8 | todo |
+| nobunaga_jump | Nobunaga jump arc | M8 | todo |
+| nobunaga_crouch | Nobunaga crouch | M8 | todo |
+| nobunaga_block | Nobunaga standing and crouching block | M8 | todo |
+| nobunaga_hit | Nobunaga hit reactions | M8 | todo |
+| nobunaga_knockdown | Nobunaga knockdown and get-up | M8 | todo |
+| nobunaga_light_combo | Nobunaga light attacks | M8 | todo |
+| nobunaga_heavy | Nobunaga heavy attacks | M8 | todo |
+| nobunaga_heavy_forward | Nobunaga forward heavy | M8 | todo |
+| nobunaga_crouch_attacks | Nobunaga crouching attacks | M8 | todo |
+| nobunaga_air_attacks | Nobunaga air attacks | M8 | todo |
+| nobunaga_iai_draw | Nobunaga special: Iai Draw | M8 | todo |
+| nobunaga_lunging_cut | Nobunaga special: Lunging Cut | M8 | todo |
+| nobunaga_iai_flash | Nobunaga special: Iai Flash | M8 | todo |
+| nobunaga_rising_draw | Nobunaga special: Rising Draw | M8 | todo |
+| nobunaga_en_iai_stance | Nobunaga special: En: Iai Stance | M8 | todo |
+| nobunaga_grab | Nobunaga grab and throw | M8 | todo |
+| nobunaga_dizzy | Nobunaga dizzy | M8 | todo |
+| nobunaga_ren | Nobunaga charging aura (Ren) | M8 | todo |
+| nobunaga_ken | Nobunaga aura guard (Ken) | M8 | todo |
+| nobunaga_ko | Nobunaga Ko strike | M8 | todo |
+| nobunaga_hatsu | Nobunaga Hatsu | M8 | todo |
+| nobunaga_max_hatsu | Nobunaga Max Hatsu | M8 | todo |
+| nobunaga_win | Nobunaga victory pose | M8 | todo |
+| nobunaga_portrait | Nobunaga character select portrait | M8 | todo |
+| nobunaga_face_icon | Nobunaga health bar icon | M8 | todo |
+| nobunaga_hatsu_cutin | Nobunaga ultimate cut-in | M8 | todo |
+| feitan_ref_sheet | Feitan model sheet, reference for all Feitan art | M8 | todo |
+| feitan_idle | Feitan idle loop | M8 | todo |
+| feitan_walk | Feitan walk loop | M8 | todo |
+| feitan_dash | Feitan forward dash | M8 | todo |
+| feitan_jump | Feitan jump arc | M8 | todo |
+| feitan_crouch | Feitan crouch | M8 | todo |
+| feitan_block | Feitan standing and crouching block | M8 | todo |
+| feitan_hit | Feitan hit reactions | M8 | todo |
+| feitan_knockdown | Feitan knockdown and get-up | M8 | todo |
+| feitan_light_combo | Feitan light attacks | M8 | todo |
+| feitan_heavy | Feitan heavy attacks | M8 | todo |
+| feitan_heavy_forward | Feitan forward heavy | M8 | todo |
+| feitan_crouch_attacks | Feitan crouching attacks | M8 | todo |
+| feitan_air_attacks | Feitan air attacks | M8 | todo |
+| feitan_umbrella_gun | Feitan special: Umbrella Gun | M8 | todo |
+| feitan_umbrella_gun_projectile | Feitan Umbrella Gun effect | M8 | todo |
+| feitan_shadow_step | Feitan special: Shadow Step | M8 | todo |
+| feitan_pain_packer_payback | Feitan special: Pain Packer: Payback | M8 | todo |
+| feitan_rising_blade | Feitan special: Rising Blade | M8 | todo |
+| feitan_pain_packer | Feitan special: Pain Packer | M8 | todo |
+| feitan_grab | Feitan grab and throw | M8 | todo |
+| feitan_dizzy | Feitan dizzy | M8 | todo |
+| feitan_ren | Feitan charging aura (Ren) | M8 | todo |
+| feitan_ken | Feitan aura guard (Ken) | M8 | todo |
+| feitan_ko | Feitan Ko strike | M8 | todo |
+| feitan_hatsu | Feitan Hatsu | M8 | todo |
+| feitan_max_hatsu | Feitan Max Hatsu | M8 | todo |
+| feitan_win | Feitan victory pose | M8 | todo |
+| feitan_portrait | Feitan character select portrait | M8 | todo |
+| feitan_face_icon | Feitan health bar icon | M8 | todo |
+| feitan_hatsu_cutin | Feitan ultimate cut-in | M8 | todo |
+| machi_ref_sheet | Machi model sheet, reference for all Machi art | M8 | todo |
+| machi_idle | Machi idle loop | M8 | todo |
+| machi_walk | Machi walk loop | M8 | todo |
+| machi_dash | Machi forward dash | M8 | todo |
+| machi_jump | Machi jump arc | M8 | todo |
+| machi_crouch | Machi crouch | M8 | todo |
+| machi_block | Machi standing and crouching block | M8 | todo |
+| machi_hit | Machi hit reactions | M8 | todo |
+| machi_knockdown | Machi knockdown and get-up | M8 | todo |
+| machi_light_combo | Machi light attacks | M8 | todo |
+| machi_heavy | Machi heavy attacks | M8 | todo |
+| machi_heavy_forward | Machi forward heavy | M8 | todo |
+| machi_crouch_attacks | Machi crouching attacks | M8 | todo |
+| machi_air_attacks | Machi air attacks | M8 | todo |
+| machi_nen_thread | Machi special: Nen Thread | M8 | todo |
+| machi_nen_thread_projectile | Machi Nen Thread effect | M8 | todo |
+| machi_thread_lash | Machi special: Thread Lash | M8 | todo |
+| machi_thread_pull | Machi special: Thread Pull | M8 | todo |
+| machi_rising_kick | Machi special: Rising Kick | M8 | todo |
+| machi_grab | Machi grab and throw | M8 | todo |
+| machi_dizzy | Machi dizzy | M8 | todo |
+| machi_ren | Machi charging aura (Ren) | M8 | todo |
+| machi_ken | Machi aura guard (Ken) | M8 | todo |
+| machi_ko | Machi Ko strike | M8 | todo |
+| machi_hatsu | Machi Hatsu | M8 | todo |
+| machi_max_hatsu | Machi Max Hatsu | M8 | todo |
+| machi_win | Machi victory pose | M8 | todo |
+| machi_portrait | Machi character select portrait | M8 | todo |
+| machi_face_icon | Machi health bar icon | M8 | todo |
+| machi_hatsu_cutin | Machi ultimate cut-in | M8 | todo |
+| phinks_ref_sheet | Phinks model sheet, reference for all Phinks art | M8 | todo |
+| phinks_idle | Phinks idle loop | M8 | todo |
+| phinks_walk | Phinks walk loop | M8 | todo |
+| phinks_dash | Phinks forward dash | M8 | todo |
+| phinks_jump | Phinks jump arc | M8 | todo |
+| phinks_crouch | Phinks crouch | M8 | todo |
+| phinks_block | Phinks standing and crouching block | M8 | todo |
+| phinks_hit | Phinks hit reactions | M8 | todo |
+| phinks_knockdown | Phinks knockdown and get-up | M8 | todo |
+| phinks_light_combo | Phinks light attacks | M8 | todo |
+| phinks_heavy | Phinks heavy attacks | M8 | todo |
+| phinks_heavy_forward | Phinks forward heavy | M8 | todo |
+| phinks_crouch_attacks | Phinks crouching attacks | M8 | todo |
+| phinks_air_attacks | Phinks air attacks | M8 | todo |
+| phinks_straight_punch | Phinks special: Straight Punch | M8 | todo |
+| phinks_dashing_hook | Phinks special: Dashing Hook | M8 | todo |
+| phinks_rising_uppercut | Phinks special: Rising Uppercut | M8 | todo |
+| phinks_arm_spin | Phinks special: Arm Spin | M8 | todo |
+| phinks_grab | Phinks grab and throw | M8 | todo |
+| phinks_dizzy | Phinks dizzy | M8 | todo |
+| phinks_ren | Phinks charging aura (Ren) | M8 | todo |
+| phinks_ken | Phinks aura guard (Ken) | M8 | todo |
+| phinks_ko | Phinks Ko strike | M8 | todo |
+| phinks_hatsu | Phinks Hatsu | M8 | todo |
+| phinks_max_hatsu | Phinks Max Hatsu | M8 | todo |
+| phinks_win | Phinks victory pose | M8 | todo |
+| phinks_portrait | Phinks character select portrait | M8 | todo |
+| phinks_face_icon | Phinks health bar icon | M8 | todo |
+| phinks_hatsu_cutin | Phinks ultimate cut-in | M8 | todo |
+| shalnark_ref_sheet | Shalnark model sheet, reference for all Shalnark art | M8 | todo |
+| shalnark_idle | Shalnark idle loop | M8 | todo |
+| shalnark_walk | Shalnark walk loop | M8 | todo |
+| shalnark_dash | Shalnark forward dash | M8 | todo |
+| shalnark_jump | Shalnark jump arc | M8 | todo |
+| shalnark_crouch | Shalnark crouch | M8 | todo |
+| shalnark_block | Shalnark standing and crouching block | M8 | todo |
+| shalnark_hit | Shalnark hit reactions | M8 | todo |
+| shalnark_knockdown | Shalnark knockdown and get-up | M8 | todo |
+| shalnark_light_combo | Shalnark light attacks | M8 | todo |
+| shalnark_heavy | Shalnark heavy attacks | M8 | todo |
+| shalnark_heavy_forward | Shalnark forward heavy | M8 | todo |
+| shalnark_crouch_attacks | Shalnark crouching attacks | M8 | todo |
+| shalnark_air_attacks | Shalnark air attacks | M8 | todo |
+| shalnark_antenna_throw | Shalnark special: Antenna Throw | M8 | todo |
+| shalnark_antenna_throw_projectile | Shalnark Antenna Throw effect | M8 | todo |
+| shalnark_phone_strike | Shalnark special: Phone Strike | M8 | todo |
+| shalnark_black_voice_come | Shalnark special: Black Voice: Come | M8 | todo |
+| shalnark_rising_kick | Shalnark special: Rising Kick | M8 | todo |
+| shalnark_grab | Shalnark grab and throw | M8 | todo |
+| shalnark_dizzy | Shalnark dizzy | M8 | todo |
+| shalnark_ren | Shalnark charging aura (Ren) | M8 | todo |
+| shalnark_ken | Shalnark aura guard (Ken) | M8 | todo |
+| shalnark_ko | Shalnark Ko strike | M8 | todo |
+| shalnark_hatsu | Shalnark Hatsu | M8 | todo |
+| shalnark_max_hatsu | Shalnark Max Hatsu | M8 | todo |
+| shalnark_win | Shalnark victory pose | M8 | todo |
+| shalnark_portrait | Shalnark character select portrait | M8 | todo |
+| shalnark_face_icon | Shalnark health bar icon | M8 | todo |
+| shalnark_hatsu_cutin | Shalnark ultimate cut-in | M8 | todo |
+| franklin_ref_sheet | Franklin model sheet, reference for all Franklin art | M8 | todo |
+| franklin_idle | Franklin idle loop | M8 | todo |
+| franklin_walk | Franklin walk loop | M8 | todo |
+| franklin_dash | Franklin forward dash | M8 | todo |
+| franklin_jump | Franklin jump arc | M8 | todo |
+| franklin_crouch | Franklin crouch | M8 | todo |
+| franklin_block | Franklin standing and crouching block | M8 | todo |
+| franklin_hit | Franklin hit reactions | M8 | todo |
+| franklin_knockdown | Franklin knockdown and get-up | M8 | todo |
+| franklin_light_combo | Franklin light attacks | M8 | todo |
+| franklin_heavy | Franklin heavy attacks | M8 | todo |
+| franklin_heavy_forward | Franklin forward heavy | M8 | todo |
+| franklin_crouch_attacks | Franklin crouching attacks | M8 | todo |
+| franklin_air_attacks | Franklin air attacks | M8 | todo |
+| franklin_double_machine_gun | Franklin special: Double Machine Gun | M8 | todo |
+| franklin_double_machine_gun_projectile | Franklin Double Machine Gun effect | M8 | todo |
+| franklin_finger_spread | Franklin special: Finger Spread | M8 | todo |
+| franklin_finger_spread_projectile | Franklin Finger Spread effect | M8 | todo |
+| franklin_rising_hammer | Franklin special: Rising Hammer | M8 | todo |
+| franklin_grab | Franklin grab and throw | M8 | todo |
+| franklin_dizzy | Franklin dizzy | M8 | todo |
+| franklin_ren | Franklin charging aura (Ren) | M8 | todo |
+| franklin_ken | Franklin aura guard (Ken) | M8 | todo |
+| franklin_ko | Franklin Ko strike | M8 | todo |
+| franklin_hatsu | Franklin Hatsu | M8 | todo |
+| franklin_max_hatsu | Franklin Max Hatsu | M8 | todo |
+| franklin_win | Franklin victory pose | M8 | todo |
+| franklin_portrait | Franklin character select portrait | M8 | todo |
+| franklin_face_icon | Franklin health bar icon | M8 | todo |
+| franklin_hatsu_cutin | Franklin ultimate cut-in | M8 | todo |
+| shizuku_ref_sheet | Shizuku model sheet, reference for all Shizuku art | M8 | todo |
+| shizuku_idle | Shizuku idle loop | M8 | todo |
+| shizuku_walk | Shizuku walk loop | M8 | todo |
+| shizuku_dash | Shizuku forward dash | M8 | todo |
+| shizuku_jump | Shizuku jump arc | M8 | todo |
+| shizuku_crouch | Shizuku crouch | M8 | todo |
+| shizuku_block | Shizuku standing and crouching block | M8 | todo |
+| shizuku_hit | Shizuku hit reactions | M8 | todo |
+| shizuku_knockdown | Shizuku knockdown and get-up | M8 | todo |
+| shizuku_light_combo | Shizuku light attacks | M8 | todo |
+| shizuku_heavy | Shizuku heavy attacks | M8 | todo |
+| shizuku_heavy_forward | Shizuku forward heavy | M8 | todo |
+| shizuku_crouch_attacks | Shizuku crouching attacks | M8 | todo |
+| shizuku_air_attacks | Shizuku air attacks | M8 | todo |
+| shizuku_blinky_inhale | Shizuku special: Blinky: Inhale | M8 | todo |
+| shizuku_blinky_charge | Shizuku special: Blinky Charge | M8 | todo |
+| shizuku_rising_swing | Shizuku special: Rising Swing | M8 | todo |
+| shizuku_grab | Shizuku grab and throw | M8 | todo |
+| shizuku_dizzy | Shizuku dizzy | M8 | todo |
+| shizuku_ren | Shizuku charging aura (Ren) | M8 | todo |
+| shizuku_ken | Shizuku aura guard (Ken) | M8 | todo |
+| shizuku_ko | Shizuku Ko strike | M8 | todo |
+| shizuku_hatsu | Shizuku Hatsu | M8 | todo |
+| shizuku_max_hatsu | Shizuku Max Hatsu | M8 | todo |
+| shizuku_win | Shizuku victory pose | M8 | todo |
+| shizuku_portrait | Shizuku character select portrait | M8 | todo |
+| shizuku_face_icon | Shizuku health bar icon | M8 | todo |
+| shizuku_hatsu_cutin | Shizuku ultimate cut-in | M8 | todo |
+| pakunoda_ref_sheet | Pakunoda model sheet, reference for all Pakunoda art | M8 | todo |
+| pakunoda_idle | Pakunoda idle loop | M8 | todo |
+| pakunoda_walk | Pakunoda walk loop | M8 | todo |
+| pakunoda_dash | Pakunoda forward dash | M8 | todo |
+| pakunoda_jump | Pakunoda jump arc | M8 | todo |
+| pakunoda_crouch | Pakunoda crouch | M8 | todo |
+| pakunoda_block | Pakunoda standing and crouching block | M8 | todo |
+| pakunoda_hit | Pakunoda hit reactions | M8 | todo |
+| pakunoda_knockdown | Pakunoda knockdown and get-up | M8 | todo |
+| pakunoda_light_combo | Pakunoda light attacks | M8 | todo |
+| pakunoda_heavy | Pakunoda heavy attacks | M8 | todo |
+| pakunoda_heavy_forward | Pakunoda forward heavy | M8 | todo |
+| pakunoda_crouch_attacks | Pakunoda crouching attacks | M8 | todo |
+| pakunoda_air_attacks | Pakunoda air attacks | M8 | todo |
+| pakunoda_revolver_shot | Pakunoda special: Revolver Shot | M8 | todo |
+| pakunoda_revolver_shot_projectile | Pakunoda Revolver Shot effect | M8 | todo |
+| pakunoda_heel_rush | Pakunoda special: Heel Rush | M8 | todo |
+| pakunoda_rising_kick | Pakunoda special: Rising Kick | M8 | todo |
+| pakunoda_grab | Pakunoda grab and throw | M8 | todo |
+| pakunoda_dizzy | Pakunoda dizzy | M8 | todo |
+| pakunoda_ren | Pakunoda charging aura (Ren) | M8 | todo |
+| pakunoda_ken | Pakunoda aura guard (Ken) | M8 | todo |
+| pakunoda_ko | Pakunoda Ko strike | M8 | todo |
+| pakunoda_hatsu | Pakunoda Hatsu | M8 | todo |
+| pakunoda_max_hatsu | Pakunoda Max Hatsu | M8 | todo |
+| pakunoda_win | Pakunoda victory pose | M8 | todo |
+| pakunoda_portrait | Pakunoda character select portrait | M8 | todo |
+| pakunoda_face_icon | Pakunoda health bar icon | M8 | todo |
+| pakunoda_hatsu_cutin | Pakunoda ultimate cut-in | M8 | todo |
+| bonolenov_ref_sheet | Bonolenov model sheet, reference for all Bonolenov art | M8 | todo |
+| bonolenov_idle | Bonolenov idle loop | M8 | todo |
+| bonolenov_walk | Bonolenov walk loop | M8 | todo |
+| bonolenov_dash | Bonolenov forward dash | M8 | todo |
+| bonolenov_jump | Bonolenov jump arc | M8 | todo |
+| bonolenov_crouch | Bonolenov crouch | M8 | todo |
+| bonolenov_block | Bonolenov standing and crouching block | M8 | todo |
+| bonolenov_hit | Bonolenov hit reactions | M8 | todo |
+| bonolenov_knockdown | Bonolenov knockdown and get-up | M8 | todo |
+| bonolenov_light_combo | Bonolenov light attacks | M8 | todo |
+| bonolenov_heavy | Bonolenov heavy attacks | M8 | todo |
+| bonolenov_heavy_forward | Bonolenov forward heavy | M8 | todo |
+| bonolenov_crouch_attacks | Bonolenov crouching attacks | M8 | todo |
+| bonolenov_air_attacks | Bonolenov air attacks | M8 | todo |
+| bonolenov_battle_cantabile_mars | Bonolenov special: Battle Cantabile: Mars | M8 | todo |
+| bonolenov_battle_cantabile_mars_projectile | Bonolenov Battle Cantabile: Mars effect | M8 | todo |
+| bonolenov_spinning_dance | Bonolenov special: Spinning Dance | M8 | todo |
+| bonolenov_rising_kick | Bonolenov special: Rising Kick | M8 | todo |
+| bonolenov_battle_cantabile_prelude | Bonolenov special: Battle Cantabile: Prelude | M8 | todo |
+| bonolenov_grab | Bonolenov grab and throw | M8 | todo |
+| bonolenov_dizzy | Bonolenov dizzy | M8 | todo |
+| bonolenov_ren | Bonolenov charging aura (Ren) | M8 | todo |
+| bonolenov_ken | Bonolenov aura guard (Ken) | M8 | todo |
+| bonolenov_ko | Bonolenov Ko strike | M8 | todo |
+| bonolenov_hatsu | Bonolenov Hatsu | M8 | todo |
+| bonolenov_max_hatsu | Bonolenov Max Hatsu | M8 | todo |
+| bonolenov_win | Bonolenov victory pose | M8 | todo |
+| bonolenov_portrait | Bonolenov character select portrait | M8 | todo |
+| bonolenov_face_icon | Bonolenov health bar icon | M8 | todo |
+| bonolenov_hatsu_cutin | Bonolenov ultimate cut-in | M8 | todo |
+| kortopi_ref_sheet | Kortopi model sheet, reference for all Kortopi art | M8 | todo |
+| kortopi_idle | Kortopi idle loop | M8 | todo |
+| kortopi_walk | Kortopi walk loop | M8 | todo |
+| kortopi_dash | Kortopi forward dash | M8 | todo |
+| kortopi_jump | Kortopi jump arc | M8 | todo |
+| kortopi_crouch | Kortopi crouch | M8 | todo |
+| kortopi_block | Kortopi standing and crouching block | M8 | todo |
+| kortopi_hit | Kortopi hit reactions | M8 | todo |
+| kortopi_knockdown | Kortopi knockdown and get-up | M8 | todo |
+| kortopi_light_combo | Kortopi light attacks | M8 | todo |
+| kortopi_heavy | Kortopi heavy attacks | M8 | todo |
+| kortopi_heavy_forward | Kortopi forward heavy | M8 | todo |
+| kortopi_crouch_attacks | Kortopi crouching attacks | M8 | todo |
+| kortopi_air_attacks | Kortopi air attacks | M8 | todo |
+| kortopi_gallery_fake | Kortopi special: Gallery Fake | M8 | todo |
+| kortopi_hairball_roll | Kortopi special: Hairball Roll | M8 | todo |
+| kortopi_rising_headbutt | Kortopi special: Rising Headbutt | M8 | todo |
+| kortopi_grab | Kortopi grab and throw | M8 | todo |
+| kortopi_dizzy | Kortopi dizzy | M8 | todo |
+| kortopi_ren | Kortopi charging aura (Ren) | M8 | todo |
+| kortopi_ken | Kortopi aura guard (Ken) | M8 | todo |
+| kortopi_ko | Kortopi Ko strike | M8 | todo |
+| kortopi_hatsu | Kortopi Hatsu | M8 | todo |
+| kortopi_max_hatsu | Kortopi Max Hatsu | M8 | todo |
+| kortopi_win | Kortopi victory pose | M8 | todo |
+| kortopi_portrait | Kortopi character select portrait | M8 | todo |
+| kortopi_face_icon | Kortopi health bar icon | M8 | todo |
+| kortopi_hatsu_cutin | Kortopi ultimate cut-in | M8 | todo |
+| kalluto_ref_sheet | Kalluto model sheet, reference for all Kalluto art | M8 | todo |
+| kalluto_idle | Kalluto idle loop | M8 | todo |
+| kalluto_walk | Kalluto walk loop | M8 | todo |
+| kalluto_dash | Kalluto forward dash | M8 | todo |
+| kalluto_jump | Kalluto jump arc | M8 | todo |
+| kalluto_crouch | Kalluto crouch | M8 | todo |
+| kalluto_block | Kalluto standing and crouching block | M8 | todo |
+| kalluto_hit | Kalluto hit reactions | M8 | todo |
+| kalluto_knockdown | Kalluto knockdown and get-up | M8 | todo |
+| kalluto_light_combo | Kalluto light attacks | M8 | todo |
+| kalluto_heavy | Kalluto heavy attacks | M8 | todo |
+| kalluto_heavy_forward | Kalluto forward heavy | M8 | todo |
+| kalluto_crouch_attacks | Kalluto crouching attacks | M8 | todo |
+| kalluto_air_attacks | Kalluto air attacks | M8 | todo |
+| kalluto_paper_shower | Kalluto special: Paper Shower | M8 | todo |
+| kalluto_paper_shower_projectile | Kalluto Paper Shower effect | M8 | todo |
+| kalluto_fan_cutter | Kalluto special: Fan Cutter | M8 | todo |
+| kalluto_paper_spiral | Kalluto special: Paper Spiral | M8 | todo |
+| kalluto_grab | Kalluto grab and throw | M8 | todo |
+| kalluto_dizzy | Kalluto dizzy | M8 | todo |
+| kalluto_ren | Kalluto charging aura (Ren) | M8 | todo |
+| kalluto_ken | Kalluto aura guard (Ken) | M8 | todo |
+| kalluto_ko | Kalluto Ko strike | M8 | todo |
+| kalluto_hatsu | Kalluto Hatsu | M8 | todo |
+| kalluto_max_hatsu | Kalluto Max Hatsu | M8 | todo |
+| kalluto_win | Kalluto victory pose | M8 | todo |
+| kalluto_portrait | Kalluto character select portrait | M8 | todo |
+| kalluto_face_icon | Kalluto health bar icon | M8 | todo |
+| kalluto_hatsu_cutin | Kalluto ultimate cut-in | M8 | todo |
+| pitou_ref_sheet | Neferpitou model sheet, reference for all Neferpitou art | M8 | todo |
+| pitou_idle | Neferpitou idle loop | M8 | todo |
+| pitou_walk | Neferpitou walk loop | M8 | todo |
+| pitou_dash | Neferpitou forward dash | M8 | todo |
+| pitou_jump | Neferpitou jump arc | M8 | todo |
+| pitou_crouch | Neferpitou crouch | M8 | todo |
+| pitou_block | Neferpitou standing and crouching block | M8 | todo |
+| pitou_hit | Neferpitou hit reactions | M8 | todo |
+| pitou_knockdown | Neferpitou knockdown and get-up | M8 | todo |
+| pitou_light_combo | Neferpitou light attacks | M8 | todo |
+| pitou_heavy | Neferpitou heavy attacks | M8 | todo |
+| pitou_heavy_forward | Neferpitou forward heavy | M8 | todo |
+| pitou_crouch_attacks | Neferpitou crouching attacks | M8 | todo |
+| pitou_air_attacks | Neferpitou air attacks | M8 | todo |
+| pitou_claw_lunge | Neferpitou special: Claw Lunge | M8 | todo |
+| pitou_pounce | Neferpitou special: Pounce | M8 | todo |
+| pitou_rising_claw | Neferpitou special: Rising Claw | M8 | todo |
+| pitou_grab | Neferpitou grab and throw | M8 | todo |
+| pitou_dizzy | Neferpitou dizzy | M8 | todo |
+| pitou_ren | Neferpitou charging aura (Ren) | M8 | todo |
+| pitou_ken | Neferpitou aura guard (Ken) | M8 | todo |
+| pitou_ko | Neferpitou Ko strike | M8 | todo |
+| pitou_hatsu | Neferpitou Hatsu | M8 | todo |
+| pitou_max_hatsu | Neferpitou Max Hatsu | M8 | todo |
+| pitou_win | Neferpitou victory pose | M8 | todo |
+| pitou_portrait | Neferpitou character select portrait | M8 | todo |
+| pitou_face_icon | Neferpitou health bar icon | M8 | todo |
+| pitou_hatsu_cutin | Neferpitou ultimate cut-in | M8 | todo |
+| pouf_ref_sheet | Shaiapouf model sheet, reference for all Shaiapouf art | M8 | todo |
+| pouf_idle | Shaiapouf idle loop | M8 | todo |
+| pouf_walk | Shaiapouf walk loop | M8 | todo |
+| pouf_dash | Shaiapouf forward dash | M8 | todo |
+| pouf_jump | Shaiapouf jump arc | M8 | todo |
+| pouf_crouch | Shaiapouf crouch | M8 | todo |
+| pouf_block | Shaiapouf standing and crouching block | M8 | todo |
+| pouf_hit | Shaiapouf hit reactions | M8 | todo |
+| pouf_knockdown | Shaiapouf knockdown and get-up | M8 | todo |
+| pouf_light_combo | Shaiapouf light attacks | M8 | todo |
+| pouf_heavy | Shaiapouf heavy attacks | M8 | todo |
+| pouf_heavy_forward | Shaiapouf forward heavy | M8 | todo |
+| pouf_crouch_attacks | Shaiapouf crouching attacks | M8 | todo |
+| pouf_air_attacks | Shaiapouf air attacks | M8 | todo |
+| pouf_beelzebub_swarm | Shaiapouf special: Beelzebub Swarm | M8 | todo |
+| pouf_beelzebub_swarm_projectile | Shaiapouf Beelzebub Swarm effect | M8 | todo |
+| pouf_wing_dash | Shaiapouf special: Wing Dash | M8 | todo |
+| pouf_spiritual_message_answer | Shaiapouf special: Spiritual Message: Answer | M8 | todo |
+| pouf_rising_wings | Shaiapouf special: Rising Wings | M8 | todo |
+| pouf_spiritual_message | Shaiapouf special: Spiritual Message | M8 | todo |
+| pouf_grab | Shaiapouf grab and throw | M8 | todo |
+| pouf_dizzy | Shaiapouf dizzy | M8 | todo |
+| pouf_ren | Shaiapouf charging aura (Ren) | M8 | todo |
+| pouf_ken | Shaiapouf aura guard (Ken) | M8 | todo |
+| pouf_ko | Shaiapouf Ko strike | M8 | todo |
+| pouf_hatsu | Shaiapouf Hatsu | M8 | todo |
+| pouf_max_hatsu | Shaiapouf Max Hatsu | M8 | todo |
+| pouf_win | Shaiapouf victory pose | M8 | todo |
+| pouf_portrait | Shaiapouf character select portrait | M8 | todo |
+| pouf_face_icon | Shaiapouf health bar icon | M8 | todo |
+| pouf_hatsu_cutin | Shaiapouf ultimate cut-in | M8 | todo |
+| youpi_ref_sheet | Youpi model sheet, reference for all Youpi art | M8 | todo |
+| youpi_idle | Youpi idle loop | M8 | todo |
+| youpi_walk | Youpi walk loop | M8 | todo |
+| youpi_dash | Youpi forward dash | M8 | todo |
+| youpi_jump | Youpi jump arc | M8 | todo |
+| youpi_crouch | Youpi crouch | M8 | todo |
+| youpi_block | Youpi standing and crouching block | M8 | todo |
+| youpi_hit | Youpi hit reactions | M8 | todo |
+| youpi_knockdown | Youpi knockdown and get-up | M8 | todo |
+| youpi_light_combo | Youpi light attacks | M8 | todo |
+| youpi_heavy | Youpi heavy attacks | M8 | todo |
+| youpi_heavy_forward | Youpi forward heavy | M8 | todo |
+| youpi_crouch_attacks | Youpi crouching attacks | M8 | todo |
+| youpi_air_attacks | Youpi air attacks | M8 | todo |
+| youpi_rage_burst | Youpi special: Rage Burst | M8 | todo |
+| youpi_body_charge | Youpi special: Body Charge | M8 | todo |
+| youpi_rising_fist | Youpi special: Rising Fist | M8 | todo |
+| youpi_grab | Youpi grab and throw | M8 | todo |
+| youpi_dizzy | Youpi dizzy | M8 | todo |
+| youpi_ren | Youpi charging aura (Ren) | M8 | todo |
+| youpi_ken | Youpi aura guard (Ken) | M8 | todo |
+| youpi_ko | Youpi Ko strike | M8 | todo |
+| youpi_hatsu | Youpi Hatsu | M8 | todo |
+| youpi_max_hatsu | Youpi Max Hatsu | M8 | todo |
+| youpi_win | Youpi victory pose | M8 | todo |
+| youpi_portrait | Youpi character select portrait | M8 | todo |
+| youpi_face_icon | Youpi health bar icon | M8 | todo |
+| youpi_hatsu_cutin | Youpi ultimate cut-in | M8 | todo |
+| meruem_ref_sheet | Meruem model sheet, reference for all Meruem art | M8 | todo |
+| meruem_idle | Meruem idle loop | M8 | todo |
+| meruem_walk | Meruem walk loop | M8 | todo |
+| meruem_dash | Meruem forward dash | M8 | todo |
+| meruem_jump | Meruem jump arc | M8 | todo |
+| meruem_crouch | Meruem crouch | M8 | todo |
+| meruem_block | Meruem standing and crouching block | M8 | todo |
+| meruem_hit | Meruem hit reactions | M8 | todo |
+| meruem_knockdown | Meruem knockdown and get-up | M8 | todo |
+| meruem_light_combo | Meruem light attacks | M8 | todo |
+| meruem_heavy | Meruem heavy attacks | M8 | todo |
+| meruem_heavy_forward | Meruem forward heavy | M8 | todo |
+| meruem_crouch_attacks | Meruem crouching attacks | M8 | todo |
+| meruem_air_attacks | Meruem air attacks | M8 | todo |
+| meruem_tail_strike | Meruem special: Tail Strike | M8 | todo |
+| meruem_royal_advance | Meruem special: Royal Advance | M8 | todo |
+| meruem_rising_tail | Meruem special: Rising Tail | M8 | todo |
+| meruem_grab | Meruem grab and throw | M8 | todo |
+| meruem_dizzy | Meruem dizzy | M8 | todo |
+| meruem_ren | Meruem charging aura (Ren) | M8 | todo |
+| meruem_ken | Meruem aura guard (Ken) | M8 | todo |
+| meruem_ko | Meruem Ko strike | M8 | todo |
+| meruem_hatsu | Meruem Hatsu | M8 | todo |
+| meruem_max_hatsu | Meruem Max Hatsu | M8 | todo |
+| meruem_win | Meruem victory pose | M8 | todo |
+| meruem_portrait | Meruem character select portrait | M8 | todo |
+| meruem_face_icon | Meruem health bar icon | M8 | todo |
+| meruem_hatsu_cutin | Meruem ultimate cut-in | M8 | todo |
+| bisky_ref_sheet | Bisky model sheet, reference for all Bisky art | M8 | todo |
+| bisky_idle | Bisky idle loop | M8 | todo |
+| bisky_walk | Bisky walk loop | M8 | todo |
+| bisky_dash | Bisky forward dash | M8 | todo |
+| bisky_jump | Bisky jump arc | M8 | todo |
+| bisky_crouch | Bisky crouch | M8 | todo |
+| bisky_block | Bisky standing and crouching block | M8 | todo |
+| bisky_hit | Bisky hit reactions | M8 | todo |
+| bisky_knockdown | Bisky knockdown and get-up | M8 | todo |
+| bisky_light_combo | Bisky light attacks | M8 | todo |
+| bisky_heavy | Bisky heavy attacks | M8 | todo |
+| bisky_heavy_forward | Bisky forward heavy | M8 | todo |
+| bisky_crouch_attacks | Bisky crouching attacks | M8 | todo |
+| bisky_air_attacks | Bisky air attacks | M8 | todo |
+| bisky_palm_blast | Bisky special: Palm Blast | M8 | todo |
+| bisky_dashing_fist | Bisky special: Dashing Fist | M8 | todo |
+| bisky_rising_fist | Bisky special: Rising Fist | M8 | todo |
+| bisky_grab | Bisky grab and throw | M8 | todo |
+| bisky_dizzy | Bisky dizzy | M8 | todo |
+| bisky_ren | Bisky charging aura (Ren) | M8 | todo |
+| bisky_ken | Bisky aura guard (Ken) | M8 | todo |
+| bisky_ko | Bisky Ko strike | M8 | todo |
+| bisky_hatsu | Bisky Hatsu | M8 | todo |
+| bisky_max_hatsu | Bisky Max Hatsu | M8 | todo |
+| bisky_win | Bisky victory pose | M8 | todo |
+| bisky_portrait | Bisky character select portrait | M8 | todo |
+| bisky_face_icon | Bisky health bar icon | M8 | todo |
+| bisky_hatsu_cutin | Bisky ultimate cut-in | M8 | todo |
+| stage_meteor_city | Meteor City stage background | M8 | todo |
+| stage_hideout | Phantom Troupe hideout stage background | M8 | todo |
+| stage_greed_island | Greed Island stage background | M8 | todo |
+| stage_ant_nest | Chimera Ant nest stage background | M8 | todo |
 
 ---
 
@@ -1726,6 +2632,2429 @@ Pixel art 2D fighting game stage background of the shore of Whale Island from th
 ### stage_palace
 ```
 Pixel art 2D fighting game stage background of the courtyard of the East Gorteau royal palace at night from the 2011 Hunter x Hunter anime Chimera Ant arc, exactly matching the anime's look: a marble courtyard floor, a large palace with domes behind a wall with lanterns, a full moon in a dark sky. Side-on view with a flat floor running across the bottom fifth of the image, nobody in the scene. Wide format 16:9, designed to scroll horizontally. Nintendo DS anime fighting game pixel art style, clean outlines, limited palette. No text.
+```
+
+---
+
+## Nobunaga
+
+### nobunaga_ref_sheet
+```
+Pixel art character model sheet of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### nobunaga_idle
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_walk
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_dash
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_jump
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_crouch
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_block
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_hit
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_knockdown
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_light_combo
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 9 frames in one horizontal row: three quick attacks: Pommel Jab (3 frames), Quick Cut (3 frames), Sweeping Cut (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_heavy
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 10 frames in one horizontal row: Overhead Cut with a big wind-up (5 frames), then Rising Cut, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_heavy_forward
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 6 frames in one horizontal row: Stepping Thrust: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_crouch_attacks
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 9 frames in one horizontal row: Low Cut while crouching (4 frames), then Leg Sweep Cut along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_air_attacks
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 8 frames in one horizontal row: all in mid-air: Air Cut (4 frames), then Falling Cut coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_iai_draw
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 5 frames in one horizontal row: performing Iai Draw, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_lunging_cut
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 5 frames in one horizontal row: performing Lunging Cut, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_iai_flash
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 5 frames in one horizontal row: performing Iai Flash, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_rising_draw
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 5 frames in one horizontal row: performing Rising Draw, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_en_iai_stance
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 4 frames in one horizontal row: performing En: Iai Stance, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_grab
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 6 frames in one horizontal row: Hilt Grab: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_dizzy
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_ren
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #a8c8ff, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_ken
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #a8c8ff covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_ko
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 6 frames in one horizontal row: Ko: Single Cut: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_hatsu
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 5 frames in one horizontal row: their Hatsu, En: Ten-Foot Circle, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_max_hatsu
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 9 frames in one horizontal row: their strongest technique, Thousand Cuts, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_win
+```
+Pixel art sprite animation strip of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip; average height, lean. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_portrait
+```
+Pixel art bust portrait of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: a lean man with long black hair tied up in a samurai topknot and a stubbly beard, wearing a dark grey samurai-style kimono top, loose hakama trousers and sandals, a katana in its sheath at his hip. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_face_icon
+```
+Tiny pixel art face icon of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### nobunaga_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Nobunaga Hazama from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #a8c8ff blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Feitan
+
+### feitan_ref_sheet
+```
+Pixel art character model sheet of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### feitan_idle
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_walk
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_dash
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_jump
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_crouch
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_block
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_hit
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_knockdown
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_light_combo
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 9 frames in one horizontal row: three quick attacks: Quick Jab (3 frames), Blade Flick (3 frames), Spinning Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_heavy
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 10 frames in one horizontal row: Umbrella Stab with a big wind-up (5 frames), then Rising Blade, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_heavy_forward
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 6 frames in one horizontal row: Lunging Stab: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_crouch_attacks
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 9 frames in one horizontal row: Low Cut while crouching (4 frames), then Shadow Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_air_attacks
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 8 frames in one horizontal row: all in mid-air: Air Knee (4 frames), then Diving Blade coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_umbrella_gun
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 4 frames in one horizontal row: performing Umbrella Gun, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_umbrella_gun_projectile
+```
+Pixel art sprite animation strip of the Umbrella Gun attack effect used by Feitan Portor in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_shadow_step
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 5 frames in one horizontal row: performing Shadow Step, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_pain_packer_payback
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 5 frames in one horizontal row: performing Pain Packer: Payback, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_rising_blade
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 5 frames in one horizontal row: performing Rising Blade, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_pain_packer
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 4 frames in one horizontal row: performing Pain Packer, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_grab
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 6 frames in one horizontal row: Wrist Lock: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_dizzy
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_ren
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ff6a3a, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_ken
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ff6a3a covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_ko
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 6 frames in one horizontal row: Ko: Blade Rush: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_hatsu
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 4 frames in one horizontal row: their Hatsu, Umbrella Barrage, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_max_hatsu
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 7 frames in one horizontal row: their strongest technique, Pain Packer: Rising Sun, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_win
+```
+Pixel art sprite animation strip of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade; short and slim. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_portrait
+```
+Pixel art bust portrait of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: a short, slim young man with straight black hair and narrow eyes, the lower half of his face hidden by a high black collar with a skull pattern, wearing a long black coat and carrying an umbrella with a hidden blade. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_face_icon
+```
+Tiny pixel art face icon of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### feitan_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Feitan Portor from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ff6a3a blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Machi
+
+### machi_ref_sheet
+```
+Pixel art character model sheet of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### machi_idle
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_walk
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_dash
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_jump
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_crouch
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_block
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_hit
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_knockdown
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_light_combo
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 9 frames in one horizontal row: three quick attacks: Jab (3 frames), Palm (3 frames), High Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_heavy
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 10 frames in one horizontal row: Thread Strike with a big wind-up (5 frames), then Rising Kick, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_heavy_forward
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 6 frames in one horizontal row: Stepping Kick: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_crouch_attacks
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 9 frames in one horizontal row: Low Kick while crouching (4 frames), then Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_air_attacks
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 8 frames in one horizontal row: all in mid-air: Air Kick (4 frames), then Falling Heel coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_nen_thread
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 4 frames in one horizontal row: performing Nen Thread, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_nen_thread_projectile
+```
+Pixel art sprite animation strip of the Nen Thread attack effect used by Machi Komacine in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_thread_lash
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 5 frames in one horizontal row: performing Thread Lash, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_thread_pull
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 4 frames in one horizontal row: performing Thread Pull, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_rising_kick
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 5 frames in one horizontal row: performing Rising Kick, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_grab
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 6 frames in one horizontal row: Thread Bind: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_dizzy
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_ren
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ffb0d8, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_ken
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ffb0d8 covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_ko
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 6 frames in one horizontal row: Ko: Needle Strike: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_hatsu
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 4 frames in one horizontal row: their Hatsu, Nen Stitch, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_max_hatsu
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 5 frames in one horizontal row: their strongest technique, Thread Net, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_win
+```
+Pixel art sprite animation strip of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips; short, slim. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_portrait
+```
+Pixel art bust portrait of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with pink hair tied in a high ponytail and a cool stern expression, wearing a dark ninja-style outfit with a short wrapped top, a sash belt and fitted trousers, glowing Nen threads spun from her fingertips. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_face_icon
+```
+Tiny pixel art face icon of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### machi_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Machi Komacine from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ffb0d8 blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Phinks
+
+### phinks_ref_sheet
+```
+Pixel art character model sheet of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### phinks_idle
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_walk
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_dash
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_jump
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_crouch
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_block
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_hit
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_knockdown
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_light_combo
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 9 frames in one horizontal row: three quick attacks: Jab (3 frames), Hook (3 frames), Knee (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_heavy
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 10 frames in one horizontal row: Haymaker with a big wind-up (5 frames), then Uppercut, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_heavy_forward
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: Stepping Hook: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_crouch_attacks
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 9 frames in one horizontal row: Low Jab while crouching (4 frames), then Low Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_air_attacks
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 8 frames in one horizontal row: all in mid-air: Air Knee (4 frames), then Hammer Fist coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_straight_punch
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 5 frames in one horizontal row: performing Straight Punch, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_dashing_hook
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 5 frames in one horizontal row: performing Dashing Hook, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_rising_uppercut
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 5 frames in one horizontal row: performing Rising Uppercut, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_arm_spin
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: performing Arm Spin, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_grab
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: Collar Grab: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_dizzy
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_ren
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ffd28a, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_ken
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ffd28a covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_ko
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: Ko: Ripper Cyclotron: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_hatsu
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: their Hatsu, Ripper Cyclotron, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_max_hatsu
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 7 frames in one horizontal row: their strongest technique, Ripper Cyclotron: Full Spin, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_win
+```
+Pixel art sprite animation strip of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes; tall, athletic. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_portrait
+```
+Pixel art bust portrait of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall muscular man with short blond hair, no eyebrows and a squinting scowl, wearing a dark tracksuit jacket and trousers with white stripes. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_face_icon
+```
+Tiny pixel art face icon of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### phinks_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Phinks Magcub from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ffd28a blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Shalnark
+
+### shalnark_ref_sheet
+```
+Pixel art character model sheet of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### shalnark_idle
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_walk
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_dash
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_jump
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_crouch
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_block
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_hit
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_knockdown
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_light_combo
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 9 frames in one horizontal row: three quick attacks: Jab (3 frames), Elbow (3 frames), Side Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_heavy
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 10 frames in one horizontal row: Phone Bash with a big wind-up (5 frames), then Rising Knee, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_heavy_forward
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: Stepping Kick: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_crouch_attacks
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 9 frames in one horizontal row: Low Kick while crouching (4 frames), then Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_air_attacks
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 8 frames in one horizontal row: all in mid-air: Air Kick (4 frames), then Axe Kick coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_antenna_throw
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 4 frames in one horizontal row: performing Antenna Throw, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_antenna_throw_projectile
+```
+Pixel art sprite animation strip of the Antenna Throw attack effect used by Shalnark in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_phone_strike
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 5 frames in one horizontal row: performing Phone Strike, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_black_voice_come
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 4 frames in one horizontal row: performing Black Voice: Come, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_rising_kick
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 5 frames in one horizontal row: performing Rising Kick, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_grab
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: Antenna Grip: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_dizzy
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_ren
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #9affd0, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_ken
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #9affd0 covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_ko
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: Ko: Antenna Stab: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_hatsu
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: their Hatsu, Black Voice: Command, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_max_hatsu
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: their strongest technique, Auto Pilot, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_win
+```
+Pixel art sprite animation strip of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna; average height, slim. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_portrait
+```
+Pixel art bust portrait of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: a friendly-looking young man with short blond hair and large green eyes, wearing a green jacket and brown trousers, holding a mobile phone with a small antenna. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_face_icon
+```
+Tiny pixel art face icon of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shalnark_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Shalnark from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #9affd0 blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Franklin
+
+### franklin_ref_sheet
+```
+Pixel art character model sheet of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### franklin_idle
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_walk
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_dash
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_jump
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_crouch
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_block
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_hit
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_knockdown
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_light_combo
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 9 frames in one horizontal row: three quick attacks: Heavy Jab (3 frames), Backhand (3 frames), Big Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_heavy
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 10 frames in one horizontal row: Hammer Punch with a big wind-up (5 frames), then Rising Hammer, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_heavy_forward
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 6 frames in one horizontal row: Stepping Punch: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_crouch_attacks
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 9 frames in one horizontal row: Low Punch while crouching (4 frames), then Ground Slam along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_air_attacks
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 8 frames in one horizontal row: all in mid-air: Air Elbow (4 frames), then Body Drop coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_double_machine_gun
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 4 frames in one horizontal row: performing Double Machine Gun, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_double_machine_gun_projectile
+```
+Pixel art sprite animation strip of the Double Machine Gun attack effect used by Franklin Bordeau in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_finger_spread
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 4 frames in one horizontal row: performing Finger Spread, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_finger_spread_projectile
+```
+Pixel art sprite animation strip of the Finger Spread attack effect used by Franklin Bordeau in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_rising_hammer
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 5 frames in one horizontal row: performing Rising Hammer, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_grab
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 6 frames in one horizontal row: Giant Grip: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_dizzy
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_ren
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ff9a5a, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_ken
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ff9a5a covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_ko
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 6 frames in one horizontal row: Ko: Point-Blank Burst: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_hatsu
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 4 frames in one horizontal row: their Hatsu, Double Machine Gun: Barrage, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_max_hatsu
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 8 frames in one horizontal row: their strongest technique, Double Machine Gun: Full Release, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_win
+```
+Pixel art sprite animation strip of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets; a giant, very broad. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_portrait
+```
+Pixel art bust portrait of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: a giant, very broad man with a long face covered in stitched scars, stretched earlobes and a stern look, wearing a long dark coat, his fingertips able to fire Nen bullets. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_face_icon
+```
+Tiny pixel art face icon of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### franklin_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Franklin Bordeau from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ff9a5a blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Shizuku
+
+### shizuku_ref_sheet
+```
+Pixel art character model sheet of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### shizuku_idle
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_walk
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_dash
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_jump
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_crouch
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_block
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_hit
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_knockdown
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_light_combo
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 9 frames in one horizontal row: three quick attacks: Nozzle Jab (3 frames), Hose Swing (3 frames), Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_heavy
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 10 frames in one horizontal row: Blinky Swing with a big wind-up (5 frames), then Rising Swing, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_heavy_forward
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 6 frames in one horizontal row: Stepping Swing: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_crouch_attacks
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 9 frames in one horizontal row: Low Nozzle while crouching (4 frames), then Floor Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_air_attacks
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 8 frames in one horizontal row: all in mid-air: Air Kick (4 frames), then Falling Swing coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_blinky_inhale
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 5 frames in one horizontal row: performing Blinky: Inhale, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_blinky_charge
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 5 frames in one horizontal row: performing Blinky Charge, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_rising_swing
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 5 frames in one horizontal row: performing Rising Swing, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_grab
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 6 frames in one horizontal row: Hose Wrap: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_dizzy
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_ren
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #d8b0ff, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_ken
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #d8b0ff covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_ko
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 6 frames in one horizontal row: Ko: Blinky Smash: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_hatsu
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 6 frames in one horizontal row: their Hatsu, Blinky: Full Suction, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_max_hatsu
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 7 frames in one horizontal row: their strongest technique, Blinky: Swallow Whole, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_win
+```
+Pixel art sprite animation strip of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face; short, slim. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_portrait
+```
+Pixel art bust portrait of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: a young woman with short black bob-cut hair and round glasses, wearing a black turtleneck top and dark trousers, holding Blinky, her conjured vacuum cleaner with a cartoon face. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_face_icon
+```
+Tiny pixel art face icon of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### shizuku_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Shizuku Murasaki from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #d8b0ff blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Pakunoda
+
+### pakunoda_ref_sheet
+```
+Pixel art character model sheet of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### pakunoda_idle
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_walk
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_dash
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_jump
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_crouch
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_block
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_hit
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_knockdown
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_light_combo
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 9 frames in one horizontal row: three quick attacks: Jab (3 frames), Pistol Whip (3 frames), High Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_heavy
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 10 frames in one horizontal row: Heel Drop with a big wind-up (5 frames), then Rising Kick, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_heavy_forward
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 6 frames in one horizontal row: Stepping Kick: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_crouch_attacks
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 9 frames in one horizontal row: Low Kick while crouching (4 frames), then Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_air_attacks
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 8 frames in one horizontal row: all in mid-air: Air Kick (4 frames), then Falling Heel coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_revolver_shot
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 4 frames in one horizontal row: performing Revolver Shot, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_revolver_shot_projectile
+```
+Pixel art sprite animation strip of the Revolver Shot attack effect used by Pakunoda in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_heel_rush
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 5 frames in one horizontal row: performing Heel Rush, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_rising_kick
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 5 frames in one horizontal row: performing Rising Kick, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_grab
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 6 frames in one horizontal row: Memory Read: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_dizzy
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_ren
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ffe0a0, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_ken
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ffe0a0 covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_ko
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 6 frames in one horizontal row: Ko: Point-Blank Shot: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_hatsu
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 4 frames in one horizontal row: their Hatsu, Memory Bomb, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_max_hatsu
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 5 frames in one horizontal row: their strongest technique, Memory Bomb: Six Bullets, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_win
+```
+Pixel art sprite animation strip of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver; tall, slim. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_portrait
+```
+Pixel art bust portrait of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: a tall woman with light blonde hair, wearing a dark business suit with a jacket and long skirt, holding a revolver. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_face_icon
+```
+Tiny pixel art face icon of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pakunoda_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Pakunoda from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ffe0a0 blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Bonolenov
+
+### bonolenov_ref_sheet
+```
+Pixel art character model sheet of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### bonolenov_idle
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_walk
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_dash
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_jump
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_crouch
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_block
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_hit
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_knockdown
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_light_combo
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 9 frames in one horizontal row: three quick attacks: Jab (3 frames), Spin Palm (3 frames), Dance Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_heavy
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 10 frames in one horizontal row: Drum Strike with a big wind-up (5 frames), then Rising Kick, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_heavy_forward
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 6 frames in one horizontal row: Stepping Kick: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_crouch_attacks
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 9 frames in one horizontal row: Low Kick while crouching (4 frames), then Spinning Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_air_attacks
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 8 frames in one horizontal row: all in mid-air: Air Kick (4 frames), then Falling Kick coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_battle_cantabile_mars
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 4 frames in one horizontal row: performing Battle Cantabile: Mars, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_battle_cantabile_mars_projectile
+```
+Pixel art sprite animation strip of the Battle Cantabile: Mars attack effect used by Bonolenov Ndongo in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_spinning_dance
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 5 frames in one horizontal row: performing Spinning Dance, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_rising_kick
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 5 frames in one horizontal row: performing Rising Kick, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_battle_cantabile_prelude
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 5 frames in one horizontal row: performing Battle Cantabile: Prelude, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_grab
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 6 frames in one horizontal row: Bandage Bind: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_dizzy
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_ren
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #c0a0ff, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_ken
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #c0a0ff covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_ko
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 6 frames in one horizontal row: Ko: Drum Strike: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_hatsu
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 6 frames in one horizontal row: their Hatsu, Battle Cantabile: Jupiter, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_max_hatsu
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 8 frames in one horizontal row: their strongest technique, Battle Cantabile: Grand Finale, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_win
+```
+Pixel art sprite animation strip of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible; average height, sturdy. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_portrait
+```
+Pixel art bust portrait of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: a man wrapped in bandages from head to toe, his body covered in small holes that make music when he moves, only his eyes visible. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_face_icon
+```
+Tiny pixel art face icon of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bonolenov_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Bonolenov Ndongo from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #c0a0ff blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Kortopi
+
+### kortopi_ref_sheet
+```
+Pixel art character model sheet of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### kortopi_idle
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_walk
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_dash
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_jump
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_crouch
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_block
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_hit
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_knockdown
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_light_combo
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 9 frames in one horizontal row: three quick attacks: Hair Swipe (3 frames), Headbutt (3 frames), Rolling Bump (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_heavy
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 10 frames in one horizontal row: Body Slam with a big wind-up (5 frames), then Rising Headbutt, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_heavy_forward
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 6 frames in one horizontal row: Rolling Charge: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_crouch_attacks
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 9 frames in one horizontal row: Low Swipe while crouching (4 frames), then Hair Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_air_attacks
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 8 frames in one horizontal row: all in mid-air: Air Bump (4 frames), then Falling Slam coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_gallery_fake
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 5 frames in one horizontal row: performing Gallery Fake, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_hairball_roll
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 5 frames in one horizontal row: performing Hairball Roll, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_rising_headbutt
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 5 frames in one horizontal row: performing Rising Headbutt, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_grab
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 6 frames in one horizontal row: Hair Grab: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_dizzy
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_ren
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #b0ffb0, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_ken
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #b0ffb0 covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_ko
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 6 frames in one horizontal row: Ko: Gallery Strike: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_hatsu
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 4 frames in one horizontal row: their Hatsu, Gallery Fake: Copies, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_max_hatsu
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 5 frames in one horizontal row: their strongest technique, Gallery Fake: Mass Copies, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_win
+```
+Pixel art sprite animation strip of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet; very short and round. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_portrait
+```
+Pixel art bust portrait of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a very short figure completely covered in long shaggy grey hair reaching the floor, a single eye visible through the hair, small bare hands and feet. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_face_icon
+```
+Tiny pixel art face icon of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kortopi_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Kortopi from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #b0ffb0 blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Kalluto
+
+### kalluto_ref_sheet
+```
+Pixel art character model sheet of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### kalluto_idle
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_walk
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_dash
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_jump
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_crouch
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_block
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_hit
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_knockdown
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_light_combo
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 9 frames in one horizontal row: three quick attacks: Fan Tap (3 frames), Fan Slash (3 frames), Spin Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_heavy
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 10 frames in one horizontal row: Fan Sweep with a big wind-up (5 frames), then Rising Fan, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_heavy_forward
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 6 frames in one horizontal row: Stepping Slash: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_crouch_attacks
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 9 frames in one horizontal row: Low Fan while crouching (4 frames), then Low Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_air_attacks
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 8 frames in one horizontal row: all in mid-air: Air Fan (4 frames), then Falling Fan coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_paper_shower
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 4 frames in one horizontal row: performing Paper Shower, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_paper_shower_projectile
+```
+Pixel art sprite animation strip of the Paper Shower attack effect used by Kalluto Zoldyck in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_fan_cutter
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 5 frames in one horizontal row: performing Fan Cutter, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_paper_spiral
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 5 frames in one horizontal row: performing Paper Spiral, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_grab
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 6 frames in one horizontal row: Paper Bind: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_dizzy
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_ren
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #e6d0ff, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_ken
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #e6d0ff covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_ko
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 6 frames in one horizontal row: Ko: Fan Cut: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_hatsu
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 4 frames in one horizontal row: their Hatsu, Dancing Paper, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_max_hatsu
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 5 frames in one horizontal row: their strongest technique, Paper Storm, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_win
+```
+Pixel art sprite animation strip of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan; short, slim. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_portrait
+```
+Pixel art bust portrait of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: a small child with a straight black bob cut and a calm face, wearing a patterned purple kimono and wooden sandals, holding a paper fan. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_face_icon
+```
+Tiny pixel art face icon of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### kalluto_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Kalluto Zoldyck from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #e6d0ff blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Neferpitou
+
+### pitou_ref_sheet
+```
+Pixel art character model sheet of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### pitou_idle
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_walk
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_dash
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_jump
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_crouch
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_block
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_hit
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_knockdown
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_light_combo
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 9 frames in one horizontal row: three quick attacks: Claw Jab (3 frames), Claw Swipe (3 frames), Spinning Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_heavy
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 10 frames in one horizontal row: Double Claw with a big wind-up (5 frames), then Rising Claw, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_heavy_forward
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 6 frames in one horizontal row: Lunging Claw: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_crouch_attacks
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 9 frames in one horizontal row: Low Claw while crouching (4 frames), then Tail Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_air_attacks
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 8 frames in one horizontal row: all in mid-air: Air Claw (4 frames), then Diving Kick coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_claw_lunge
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 5 frames in one horizontal row: performing Claw Lunge, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_pounce
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 5 frames in one horizontal row: performing Pounce, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_rising_claw
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 5 frames in one horizontal row: performing Rising Claw, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_grab
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 6 frames in one horizontal row: Cat Grip: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_dizzy
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_ren
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #d8a0ff, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_ken
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #d8a0ff covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_ko
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 6 frames in one horizontal row: Ko: Cat Strike: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_hatsu
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 4 frames in one horizontal row: their Hatsu, Doctor Blythe, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_max_hatsu
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 6 frames in one horizontal row: their strongest technique, Terpsichora, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_win
+```
+Pixel art sprite animation strip of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts; average height, slim and agile. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_portrait
+```
+Pixel art bust portrait of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: a slim cat-like Chimera Ant royal guard with short wavy white hair, cat ears, red eyes and a long cat tail, wearing a white top and dark shorts. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_face_icon
+```
+Tiny pixel art face icon of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pitou_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Neferpitou from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #d8a0ff blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Shaiapouf
+
+### pouf_ref_sheet
+```
+Pixel art character model sheet of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### pouf_idle
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_walk
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_dash
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_jump
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_crouch
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_block
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_hit
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_knockdown
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_light_combo
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 9 frames in one horizontal row: three quick attacks: Wing Flick (3 frames), Backhand (3 frames), High Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_heavy
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 10 frames in one horizontal row: Wing Slash with a big wind-up (5 frames), then Rising Wing, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_heavy_forward
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 6 frames in one horizontal row: Gliding Slash: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_crouch_attacks
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 9 frames in one horizontal row: Low Kick while crouching (4 frames), then Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_air_attacks
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 8 frames in one horizontal row: all in mid-air: Air Wing (4 frames), then Diving Wing coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_beelzebub_swarm
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 4 frames in one horizontal row: performing Beelzebub Swarm, one of their signature special moves, faithful to how it looks in the anime. A thrown or created attack is drawn leaving the body. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_beelzebub_swarm_projectile
+```
+Pixel art sprite animation strip of the Beelzebub Swarm attack effect used by Shaiapouf in the 2011 Hunter x Hunter anime, exactly matching the anime look. 4 frames in one horizontal row, the effect alone (no character), looping, seen from the side moving right. Nintendo DS anime fighting game pixel art style, clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_wing_dash
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 5 frames in one horizontal row: performing Wing Dash, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_spiritual_message_answer
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 5 frames in one horizontal row: performing Spiritual Message: Answer, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_rising_wings
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 5 frames in one horizontal row: performing Rising Wings, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_spiritual_message
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 4 frames in one horizontal row: performing Spiritual Message, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_grab
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 6 frames in one horizontal row: Wing Wrap: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_dizzy
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_ren
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ffd0f0, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_ken
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ffd0f0 covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_ko
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 6 frames in one horizontal row: Ko: Wing Strike: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_hatsu
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 4 frames in one horizontal row: their Hatsu, Beelzebub: Clone Strike, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_max_hatsu
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 7 frames in one horizontal row: their strongest technique, Cocoon of Scales, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_win
+```
+Pixel art sprite animation strip of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit; tall, slender. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_portrait
+```
+Pixel art bust portrait of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: an elegant Chimera Ant royal guard with long wavy blond hair, antennae and butterfly-like wings on his back, wearing a white suit. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_face_icon
+```
+Tiny pixel art face icon of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### pouf_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Shaiapouf from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ffd0f0 blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Youpi
+
+### youpi_ref_sheet
+```
+Pixel art character model sheet of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### youpi_idle
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_walk
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_dash
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_jump
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_crouch
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_block
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_hit
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_knockdown
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_light_combo
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 9 frames in one horizontal row: three quick attacks: Hammer Jab (3 frames), Backfist (3 frames), Stomp (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_heavy
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 10 frames in one horizontal row: Giant Fist with a big wind-up (5 frames), then Rising Fist, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_heavy_forward
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 6 frames in one horizontal row: Charging Fist: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_crouch_attacks
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 9 frames in one horizontal row: Low Fist while crouching (4 frames), then Ground Pound along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_air_attacks
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 8 frames in one horizontal row: all in mid-air: Air Elbow (4 frames), then Body Drop coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_rage_burst
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 4 frames in one horizontal row: performing Rage Burst, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_body_charge
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 5 frames in one horizontal row: performing Body Charge, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_rising_fist
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 5 frames in one horizontal row: performing Rising Fist, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_grab
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 6 frames in one horizontal row: Crushing Grip: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_dizzy
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_ren
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ff5a5a, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_ken
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ff5a5a covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_ko
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 6 frames in one horizontal row: Ko: Giant Fist: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_hatsu
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 5 frames in one horizontal row: their Hatsu, Rage, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_max_hatsu
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 7 frames in one horizontal row: their strongest technique, Rage Blast, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_win
+```
+Pixel art sprite animation strip of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth; a giant, very broad and heavy. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_portrait
+```
+Pixel art bust portrait of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: a huge hulking Chimera Ant royal guard with a broad muscular body, small eyes, large ears and a wide mouth. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_face_icon
+```
+Tiny pixel art face icon of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### youpi_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Menthuthuyoupi from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ff5a5a blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Meruem
+
+### meruem_ref_sheet
+```
+Pixel art character model sheet of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### meruem_idle
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_walk
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_dash
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_jump
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_crouch
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_block
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_hit
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_knockdown
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_light_combo
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 9 frames in one horizontal row: three quick attacks: Quick Jab (3 frames), Palm Strike (3 frames), Tail Whip (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_heavy
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 10 frames in one horizontal row: King's Fist with a big wind-up (5 frames), then Rising Tail, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_heavy_forward
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 6 frames in one horizontal row: Tail Lunge: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_crouch_attacks
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 9 frames in one horizontal row: Low Tail while crouching (4 frames), then Tail Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_air_attacks
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 8 frames in one horizontal row: all in mid-air: Air Kick (4 frames), then Falling Tail coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_tail_strike
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 5 frames in one horizontal row: performing Tail Strike, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_royal_advance
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 5 frames in one horizontal row: performing Royal Advance, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_rising_tail
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 5 frames in one horizontal row: performing Rising Tail, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_grab
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 6 frames in one horizontal row: King's Grip: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_dizzy
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_ren
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #8affb0, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_ken
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #8affb0 covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_ko
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 6 frames in one horizontal row: Ko: Royal Fist: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_hatsu
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 4 frames in one horizontal row: their Hatsu, Aura Synthesis, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_max_hatsu
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 9 frames in one horizontal row: their strongest technique, Rage of the King, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_win
+```
+Pixel art sprite animation strip of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip; average height, lean but powerful. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_portrait
+```
+Pixel art bust portrait of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: the Chimera Ant King, a powerful humanoid with pale greenish skin, a hard green carapace covering the top of his head like a helmet, intense eyes and a long segmented tail with a sharp tip. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_face_icon
+```
+Tiny pixel art face icon of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### meruem_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Meruem from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #8affb0 blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## Bisky
+
+### bisky_ref_sheet
+```
+Pixel art character model sheet of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. Show four views in one row: front, right side, back, three-quarter. Neutral standing pose. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading with 2-3 tones per colour, limited palette. Flat pure magenta (#FF00FF) background, no text, no shadows.
+```
+
+### bisky_idle
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 6 frames in one horizontal row: fighting idle stance in their signature style, a gentle breathing bounce across the frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_walk
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 8 frames in one horizontal row: walking forward in fighting stance, a full looping walk cycle. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_dash
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 6 frames in one horizontal row: a fast forward dash, body leaning forward, small dust puffs at the feet. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_jump
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 5 frames in one horizontal row: crouch before jump, leaving the ground, rising with knees tucked, peak of the jump, falling and landing. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_crouch
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 3 frames in one horizontal row: going from standing into a low crouch, then holding a low crouching fighting stance. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_block
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 4 frames in one horizontal row: two frames of a standing block with forearms raised, two frames of a crouching block. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_hit
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 4 frames in one horizontal row: light hit recoil to the head, light hit recoil to the body, heavy hit recoil leaning far back, crouching hit recoil. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_knockdown
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 7 frames in one horizontal row: launched backward through the air, falling, hitting the ground, lying on their back, then getting back up in three frames. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_light_combo
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 9 frames in one horizontal row: three quick attacks: Jab (3 frames), Palm (3 frames), Spin Kick (3 frames), with motion lines on the striking limb. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_heavy
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 10 frames in one horizontal row: Power Punch with a big wind-up (5 frames), then Uppercut, a rising attack that launches upward (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_heavy_forward
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 6 frames in one horizontal row: Stepping Punch: a stepping forward attack with long reach. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_crouch_attacks
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 9 frames in one horizontal row: Low Jab while crouching (4 frames), then Sweep along the floor (5 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_air_attacks
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 8 frames in one horizontal row: all in mid-air: Air Kick (4 frames), then Hammer Fist coming down hard (4 frames). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_palm_blast
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 5 frames in one horizontal row: performing Palm Blast, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_dashing_fist
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 5 frames in one horizontal row: performing Dashing Fist, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_rising_fist
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 5 frames in one horizontal row: performing Rising Fist, one of their signature special moves, faithful to how it looks in the anime. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_grab
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 6 frames in one horizontal row: Hidden Grip: grabbing the opponent (not shown), pulling in, then throwing them. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_dizzy
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 4 frames in one horizontal row: dazed after a guard crush, swaying on wobbly legs, small stars circling the head. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_ren
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 4 frames in one horizontal row: charging Nen aura (Ren): a strong stance as a glowing aura flares up around the whole body in the colour #ffd0e8, pulsing bigger each frame. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_ken
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 2 frames in one horizontal row: a calm guarded stance with a steady thin layer of Nen aura in the colour #ffd0e8 covering the whole body (Ken). Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_ko
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 6 frames in one horizontal row: Ko: Hidden Strength: gathering all their Nen into one strike, then a devastating blow with a blinding flash. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_hatsu
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 4 frames in one horizontal row: their Hatsu, Magical Esthetician, faithful to how it looks in the anime, with dramatic Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_max_hatsu
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 7 frames in one horizontal row: their strongest technique, True Form, at full power, with huge Nen effects. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_win
+```
+Pixel art sprite animation strip of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons; short, small. 6 frames in one horizontal row: a victory pose in character. Side view facing right. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Same scale and ground line. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_portrait
+```
+Pixel art bust portrait of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: a woman who looks like a small young girl, with long blonde hair in twin pigtails, wearing a frilly pink dress with ribbons. Head and shoulders, three-quarter view facing right, for a fighting game character select screen. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading, limited palette. Portrait aspect ratio 2:3. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_face_icon
+```
+Tiny pixel art face icon of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design, for a fighting game health bar. Face only, three-quarter view facing right, very readable at 32 by 24 pixels. Clean dark outlines, limited palette. Flat pure magenta (#FF00FF) background, no text.
+```
+
+### bisky_hatsu_cutin
+```
+Dramatic anime fighting game ultimate cut-in banner, pixel art, of Biscuit Krueger from the 2011 Hunter x Hunter anime, exactly matching the anime design: close-up of the face with an intense expression, Nen aura in the colour #ffd0e8 blazing around them, speed lines. Wide banner, aspect ratio 13:5. Nintendo DS anime fighting game pixel art style, clean dark outlines, cel shading. No text.
+```
+
+---
+
+## More stages
+
+### stage_meteor_city
+```
+Pixel art 2D fighting game stage background of Meteor City from the 2011 Hunter x Hunter anime, exactly matching the anime's look: endless hills of junk and garbage under a hazy yellow-grey sky, crumbling concrete towers, old tyres and rusted car shells. Side-on view with a flat floor running across the bottom fifth of the image, nobody in the scene. Wide format 16:9, designed to scroll horizontally. Nintendo DS anime fighting game pixel art style, clean outlines, limited palette. No text.
+```
+
+### stage_hideout
+```
+Pixel art 2D fighting game stage background of the Phantom Troupe hideout from the 2011 Hunter x Hunter anime Yorknew City arc, exactly matching the anime's look: the inside of an abandoned ruined building, cracked concrete pillars, holes in the walls showing a night sky with the moon, rubble on the floor. Side-on view with a flat floor running across the bottom fifth of the image, nobody in the scene. Wide format 16:9, designed to scroll horizontally. Nintendo DS anime fighting game pixel art style, clean outlines, limited palette. No text.
+```
+
+### stage_greed_island
+```
+Pixel art 2D fighting game stage background of the grasslands of Greed Island from the 2011 Hunter x Hunter anime, exactly matching the anime's look: rolling green hills, a dirt path, scattered trees, rocky mountains in the distance and a bright blue sky with white clouds. Side-on view with a flat floor running across the bottom fifth of the image, nobody in the scene. Wide format 16:9, designed to scroll horizontally. Nintendo DS anime fighting game pixel art style, clean outlines, limited palette. No text.
+```
+
+### stage_ant_nest
+```
+Pixel art 2D fighting game stage background of the Chimera Ant nest in the NGL jungle from the 2011 Hunter x Hunter anime, exactly matching the anime's look: a dark dense jungle with hanging vines and huge tree trunks, a giant earthen ant nest mound towering in the background, a gloomy green dusk sky. Side-on view with a flat floor running across the bottom fifth of the image, nobody in the scene. Wide format 16:9, designed to scroll horizontally. Nintendo DS anime fighting game pixel art style, clean outlines, limited palette. No text.
 ```
 
 ## Effects and UI

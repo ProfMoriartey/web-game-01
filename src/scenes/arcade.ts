@@ -26,22 +26,24 @@ export interface Ladder {
   continues: number;
 }
 
-const BOSS = 'netero';
+const BOSS = 'meruem';
+/** Fights before the boss. */
+const LADDER_FIGHTS = 7;
 
 /** Arcade: a ladder of CPU fights, harder each time, ending with a boss. */
 export class ArcadeScene implements Scene {
   private t = 0;
   private sel = 0;
 
-  /** Builds a new ladder: every other fighter once, Netero last (Uvogin if you are Netero). */
+  /** Builds a new ladder: seven random opponents, then Meruem (Netero if you are Meruem). */
   static start(s: Services, player: string, random: () => number = Math.random): ArcadeScene {
-    const boss = player === BOSS ? 'uvogin' : BOSS;
+    const boss = player === BOSS ? 'netero' : BOSS;
     const others = ROSTER_ORDER.filter((id) => id !== player && id !== boss);
     for (let i = others.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [others[i], others[j]] = [others[j] as string, others[i] as string];
     }
-    const order = [...others, boss];
+    const order = [...others.slice(0, LADDER_FIGHTS), boss];
     const fights = order.map((opponent, i) => ({
       opponent,
       stage: STAGE_ORDER[Math.floor(random() * STAGE_ORDER.length)] ?? 'heavensArena',

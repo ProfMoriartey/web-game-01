@@ -78,7 +78,8 @@ function hitFields(h: Obj, path: string): void {
   int(h.damage, `${path}.damage`, 0);
   oneOf(h.guard, GUARDS, `${path}.guard`);
   for (const k of ['hitstun', 'blockstun', 'hitstop'] as const) int(h[k], `${path}.${k}`, 0);
-  num(h.push, `${path}.push`, 0);
+  // Negative push pulls the target in (Shizuku's Blinky).
+  num(h.push, `${path}.push`);
   if (h.tag !== undefined) int(h.tag, `${path}.tag`, 1);
   if (h.guardBreak !== undefined && typeof h.guardBreak !== 'boolean')
     fail(`${path}.guardBreak`, 'expected true or false');
@@ -121,7 +122,19 @@ function validateMove(m: Obj, path: string): void {
     int(i.ticks, `${path}.install.ticks`, 1);
     int(i.damage, `${path}.install.damage`, 1);
     int(i.drain, `${path}.install.drain`, 0);
+    if (i.armor !== undefined && typeof i.armor !== 'boolean')
+      fail(`${path}.install.armor`, 'expected true or false');
   }
+  if (m.counter !== undefined) {
+    const c = obj(m.counter, `${path}.counter`);
+    const [a, b] = tuple(c.frames, 2, `${path}.counter.frames`) as [number, number];
+    if (a < 0 || b < a || b >= frames)
+      fail(`${path}.counter.frames`, `must be within frames 0-${frames - 1}`);
+    oneOf(c.into, MOVE_IDS, `${path}.counter.into`);
+  }
+  if (m.followUp !== undefined && typeof m.followUp !== 'boolean')
+    fail(`${path}.followUp`, 'expected true or false');
+  if (m.heal !== undefined) int(m.heal, `${path}.heal`, 1);
   if (m.pull !== undefined) num(m.pull, `${path}.pull`, 0.5);
   if (m.steal !== undefined && typeof m.steal !== 'boolean')
     fail(`${path}.steal`, 'expected true or false');
@@ -168,6 +181,9 @@ export function validateFighter(data: unknown, file = 'fighter'): FighterDef {
   for (const [id, m] of Object.entries(moves)) {
     oneOf(id, MOVE_IDS, `${file}.moves`);
     validateMove(obj(m, `${file}.moves.${id}`), `${file}.moves.${id}`);
+    const into = (m as { counter?: { into?: string } }).counter?.into;
+    if (into && !(into in moves))
+      fail(`${file}.moves.${id}.counter.into`, `no move called ${into} in this fighter`);
   }
   return d as unknown as FighterDef;
 }

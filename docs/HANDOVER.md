@@ -4,9 +4,9 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Current state
 
-- **Phase:** M7 done; every milestone in `PLAN.md` is complete. The game is feature-complete with placeholder art: 8 fighters, 5 stages, Arcade, Versus, Versus CPU, Online, Training, Options with key remapping.
-- **Current focus:** real art (owner), the cross-internet online test, then the "After M7" list in `PLAN.md`
-- **Last updated:** 2026-12-03
+- **Phase:** M8 done. The game is feature-complete with placeholder art: 24 fighters (Hunters, the whole Phantom Troupe, the Chimera Ant King and his royal guards, Bisky), 9 stages, Arcade, Versus, Versus CPU, Online, Training, Options with key remapping.
+- **Current focus:** real art (owner), the cross-internet online test, then the "Next" list in `PLAN.md`
+- **Last updated:** 2026-12-04
 
 ## Next steps
 
@@ -14,7 +14,7 @@ The running record of where the project stands. Update it at the end of every wo
 2. Owner: set up the home server (`docs/HOSTING.md`) and play one online match across the internet; report ping, rollbacks, any desync.
 3. Once real sprites are in: check anchors and hitboxes in the editor, then a look-and-feel pass (hit sparks, cut-ins, stage art).
 4. Balance from real matches; `npm run balance` after every data change to catch big swings.
-5. More fighters (Feitan, Knuckle, Morel, Pitou, Illumi; Meruem as secret arcade boss) when the owner wants them.
+5. More fighters if the owner wants them (Knuckle, Morel, Illumi).
 
 ## Decisions
 
@@ -78,8 +78,22 @@ The running record of where the project stands. Update it at the end of every wo
 | 2026-12-03 | Tall fighters' normals keep 40% of their extra size as extra reach | Full scaling gave Uvogin nearly double Gon's reach (96% CPU win rate) |
 | 2026-12-03 | Balance checked with a CPU round robin at Expert; target: nobody far outside 30–70% | A cheap, repeatable guard against big outliers until real players weigh in |
 | 2026-12-03 | No performance work needed (0.6 ms of a 16.7 ms frame) | Measured on the busiest stage with the biggest fighter |
+| 2026-12-04 | Roster grows to 24: the whole Phantom Troupe (Hisoka and Kalluto both in), Meruem and his three royal guards, Bisky | Owner's request |
+| 2026-12-04 | New generic mechanics: counter stances (`counter` + `followUp`), healing (`heal`), armored power-ups (`install.armor`), pulling hits (negative `push`) | Gives the new cast distinct kits without per-fighter engine code |
+| 2026-12-04 | Counter stances catch every hit except throws and unblockables; the answer can't be stolen | Throws stay the answer to a stance; keeps Skill Hunter simple |
+| 2026-12-04 | Arcade is now 7 random opponents, then Meruem (Netero for Meruem players) | 23 fights in a row would be too long |
+| 2026-12-04 | Character select is a 6×4 grid of head-and-shoulders cards | 24 full-body cards don't fit at 640×360 |
 
 ## Session log
+
+### 2026-12-04: M8, Phantom Troupe, Chimera Ants and Bisky
+- 16 new fighters, built from the shared move template with their own signature moves, sizes and colours: Bisky; Nobunaga, Feitan, Machi, Phinks, Shalnark, Franklin, Shizuku, Pakunoda, Bonolenov, Kortopi, Kalluto; Neferpitou, Shaiapouf, Youpi, Meruem. Placeholder sprites for all.
+- Engine: counter stances, healing, armored power-ups, pulling hits; validator checks the new fields (a counter must name an existing move).
+- CPU: sometimes answers an attack with a counter stance, winds up power-ups from far away, heals when hurt and far away, and no longer wastes a healing Hatsu in combos.
+- Character select is a 6×4 grid; Arcade is 8 fights ending with Meruem.
+- Four new stages with their own music: Troupe hideout, Meteor City, Greed Island, NGL ant nest. All 9 stages verified to paint every pixel.
+- `ART_PROMPTS.md`: 471 new prompts (16 fighters, 4 stages), milestone M8. `npm run frame-data` now reads the roster from the fighter index.
+- Balance, 2208 CPU matches: first run had Youpi at 90% and Feitan, Pakunoda, Kortopi under 22%; after tuning the spread is 30–69% (Uvogin top, Machi bottom). 10 new tests (165 in all).
 
 ### 2026-12-04: Stage trail fix
 - Fixed fighters leaving a trail on York New and the Palace: both stages left a strip of screen unpainted (rows 240–262 and 200–210), so old frames showed through. The stage painter now clears the whole screen first, and both skies reach down to the wall behind them.
@@ -178,7 +192,8 @@ None right now.
 
 - All sprites and stages are script-drawn placeholders until the art arrives.
 - Chrollo shows his own special animation while using a stolen move (the stolen move's sprite isn't in his sheet).
-- Balance is only checked CPU against CPU; Killua and Chrollo are the weakest in the CPU's hands.
+- Balance is only checked CPU against CPU; Machi, Pakunoda, Shalnark and Feitan are the weakest in the CPU's hands, Uvogin and Gon the strongest.
+- Character descriptions in the M8 prompts are kept to features that are sure; attach anime screenshots as references (step 2 of the prompt guide), especially for the Chimera Ants.
 - Frame advantage for projectiles hit from far away reads large (it measures recovery, not distance); fine for now.
 - Some older Safari versions can't play Ogg; the game falls back to `.mp3`, which may add a tiny gap at the music loop point.
 - Gamepad buttons can't be remapped yet (only keyboard keys can, in Options → Controls).

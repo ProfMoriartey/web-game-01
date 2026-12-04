@@ -11,10 +11,12 @@ import { StageSelectScene } from './stageSelect';
 
 export type SelectMode = 'versus' | 'training' | 'cpu' | 'arcade';
 
-const CARD_W = 64;
-const CARD_H = 72;
-const GAP = 8;
-const PER_ROW = 8;
+const CARD_W = 40;
+const CARD_H = 44;
+const GAP = 4;
+/** Rows of six: Hunters, then the Phantom Troupe, then the Chimera Ants. */
+const PER_ROW = 6;
+const GRID_TOP = 48;
 
 const TITLES: Record<SelectMode, [string, string]> = {
   versus: ['CHOOSE YOUR HUNTER', 'CHOOSE YOUR HUNTER'],
@@ -174,11 +176,12 @@ export class CharacterSelectScene implements Scene {
     const left = Math.round((SCREEN_WIDTH - gridW) / 2);
     this.roster.forEach((f, i) => {
       const x = left + (i % PER_ROW) * (CARD_W + GAP);
-      const y = 56 + Math.floor(i / PER_ROW) * (CARD_H + GAP);
+      const y = GRID_TOP + Math.floor(i / PER_ROW) * (CARD_H + GAP);
       drawPanel(ctx, x, y, CARD_W, CARD_H);
+      // Head and shoulders: the idle pose with the top of the head near the top of the card.
       ctx.save();
       ctx.beginPath();
-      ctx.rect(x + 1, y + 1, CARD_W - 2, CARD_H - 16);
+      ctx.rect(x + 1, y + 1, CARD_W - 2, CARD_H - 2);
       ctx.clip();
       drawFighterAnim(
         ctx,
@@ -187,19 +190,11 @@ export class CharacterSelectScene implements Scene {
         'idle',
         0,
         x + CARD_W / 2,
-        y + CARD_H - 16,
+        y + 5 + f.height,
         1,
         1,
       );
       ctx.restore();
-      drawText(
-        ctx,
-        f.name.toUpperCase().slice(0, 9),
-        x + CARD_W / 2,
-        y + CARD_H - 12,
-        COLORS.text,
-        { align: 'center' },
-      );
       for (const side of sides) {
         if (this.cursor[side] !== i) continue;
         if (!this.locked[side] && Math.floor(this.t / 10) % 3 === 0) continue;
@@ -210,17 +205,18 @@ export class CharacterSelectScene implements Scene {
         drawText(
           ctx,
           side === 0 ? '1P' : '2P',
-          side === 0 ? x + 4 : x + CARD_W - 17,
-          y + 6,
+          side === 0 ? x + 3 : x + CARD_W - 14,
+          y + CARD_H - 10,
           side === 0 ? COLORS.p1 : COLORS.p2,
+          { shadow: '#000000' },
         );
       }
     });
     drawHint(
       ctx,
       this.single
-        ? 'PLAYER 1: LEFT/RIGHT TO CHOOSE, LIGHT TO PICK, HEAVY TO GO BACK'
-        : 'EACH PLAYER: LEFT/RIGHT TO CHOOSE, LIGHT TO PICK, HEAVY TO CHANGE',
+        ? 'PLAYER 1: MOVE TO CHOOSE, LIGHT TO PICK, HEAVY TO GO BACK'
+        : 'EACH PLAYER: MOVE TO CHOOSE, LIGHT TO PICK, HEAVY TO CHANGE',
     );
   }
 }

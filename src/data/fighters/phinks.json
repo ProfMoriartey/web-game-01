@@ -1,0 +1,794 @@
+{
+  "id": "phinks",
+  "name": "Phinks",
+  "nen": "Enhancer",
+  "color": "#202a4a",
+  "aura": "#ffd28a",
+  "health": 980,
+  "height": 67,
+  "crouchHeight": 45,
+  "width": 14,
+  "walk": 1.7,
+  "back": 1.4,
+  "dash": 4.6,
+  "backdash": [
+    3.6,
+    2.6
+  ],
+  "jump": [
+    2.3,
+    7.2
+  ],
+  "gravity": 0.38,
+  "moves": {
+    "lightA": {
+      "name": "Jab",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        3,
+        2,
+        3,
+        3,
+        5
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            35,
+            30,
+            16
+          ],
+          "damage": 30,
+          "guard": "mid",
+          "hitstun": 14,
+          "blockstun": 9,
+          "push": 5,
+          "hitstop": 6
+        }
+      ],
+      "chain": [
+        "lightB",
+        "crouchLight",
+        "heavy",
+        "heavyFwd",
+        "heavyUp",
+        "crouchHeavy"
+      ],
+      "cancelable": true
+    },
+    "lightB": {
+      "name": "Hook",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        3,
+        3,
+        3,
+        7
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            1
+          ],
+          "box": [
+            4,
+            32,
+            35,
+            16
+          ],
+          "damage": 34,
+          "guard": "mid",
+          "hitstun": 16,
+          "blockstun": 10,
+          "push": 6,
+          "hitstop": 7
+        }
+      ],
+      "chain": [
+        "lightC",
+        "heavy",
+        "heavyFwd",
+        "heavyUp",
+        "crouchHeavy"
+      ],
+      "cancelable": true
+    },
+    "lightC": {
+      "name": "Knee",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        4,
+        3,
+        4,
+        4,
+        8
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            21,
+            38,
+            29
+          ],
+          "damage": 50,
+          "guard": "mid",
+          "hitstun": 18,
+          "blockstun": 12,
+          "push": 18,
+          "hitstop": 9
+        }
+      ],
+      "cancelable": true
+    },
+    "heavy": {
+      "name": "Haymaker",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        5,
+        4,
+        3,
+        4,
+        6,
+        8
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            6,
+            32,
+            45,
+            21
+          ],
+          "damage": 72,
+          "guard": "mid",
+          "hitstun": 21,
+          "blockstun": 14,
+          "push": 20,
+          "hitstop": 11
+        }
+      ],
+      "cancelable": true
+    },
+    "heavyFwd": {
+      "name": "Stepping Hook",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        6,
+        4,
+        3,
+        4,
+        8,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            6,
+            24,
+            40,
+            27
+          ],
+          "damage": 66,
+          "guard": "mid",
+          "hitstun": 20,
+          "blockstun": 13,
+          "push": 16,
+          "hitstop": 10
+        }
+      ],
+      "motion": [
+        [
+          1,
+          2.4,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "cancelable": true
+    },
+    "heavyUp": {
+      "name": "Uppercut",
+      "kind": "normal",
+      "stance": "stand",
+      "durations": [
+        4,
+        4,
+        3,
+        4,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            0,
+            35,
+            33,
+            51
+          ],
+          "damage": 60,
+          "guard": "mid",
+          "hitstun": 22,
+          "blockstun": 12,
+          "push": 6,
+          "hitstop": 10,
+          "launch": [
+            0.6,
+            6.4
+          ]
+        }
+      ],
+      "cancelable": true
+    },
+    "crouchLight": {
+      "name": "Low Jab",
+      "kind": "normal",
+      "stance": "crouch",
+      "durations": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            6,
+            0,
+            33,
+            12
+          ],
+          "damage": 24,
+          "guard": "low",
+          "hitstun": 12,
+          "blockstun": 8,
+          "push": 8,
+          "hitstop": 6
+        }
+      ],
+      "chain": [
+        "crouchLight",
+        "lightB",
+        "crouchHeavy"
+      ],
+      "cancelable": true
+    },
+    "crouchHeavy": {
+      "name": "Low Sweep",
+      "kind": "normal",
+      "stance": "crouch",
+      "durations": [
+        6,
+        3,
+        4,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            6,
+            0,
+            48,
+            12
+          ],
+          "damage": 62,
+          "guard": "low",
+          "hitstun": 20,
+          "blockstun": 12,
+          "push": 14,
+          "hitstop": 10,
+          "knockdown": true,
+          "launch": [
+            1.2,
+            2.6
+          ]
+        }
+      ],
+      "cancelable": true
+    },
+    "airLight": {
+      "name": "Air Knee",
+      "kind": "normal",
+      "stance": "air",
+      "durations": [
+        3,
+        4,
+        6,
+        6
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            0,
+            -4,
+            33,
+            32
+          ],
+          "damage": 40,
+          "guard": "high",
+          "hitstun": 16,
+          "blockstun": 10,
+          "push": 8,
+          "hitstop": 8
+        }
+      ],
+      "chain": [
+        "airHeavy"
+      ],
+      "cancelable": true
+    },
+    "airHeavy": {
+      "name": "Hammer Fist",
+      "kind": "normal",
+      "stance": "air",
+      "durations": [
+        5,
+        3,
+        4,
+        8
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            -12,
+            38,
+            38
+          ],
+          "damage": 64,
+          "guard": "high",
+          "hitstun": 18,
+          "blockstun": 12,
+          "push": 12,
+          "hitstop": 10
+        }
+      ],
+      "landLag": 6
+    },
+    "specialN": {
+      "name": "Straight Punch",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        6,
+        3,
+        3,
+        4,
+        14
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            6,
+            20,
+            46,
+            22
+          ],
+          "damage": 92,
+          "guard": "mid",
+          "hitstun": 22,
+          "blockstun": 14,
+          "push": 22,
+          "hitstop": 12,
+          "knockdown": true,
+          "launch": [
+            2.8,
+            3.4
+          ]
+        }
+      ]
+    },
+    "specialF": {
+      "name": "Dashing Hook",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        7,
+        3,
+        3,
+        4,
+        14
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            8,
+            18,
+            42,
+            24
+          ],
+          "damage": 88,
+          "guard": "mid",
+          "hitstun": 22,
+          "blockstun": 14,
+          "push": 20,
+          "hitstop": 12,
+          "knockdown": true,
+          "launch": [
+            2.8,
+            3.6
+          ]
+        }
+      ],
+      "motion": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    "specialU": {
+      "name": "Rising Uppercut",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        3,
+        3,
+        4,
+        6,
+        14
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            -4,
+            0,
+            28,
+            86
+          ],
+          "damage": 80,
+          "guard": "mid",
+          "hitstun": 24,
+          "blockstun": 16,
+          "push": 8,
+          "hitstop": 11,
+          "launch": [
+            1,
+            7
+          ]
+        }
+      ],
+      "invuln": [
+        0,
+        1
+      ]
+    },
+    "specialD": {
+      "name": "Arm Spin",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        4,
+        6,
+        6,
+        6,
+        6,
+        8
+      ],
+      "hits": [],
+      "install": {
+        "ticks": 300,
+        "damage": 115,
+        "drain": 0
+      }
+    },
+    "ko": {
+      "name": "Ko: Ripper Cyclotron",
+      "kind": "special",
+      "stance": "stand",
+      "durations": [
+        12,
+        4,
+        3,
+        3,
+        8,
+        18
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            8,
+            16,
+            40,
+            26
+          ],
+          "damage": 85,
+          "guard": "mid",
+          "hitstun": 26,
+          "blockstun": 18,
+          "push": 24,
+          "hitstop": 18,
+          "guardBreak": true,
+          "knockdown": true,
+          "launch": [
+            3.4,
+            4.2
+          ]
+        }
+      ],
+      "spendAll": true,
+      "motion": [
+        [
+          2,
+          2.5,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    "hatsu": {
+      "name": "Ripper Cyclotron",
+      "kind": "hatsu",
+      "stance": "stand",
+      "durations": [
+        10,
+        4,
+        3,
+        3,
+        6,
+        22
+      ],
+      "hits": [
+        {
+          "frames": [
+            2,
+            3
+          ],
+          "box": [
+            6,
+            16,
+            52,
+            40
+          ],
+          "damage": 270,
+          "guard": "mid",
+          "hitstun": 32,
+          "blockstun": 20,
+          "push": 30,
+          "hitstop": 22,
+          "knockdown": true,
+          "launch": [
+            4.6,
+            5
+          ]
+        }
+      ],
+      "cost": 100,
+      "superFreeze": 50,
+      "invuln": [
+        0,
+        2
+      ],
+      "motion": [
+        [
+          1,
+          3.5,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    "maxHatsu": {
+      "name": "Ripper Cyclotron: Full Spin",
+      "kind": "hatsu",
+      "stance": "stand",
+      "durations": [
+        14,
+        6,
+        4,
+        3,
+        3,
+        6,
+        30
+      ],
+      "hits": [
+        {
+          "frames": [
+            3,
+            4
+          ],
+          "box": [
+            6,
+            10,
+            64,
+            60
+          ],
+          "damage": 390,
+          "guard": "mid",
+          "hitstun": 40,
+          "blockstun": 24,
+          "push": 28,
+          "hitstop": 22,
+          "guardBreak": true,
+          "knockdown": true,
+          "launch": [
+            5.5,
+            6
+          ]
+        }
+      ],
+      "cost": 200,
+      "superFreeze": 70,
+      "armor": [
+        0,
+        2
+      ],
+      "motion": [
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "invuln": [
+        0,
+        4
+      ]
+    },
+    "grab": {
+      "name": "Collar Grab",
+      "kind": "throw",
+      "stance": "stand",
+      "durations": [
+        4,
+        2,
+        3,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            0,
+            12,
+            18,
+            30
+          ],
+          "damage": 0,
+          "guard": "unblockable",
+          "hitstun": 0,
+          "blockstun": 0,
+          "push": 0,
+          "hitstop": 0
+        }
+      ],
+      "grab": {
+        "damage": 115,
+        "hold": 30,
+        "launch": [
+          3,
+          4.2
+        ]
+      }
+    },
+    "grabBack": {
+      "name": "Body Slam",
+      "kind": "throw",
+      "stance": "stand",
+      "durations": [
+        4,
+        2,
+        3,
+        6,
+        10
+      ],
+      "hits": [
+        {
+          "frames": [
+            1,
+            2
+          ],
+          "box": [
+            0,
+            12,
+            18,
+            30
+          ],
+          "damage": 0,
+          "guard": "unblockable",
+          "hitstun": 0,
+          "blockstun": 0,
+          "push": 0,
+          "hitstop": 0
+        }
+      ],
+      "grab": {
+        "damage": 115,
+        "hold": 30,
+        "launch": [
+          2.4,
+          4.6
+        ],
+        "swap": true
+      }
+    }
+  }
+}

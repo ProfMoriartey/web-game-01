@@ -42,6 +42,10 @@ export type MusicName =
   | 'yorknew'
   | 'whale_island'
   | 'palace'
+  | 'meteor_city'
+  | 'hideout'
+  | 'greed_island'
+  | 'ant_nest'
   | 'victory';
 
 export interface AudioSettings {

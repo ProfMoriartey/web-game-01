@@ -35,7 +35,33 @@ export const STAGES: Record<string, StageDef> = {
     layers: [],
   },
   palace: { id: 'palace', name: 'East Gorteau Palace', width: 960, music: 'palace', layers: [] },
+  meteorCity: {
+    id: 'meteorCity',
+    name: 'Meteor City',
+    width: 940,
+    music: 'meteor_city',
+    layers: [],
+  },
+  hideout: { id: 'hideout', name: 'Troupe Hideout', width: 820, music: 'hideout', layers: [] },
+  greedIsland: {
+    id: 'greedIsland',
+    name: 'Greed Island',
+    width: 1000,
+    music: 'greed_island',
+    layers: [],
+  },
+  antNest: { id: 'antNest', name: 'NGL Ant Nest', width: 900, music: 'ant_nest', layers: [] },
 };
 
 /** Stage select order. */
-export const STAGE_ORDER = ['heavensArena', 'trickTower', 'yorknew', 'whaleIsland', 'palace'];
+export const STAGE_ORDER = [
+  'heavensArena',
+  'trickTower',
+  'yorknew',
+  'hideout',
+  'meteorCity',
+  'whaleIsland',
+  'greedIsland',
+  'antNest',
+  'palace',
+];

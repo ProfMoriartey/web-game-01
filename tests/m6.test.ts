@@ -23,8 +23,9 @@ const hitsBy = (events: GameEvent[], side: 0 | 1): number[] =>
   events.flatMap((e) => (e.type === 'hit' && e.attacker === side ? [e.damage] : []));
 
 describe('roster', () => {
-  it('has the eight starter fighters, each valid with a matching sprite sheet', () => {
-    expect(ROSTER_ORDER).toHaveLength(8);
+  it('has all 24 fighters, each valid with a matching sprite sheet', () => {
+    expect(ROSTER_ORDER).toHaveLength(24);
+    expect(new Set(ROSTER_ORDER).size).toBe(24);
     for (const id of ROSTER_ORDER) {
       expect(FIGHTERS[id], id).toBeDefined();
       expect(SHEETS[id], id).toBeDefined();
@@ -163,8 +164,8 @@ describe('Netero: fast hands', () => {
 });
 
 describe('stages', () => {
-  it('five stages with music and widths that fit the camera', () => {
-    expect(STAGE_ORDER).toHaveLength(5);
+  it('nine stages with music and widths that fit the camera', () => {
+    expect(STAGE_ORDER).toHaveLength(9);
     for (const id of STAGE_ORDER) {
       expect(STAGES[id]!.width).toBeGreaterThanOrEqual(640);
       expect(STAGES[id]!.music).toBeTruthy();

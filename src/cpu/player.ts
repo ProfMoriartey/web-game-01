@@ -142,7 +142,7 @@ export class CpuPlayer {
     }
 
     // Defence first: a planned action is dropped when an attack needs blocking.
-    const defence = this.defend(me, opp, od, back, dist, state);
+    const defence = this.defend(me, d, opp, od, back, dist, state);
     if (defence !== null) return defence;
     if (this.queue.length) return this.queue.shift() ?? 0;
 
@@ -193,6 +193,7 @@ export class CpuPlayer {
   /** Blocks attacks it has noticed, low or high as needed; returns null if not defending. */
   private defend(
     me: FighterState,
+    d: Fighter,
     opp: FighterState,
     od: Fighter,
     back: number,
@@ -220,6 +221,18 @@ export class CpuPlayer {
       canBlock &&
       ((move && near && noticed && this.blocking) || (threats && this.chance(this.level.block)))
     ) {
+      // A counter stance (Nobunaga, Feitan, Shaiapouf) catches the attack instead, sometimes.
+      if (
+        move &&
+        me.mode !== 'blockstun' &&
+        d.moves.specialD?.counter &&
+        !move.grab &&
+        this.chance(this.level.block * 0.35)
+      ) {
+        this.queue = [];
+        this.press(Down | Special, 2, 4);
+        return this.queue.shift() ?? 0;
+      }
       const low = move?.hits.some((h) => h.guard === 'low') === true;
       const overhead = opp.y > 0 || move?.hits.some((h) => h.guard === 'high') === true;
       this.queue = [];
@@ -264,10 +277,19 @@ export class CpuPlayer {
       return;
     }
 
+    // Healing Hatsu (Machi, Neferpitou, Bisky): from a safe distance when hurt.
+    const heals = Boolean(d.moves.hatsu?.heal && !d.moves.hatsu.hits.length);
+    if (heals && me.aura >= 100 && dist > 140 && me.health < d.health * 0.6 && this.chance(0.5))
+      return this.press(Hatsu, 2, 10);
+    // Power-ups on down + special (Phinks, Bonolenov): wind up from far away.
+    const powerUp = d.moves.specialD?.install && !d.moves.specialD.counter;
+    if (powerUp && me.install === 0 && dist > 150 && this.chance(0.4))
+      return this.press(Down | Special, 2, 12);
+
     // Nen: Hatsu or Ko when it's likely to land, Ren from far away.
     if (me.aura >= 100 && dist < 60 && this.chance(this.level.nen * 0.25)) {
       if (me.aura >= 200 && has('maxHatsu') && this.chance(0.5)) return this.press(MaxHatsu, 2, 10);
-      if (has('hatsu') && this.chance(0.6)) return this.press(Hatsu, 2, 10);
+      if (has('hatsu') && !heals && this.chance(0.6)) return this.press(Hatsu, 2, 10);
       if (has('ko')) return this.press(Heavy | Special, 2, 10);
     }
     if (dist > 220 && me.aura < 300 && this.chance(this.level.nen * 0.2)) {
@@ -327,7 +349,8 @@ export class CpuPlayer {
     if (this.chance(this.level.combo)) steps.push(Light);
     if (this.chance(this.level.combo)) steps.push(d.moves.specialF ? fwd | Special : Heavy);
     for (const s of steps) this.press(s, 2, 5);
-    if (me.aura >= 100 && d.moves.hatsu && this.chance(this.level.nen * 0.4))
+    const hatsu = d.moves.hatsu;
+    if (me.aura >= 100 && hatsu && !hatsu.heal && this.chance(this.level.nen * 0.4))
       this.press(Hatsu, 2, 6);
   }
 

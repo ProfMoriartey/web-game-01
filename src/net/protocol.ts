@@ -1,7 +1,7 @@
 import { ALL_BUTTONS } from '../sim/input';
 
 /** Bump when online play changes in a way older builds can't follow. */
-export const NET_VERSION = 2;
+export const NET_VERSION = 3;
 
 export type NetMessage =
   | { type: 'hello'; version: number }

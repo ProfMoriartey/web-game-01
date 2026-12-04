@@ -2,16 +2,35 @@ import { compileFighter } from '../../sim/compile';
 import type { Fighter, FighterDef, SheetDef } from '../../sim/types';
 import { validateFighter, validateSheet } from '../validate';
 
-/** Character select order. Every fighter needs `<id>.json` here and `../sprites/<id>.json`. */
+/**
+ * Character select order, in rows of six: Hunters, the Phantom Troupe, then the Chimera Ants.
+ * Every fighter needs `<id>.json` here and `../sprites/<id>.json`.
+ */
 export const ROSTER_ORDER = [
   'gon',
   'killua',
   'kurapika',
   'leorio',
-  'hisoka',
+  'bisky',
+  'netero',
   'chrollo',
   'uvogin',
-  'netero',
+  'nobunaga',
+  'feitan',
+  'machi',
+  'phinks',
+  'shalnark',
+  'franklin',
+  'shizuku',
+  'pakunoda',
+  'bonolenov',
+  'kortopi',
+  'hisoka',
+  'kalluto',
+  'pitou',
+  'pouf',
+  'youpi',
+  'meruem',
 ];
 
 const defFiles = import.meta.glob<unknown>('./*.json', { eager: true, import: 'default' });

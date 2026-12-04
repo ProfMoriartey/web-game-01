@@ -115,6 +115,20 @@ export interface MoveDef {
   steal?: boolean;
   /** Makes the move a throw: on contact the target is held, then released with damage. */
   grab?: GrabDef;
+  /**
+   * Counter stance: a hit landing between these frames does no damage and the fighter answers
+   * with the `into` move at once (Nobunaga's iai, Feitan's Pain Packer). Throws still work.
+   */
+  counter?: CounterDef;
+  /** Only reachable as a counter's answer, never from a button press. */
+  followUp?: boolean;
+  /** Health restored when the move starts, up to the fighter's maximum (Machi, Pitou, Bisky). */
+  heal?: number;
+}
+
+export interface CounterDef {
+  frames: [number, number];
+  into: MoveId;
 }
 
 export interface InstallDef {
@@ -123,6 +137,8 @@ export interface InstallDef {
   damage: number;
   /** Lose 1 health every this many ticks while it lasts (0 = no drain). */
   drain: number;
+  /** Hits don't interrupt while it lasts, except guard-breaking ones (Youpi's Rage). */
+  armor?: boolean;
 }
 
 export interface GrabDef {
@@ -336,6 +352,7 @@ export interface FighterState {
   install: number;
   installPct: number;
   installDrain: number;
+  installArmor: boolean;
   /** The last special move this fighter used (Chrollo can steal it). */
   lastSpecial: MoveId | null;
   /** While using a stolen move: whose move it is ('' = own). */
@@ -410,4 +427,6 @@ export type GameEvent =
   | { type: 'tagged'; side: 0 | 1 }
   | { type: 'pull'; side: 0 | 1 }
   | { type: 'install'; side: 0 | 1 }
+  | { type: 'counter'; side: 0 | 1; x: number; y: number }
+  | { type: 'heal'; side: 0 | 1; amount: number }
   | { type: 'steal'; side: 0 | 1; moveId: MoveId; from: string };

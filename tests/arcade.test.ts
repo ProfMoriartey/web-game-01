@@ -13,16 +13,17 @@ describe('arcade ladder', async () => {
       }
     ).ladder;
 
-  it('fights everyone else once and ends with Netero', () => {
+  it('fights seven different opponents, then Meruem', () => {
     const l = ladderOf('gon');
-    expect(l.fights).toHaveLength(ROSTER_ORDER.length - 1);
-    expect(new Set(l.fights.map((f) => f.opponent)).size).toBe(ROSTER_ORDER.length - 1);
+    expect(l.fights).toHaveLength(8);
+    expect(new Set(l.fights.map((f) => f.opponent)).size).toBe(8);
     expect(l.fights.map((f) => f.opponent)).not.toContain('gon');
-    expect(l.fights.at(-1)!.opponent).toBe('netero');
+    for (const f of l.fights) expect(ROSTER_ORDER).toContain(f.opponent);
+    expect(l.fights.at(-1)!.opponent).toBe('meruem');
   });
 
-  it('Netero players face Uvogin last', () => {
-    expect(ladderOf('netero').fights.at(-1)!.opponent).toBe('uvogin');
+  it('Meruem players face Netero last', () => {
+    expect(ladderOf('meruem').fights.at(-1)!.opponent).toBe('netero');
   });
 
   it('gets harder, ending at the top level', () => {

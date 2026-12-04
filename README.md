@@ -46,4 +46,4 @@ Gamepads work too (1st pad is player 1). <kbd>Enter</kbd> or <kbd>Esc</kbd> paus
 
 ## Status
 
-All seven milestones done: 8 fighters, 5 stages, Arcade, Versus, Versus CPU (5 levels), Online, Training and Options. All art is still script-drawn placeholders until the real sprites are made from `docs/ART_PROMPTS.md`.
+Eight milestones done: 24 fighters (Hunters, the Phantom Troupe, the Chimera Ant King and his royal guards), 9 stages, Arcade, Versus, Versus CPU (5 levels), Online, Training and Options. All art is still script-drawn placeholders until the real sprites are made from `docs/ART_PROMPTS.md`.

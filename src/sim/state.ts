@@ -37,6 +37,7 @@ export function createFighterState(side: 0 | 1, def: Fighter, centre: number): F
     install: 0,
     installPct: 100,
     installDrain: 0,
+    installArmor: false,
     lastSpecial: null,
     borrow: '',
     input: createInputState(),

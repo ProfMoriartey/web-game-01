@@ -29,6 +29,18 @@ export function paintPlaceholderStage(
     case 'palace':
       paintPalace(ctx, camX);
       break;
+    case 'meteorCity':
+      paintMeteorCity(ctx, camX);
+      break;
+    case 'hideout':
+      paintHideout(ctx, camX);
+      break;
+    case 'greedIsland':
+      paintGreedIsland(ctx, camX);
+      break;
+    case 'antNest':
+      paintAntNest(ctx, camX);
+      break;
     default:
       paintHeavensArena(ctx, camX);
   }
@@ -319,4 +331,198 @@ function paintPalace(ctx: CanvasRenderingContext2D, camX: number): void {
   });
   // Marble floor.
   floor(ctx, camX, '#8a8296', '#7a7286', '#b0a8bc', 40);
+}
+
+/* ---------------- Meteor City ---------------- */
+
+function paintMeteorCity(ctx: CanvasRenderingContext2D, camX: number): void {
+  bands(ctx, ['#8a8270', '#9a8f78', '#a99c80', '#b8a886', '#c4b48c'], 0, 262);
+  // Hazy sun.
+  ctx.fillStyle = 'rgba(255, 240, 200, 0.5)';
+  const sun = Math.round(150 - camX * 0.04);
+  ctx.fillRect(sun - 16, 40, 32, 32);
+  ctx.fillRect(sun - 20, 46, 40, 20);
+  // Far mountains of junk.
+  ctx.fillStyle = '#7a6e5a';
+  tiles(camX, 0.15, 150, (x, i) => {
+    const h = 50 + Math.round(hash01(i) * 50);
+    ctx.beginPath();
+    ctx.moveTo(x - 30, 210);
+    ctx.lineTo(x + 50, 210 - h);
+    ctx.lineTo(x + 150, 210);
+    ctx.fill();
+  });
+  // Broken towers.
+  tiles(camX, 0.35, 210, (x, i) => {
+    const h = 60 + Math.round(hash01(i + 9) * 60);
+    ctx.fillStyle = '#5e5446';
+    ctx.fillRect(x + 20, 236 - h, 36, h);
+    ctx.fillRect(x + 20, 230 - h, 14, 6);
+    ctx.fillStyle = '#3e372e';
+    for (let wy = 244 - h; wy < 226; wy += 14) ctx.fillRect(x + 26, wy, 6, 6);
+  });
+  // Near junk heaps: tyres, car shells, scrap.
+  tiles(camX, 0.65, 120, (x, i) => {
+    ctx.fillStyle = '#6a5a44';
+    ctx.beginPath();
+    ctx.moveTo(x - 10, 262);
+    ctx.lineTo(x + 40, 218 + Math.round(hash01(i) * 14));
+    ctx.lineTo(x + 110, 262);
+    ctx.fill();
+    ctx.fillStyle = '#2a2622';
+    ctx.fillRect(x + 30, 244, 12, 12);
+    ctx.fillStyle = '#6a5a44';
+    ctx.fillRect(x + 34, 248, 4, 4);
+    ctx.fillStyle = '#7a3e2e';
+    ctx.fillRect(x + 56, 236, 24, 10);
+    ctx.fillStyle = '#9a9488';
+    ctx.fillRect(x + 14, 250, 10, 3);
+  });
+  ctx.fillStyle = '#8a7a5c';
+  ctx.fillRect(0, 262, SCREEN_WIDTH, GROUND_Y - 262);
+  floor(ctx, camX, '#7a6a50', '#706048', '#9a8a6a', 56);
+  ctx.fillStyle = '#5a4c38';
+  tiles(camX, 1, 47, (x, i) =>
+    ctx.fillRect(x + Math.round(hash01(i) * 30), GROUND_Y + 8 + (i % 3) * 14, 6, 3),
+  );
+}
+
+/* ---------------- Phantom Troupe hideout ---------------- */
+
+function paintHideout(ctx: CanvasRenderingContext2D, camX: number): void {
+  // Inside a ruined building: cracked concrete walls with holes onto the night sky.
+  bands(ctx, ['#1c1c24', '#22222c', '#282832', '#2e2e38', '#34343e'], 0, 262);
+  tiles(camX, 0.45, 230, (x, i) => {
+    const w = 60 + Math.round(hash01(i) * 40);
+    const y = 50 + Math.round(hash01(i + 4) * 50);
+    ctx.fillStyle = '#0a0d1f';
+    ctx.fillRect(x + 40, y, w, 60);
+    ctx.fillRect(x + 50, y - 8, w - 24, 8);
+    ctx.fillStyle = '#c9d6ff';
+    ctx.fillRect(x + 52, y + 14, 1, 1);
+    ctx.fillRect(x + 40 + w - 20, y + 30, 1, 1);
+    if (i % 2 === 0) {
+      ctx.fillStyle = '#e8e4cc';
+      ctx.fillRect(x + 40 + Math.round(w / 2), y + 10, 10, 10);
+    }
+  });
+  // Cracks.
+  ctx.fillStyle = '#16161c';
+  tiles(camX, 0.45, 97, (x, i) => {
+    for (let k = 0; k < 6; k++) ctx.fillRect(x + k * 3, 140 + k * 7 + (i % 3) * 10, 2, 8);
+  });
+  // Concrete pillars and rubble.
+  tiles(camX, 0.75, 180, (x, i) => {
+    ctx.fillStyle = '#3e3e48';
+    ctx.fillRect(x + 20, 30, 26, 232);
+    ctx.fillStyle = '#4a4a54';
+    ctx.fillRect(x + 20, 30, 4, 232);
+    ctx.fillStyle = '#26262e';
+    ctx.fillRect(x + 42, 30, 4, 232);
+    ctx.fillStyle = '#44444e';
+    ctx.fillRect(x + 70, 246 - (i % 3) * 4, 40, 16 + (i % 3) * 4);
+    ctx.fillRect(x + 80, 238 - (i % 3) * 4, 18, 8);
+  });
+  // Broken floor slab, then the concrete floor.
+  ctx.fillStyle = '#2a2a32';
+  ctx.fillRect(0, 262, SCREEN_WIDTH, GROUND_Y - 262);
+  floor(ctx, camX, '#4a4a52', '#42424a', '#5e5e68', 64);
+  ctx.fillStyle = '#383840';
+  tiles(camX, 1, 71, (x, i) =>
+    ctx.fillRect(x + Math.round(hash01(i) * 40), GROUND_Y + 12 + (i % 3) * 12, 10, 2),
+  );
+}
+
+/* ---------------- Greed Island ---------------- */
+
+function paintGreedIsland(ctx: CanvasRenderingContext2D, camX: number): void {
+  bands(ctx, ['#5aa8e8', '#6cb4ec', '#80c0ee', '#96ccf0', '#acd8f2'], 0, 200);
+  // Clouds.
+  ctx.fillStyle = '#ffffff';
+  tiles(camX, 0.08, 210, (x, i) => {
+    const y = 24 + Math.round(hash01(i) * 50);
+    ctx.fillRect(x, y, 80, 10);
+    ctx.fillRect(x + 16, y - 8, 44, 8);
+  });
+  // Rocky mountains far away.
+  tiles(camX, 0.18, 170, (x, i) => {
+    const h = 70 + Math.round(hash01(i + 2) * 50);
+    ctx.fillStyle = '#7a8a9a';
+    ctx.beginPath();
+    ctx.moveTo(x - 40, 200);
+    ctx.lineTo(x + 40, 200 - h);
+    ctx.lineTo(x + 130, 200);
+    ctx.fill();
+    ctx.fillStyle = '#e8eef4';
+    ctx.beginPath();
+    ctx.moveTo(x + 40, 200 - h);
+    ctx.lineTo(x + 26, 214 - h);
+    ctx.lineTo(x + 54, 214 - h);
+    ctx.fill();
+  });
+  // Rolling green hills.
+  bands(ctx, ['#5a9a4a', '#4e8e40', '#468238'], 200, 262);
+  ctx.fillStyle = '#6aaa56';
+  tiles(camX, 0.4, 140, (x) => {
+    ctx.fillRect(x, 196, 90, 6);
+    ctx.fillRect(x + 20, 190, 50, 6);
+  });
+  // Trees.
+  tiles(camX, 0.7, 240, (x, i) => {
+    if (i % 3 === 2) return;
+    ctx.fillStyle = '#6a4a2a';
+    ctx.fillRect(x + 40, 210, 8, 52);
+    ctx.fillStyle = '#2f7a34';
+    ctx.fillRect(x + 20, 180, 48, 34);
+    ctx.fillRect(x + 28, 168, 32, 12);
+    ctx.fillStyle = '#3e9244';
+    ctx.fillRect(x + 24, 184, 14, 10);
+  });
+  // Dirt path through the grass.
+  ctx.fillStyle = '#3e7a34';
+  ctx.fillRect(0, 262, SCREEN_WIDTH, GROUND_Y - 262);
+  floor(ctx, camX, '#b49a6a', '#a88e60', '#cbb488', 64);
+  ctx.fillStyle = '#4e8e40';
+  tiles(camX, 1, 37, (x, i) => ctx.fillRect(x + Math.round(hash01(i) * 20), GROUND_Y + 2, 2, 4));
+}
+
+/* ---------------- Chimera Ant nest (NGL) ---------------- */
+
+function paintAntNest(ctx: CanvasRenderingContext2D, camX: number): void {
+  bands(ctx, ['#1a2a2a', '#22363a', '#2c4440', '#3a5444', '#4a6248'], 0, 230);
+  // The giant nest mound looming in the distance.
+  ctx.fillStyle = '#4a3a2e';
+  const nx = Math.round(330 - camX * 0.1);
+  ctx.beginPath();
+  ctx.moveTo(nx - 150, 230);
+  ctx.lineTo(nx - 60, 70);
+  ctx.lineTo(nx - 20, 40);
+  ctx.lineTo(nx + 30, 50);
+  ctx.lineTo(nx + 80, 100);
+  ctx.lineTo(nx + 170, 230);
+  ctx.fill();
+  ctx.fillStyle = '#2e241c';
+  for (let k = 0; k < 6; k++) ctx.fillRect(nx - 50 + k * 22, 100 + (k % 3) * 30, 8, 12);
+  // Jungle canopy.
+  tiles(camX, 0.4, 60, (x, i) => {
+    ctx.fillStyle = i % 2 ? '#1e3a28' : '#24442e';
+    const h = 30 + Math.round(hash01(i) * 30);
+    ctx.fillRect(x - 6, 230 - h, 72, h);
+  });
+  bands(ctx, ['#1e3a28', '#1a3424', '#162e20'], 230, 262);
+  // Near trees with hanging vines.
+  tiles(camX, 0.8, 200, (x, i) => {
+    ctx.fillStyle = '#3a2a1e';
+    ctx.fillRect(x + 30, 0, 18, 262);
+    ctx.fillStyle = '#2a4a2a';
+    ctx.fillRect(x + 4, 0, 74, 30);
+    ctx.fillStyle = '#3a6a34';
+    for (let k = 0; k < 4; k++)
+      ctx.fillRect(x + 8 + k * 18, 30, 2, 40 + Math.round(hash01(i * 4 + k) * 60));
+  });
+  ctx.fillStyle = '#20301e';
+  ctx.fillRect(0, 262, SCREEN_WIDTH, GROUND_Y - 262);
+  floor(ctx, camX, '#4a3a2a', '#423224', '#5e4a36', 56);
+  ctx.fillStyle = '#2e4a26';
+  tiles(camX, 1, 43, (x, i) => ctx.fillRect(x + Math.round(hash01(i) * 20), GROUND_Y + 2, 6, 3));
 }

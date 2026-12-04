@@ -187,7 +187,9 @@ Chords: pressing the second button up to 3 ticks after the first still counts (t
 
 Nen types shape each fighter's style: Enhancer = rushdown with armor, Transmuter = mix-ups and status effects, Emitter = zoning, Conjurer = setups and summons, Manipulator = traps and control, Specialist = rule-breakers.
 
-### 5.6 Starter roster
+### 5.6 Roster
+
+Character select shows four rows of six: Hunters, the Phantom Troupe (two rows), then the Chimera Ants (with Hisoka and Kalluto, the Troupe's later members, at the start of that row).
 
 | # | Fighter | Nen type | Archetype | Signature mechanic |
 | --- | --- | --- | --- | --- |
@@ -199,6 +201,22 @@ Nen types shape each fighter's style: Enhancer = rushdown with armor, Transmuter
 | 6 | Chrollo | Specialist | Copycat | Skill Hunter: borrow the opponent's last special |
 | 7 | Uvogin | Enhancer | Grappler | Big Bang Impact, armored heavies |
 | 8 | Netero | Enhancer | Veteran | Hyakushiki Kannon |
+| 9 | Bisky | Transmuter | Small powerhouse | Cookie-chan heals; True Form armored power-up |
+| 10 | Nobunaga | Enhancer | Swordsman | Long reach; En: Iai Stance counter |
+| 11 | Feitan | Transmuter | Speed, counter | Pain Packer counter; Rising Sun |
+| 12 | Machi | Transmuter | Control | Nen thread tag and pull; Nen Stitch heals |
+| 13 | Phinks | Enhancer | Brawler | Arm Spin power-up before Ripper Cyclotron |
+| 14 | Shalnark | Manipulator | Control | Antenna tag and pull; Auto Pilot armored power-up |
+| 15 | Franklin | Emitter | Giant zoner | Double Machine Gun multi-hit bullets, armored heavies |
+| 16 | Shizuku | Conjurer | Mid-range | Blinky pulls opponents in |
+| 17 | Pakunoda | Specialist | Zoner | Revolver and Memory Bomb bullets |
+| 18 | Bonolenov | Conjurer | Power-up | Battle Cantabile power-up; Jupiter |
+| 19 | Kortopi | Conjurer | Copycat | Gallery Fake: copies the opponent's last special |
+| 20 | Kalluto | Manipulator | Zoner | Paper confetti that floats and lands on the opponent |
+| 21 | Neferpitou | Specialist | Speed | Pounce; Doctor Blythe heals; Terpsichora armored power-up |
+| 22 | Shaiapouf | Manipulator | Counter, zoner | Spiritual Message counter; Beelzebub swarm |
+| 23 | Youpi | Transmuter | Giant grappler | Armored heavies; Rage armored power-up |
+| 24 | Meruem | Specialist | Boss, all-rounder | Tail reach; Aura Synthesis power-up; Arcade's final boss |
 
 ### 5.7 Fighter sizes
 
@@ -216,6 +234,22 @@ Sizes are in game pixels at 640×360. The reference game sits at about 60 px for
 | Hisoka | 72 | 48 | 13 | Tall, lean |
 | Leorio | 73 | 49 | 14 | Tall, average build |
 | Uvogin | 96 | 64 | 26 | Giant, very broad |
+| Kortopi | 42 | 28 | 14 | Very short, round |
+| Kalluto | 47 | 31 | 10 | Short, slim child |
+| Bisky | 48 | 32 | 11 | Short, small (child-like form) |
+| Feitan | 50 | 34 | 11 | Short, slim |
+| Machi | 54 | 36 | 11 | Short, slim |
+| Shizuku | 55 | 37 | 11 | Short, slim |
+| Neferpitou | 60 | 40 | 11 | Average, slim and agile |
+| Shalnark | 63 | 42 | 12 | Average, slim |
+| Bonolenov | 64 | 43 | 14 | Average, sturdy |
+| Meruem | 64 | 43 | 13 | Average, lean but powerful |
+| Nobunaga | 65 | 44 | 12 | Average, lean |
+| Pakunoda | 66 | 44 | 12 | Tall, slim |
+| Phinks | 67 | 45 | 14 | Tall, athletic |
+| Shaiapouf | 68 | 46 | 12 | Tall, slender |
+| Franklin | 92 | 62 | 28 | Giant, very broad |
+| Youpi | 98 | 66 | 30 | Giant, very broad and heavy |
 
 - **Height** is standing height from the feet to the top of the head. It sets the standing hurtbox and how tall the sprite is drawn.
 - **Crouch height** is the crouching hurtbox height.
@@ -223,7 +257,7 @@ Sizes are in game pixels at 640×360. The reference game sits at about 60 px for
 - Attack hitboxes and per-frame hurtboxes are set per move in the editor, so long limbs and big weapons can reach farther than the body width.
 - New fighters get a row here before their art is made.
 
-Later: Feitan, Knuckle, Morel, Pitou, Illumi, Meruem (arcade boss).
+Later: Knuckle, Morel, Illumi.
 
 How the signature mechanics work in data:
 
@@ -235,6 +269,14 @@ How the signature mechanics work in data:
 | Chrollo | Skill Hunter (Special) performs the opponent's last special; without one, a plain strike | `steal` |
 | Uvogin | Super armor on heavies and specials: hits hurt but don't interrupt; guard-breaking hits go through | `armor` |
 | Netero | Fastest startup in the cast and a long-range Kannon Palm | frame data |
+| Nobunaga, Feitan, Shaiapouf | Counter stance (down + Special): a hit landing in its window does no damage and is answered at once with a strong strike. Throws beat it; a whiff is punishable | `counter`, `followUp` |
+| Machi, Neferpitou, Bisky | Healing Hatsu: restores health (up to full) for one stock; Meruem's Aura Synthesis heals a little too | `heal` |
+| Shalnark, Neferpitou, Youpi, Bisky | Armored power-up: while it lasts, hits hurt but don't interrupt (not while already reeling); guard-breaking hits go through | `install.armor` |
+| Phinks, Bonolenov | Power-up on down + Special: a slow wind-up that raises damage for a while | `install` on `specialD` |
+| Machi, Shalnark | Tag with a thread or antenna, then pull (back + Special), like Hisoka | `hit.tag`, `pull` |
+| Shizuku | Blinky's suction pulls the opponent in instead of pushing them away | negative `push` |
+| Kortopi | Gallery Fake copies the opponent's last special, like Chrollo | `steal` |
+| Franklin, Pakunoda, Kalluto | Multi-hit bullets and paper; Kalluto's and Machi's Max Hatsu land on the opponent | `projectile.hits`, `atTarget` |
 
 ### 5.8 Stages
 
@@ -243,6 +285,10 @@ How the signature mechanics work in data:
 3. York New City night
 4. Whale Island shore
 5. East Gorteau palace courtyard
+6. Phantom Troupe hideout (ruined building, Yorknew)
+7. Meteor City
+8. Greed Island grasslands
+9. Chimera Ant nest in the NGL jungle
 
 Stage width about 560 px of fighting space, scrolling camera clamped to the stage.
 
@@ -325,12 +371,22 @@ Each milestone ends with a playable build and a `HANDOVER.md` update.
 - [x] Balance pass with a CPU round robin (`docs/BALANCE.md`, `npm run balance`): reach of tall fighters' normals, Uvogin's armor and health, Leorio's warp punch speed, health and damage for the weaker kits
 - [x] Performance check: about 0.02 ms simulation and 0.6 ms drawing per frame (budget 16.7 ms); 2.2 MB build
 
-### After M7
+### M8: Phantom Troupe, Chimera Ants and Bisky (done; real art pending)
+- [x] 16 new fighters: Bisky; Nobunaga, Feitan, Machi, Phinks, Shalnark, Franklin, Shizuku, Pakunoda, Bonolenov, Kortopi, Kalluto; Neferpitou, Shaiapouf, Youpi, Meruem (24 in all)
+- [x] New mechanics: counter stances, healing Hatsu, armored power-ups, pulling hits
+- [x] CPU uses counters, power-ups and heals
+- [x] Character select as a 6×4 grid of portrait cards
+- [x] Arcade: seven random opponents, then Meruem (Netero if you play Meruem)
+- [x] Four new stages with music: Troupe hideout, Meteor City, Greed Island, NGL ant nest
+- [x] Art prompts for every new fighter and stage (`ART_PROMPTS.md`, milestone M8)
+- [x] Balance round robin across all 24
+
+### Next
 
 1. Real art for all fighters and stages (owner, from `ART_PROMPTS.md`), then a look-and-feel pass with it.
 2. Online test across the internet on the home server; tune input delay if needed.
 3. Balance from real matches.
-4. More fighters (Feitan, Knuckle, Morel, Pitou, Illumi) and Meruem as the arcade's secret boss.
+4. More fighters if wanted (Knuckle, Morel, Illumi).
 
 ## 7. Art pipeline
 

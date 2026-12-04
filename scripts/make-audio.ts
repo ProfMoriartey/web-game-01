@@ -278,6 +278,51 @@ const SONGS: Record<string, Song> = {
            A#4/2 C#5/2 F5/4 A#5/4 G#5/2 G5/2  G5/4 E5/4 C5/8`,
     drums: 'k.....s.k.k...s.',
   },
+  // Meteor City: gritty, B minor.
+  music_meteor_city: {
+    bpm: 136,
+    chords: ['B', 'G', 'A', 'F#', 'B', 'G', 'E', 'F#'],
+    quality: 'mMMMmMmM',
+    lead: `B4/2 D5/2 F#5/4 E5/2 D5/2 C#5/4  B4/4 -/2 B4/2 D5/2 E5/2 F#5/4
+           G5/4 F#5/2 E5/2 D5/4 B4/4  A4/2 C#5/2 E5/4 F#5/8
+           B5/4 A5/2 F#5/2 D5/4 F#5/4  G5/2 F#5/2 E5/2 D5/2 B4/8
+           E5/2 G5/2 B5/4 A5/2 G5/2 E5/4  F#5/4 C#5/4 F#4/8`,
+    drums: 'k.h.s.hkk.h.s.h.',
+  },
+  // Phantom Troupe hideout: dark and slow, C minor.
+  music_hideout: {
+    bpm: 112,
+    chords: ['C', 'G#', 'D#', 'G', 'C', 'F', 'G#', 'G'],
+    quality: 'mMMMmmMM',
+    lead: `C5/4 D#5/4 G5/6 F5/2  D#5/4 D5/4 C5/8
+           G#4/2 C5/2 D#5/4 G#5/4 G5/4  G5/4 F5/2 D#5/2 D5/8
+           C6/4 A#5/2 G#5/2 G5/4 D#5/4  F5/4 G#5/4 C6/4 A#5/4
+           G#5/2 G5/2 F5/2 D#5/2 F5/4 G#5/4  G5/4 D5/4 B4/8`,
+    drums: 'k.......s...k.h.',
+  },
+  // Greed Island: adventurous, D major.
+  music_greed_island: {
+    bpm: 138,
+    chords: ['D', 'A', 'B', 'G', 'D', 'A', 'G', 'A'],
+    quality: 'MMmMMMMM',
+    lead: `D5/2 F#5/2 A5/4 F#5/2 A5/2 D6/4  C#6/4 A5/2 E5/2 A5/8
+           B5/2 A5/2 F#5/4 D5/2 F#5/2 B5/4  G5/4 B5/4 D6/4 B5/4
+           A5/2 D6/2 A5/2 F#5/2 D5/4 F#5/4  E5/2 A5/2 C#6/4 B5/2 A5/2 E5/4
+           G5/2 F#5/2 E5/2 D5/2 G5/4 B5/4  A5/8 E5/4 C#5/4`,
+    drums: 'k.hhs.h.k.hhs.h.',
+    leadWave: 'pulse50',
+  },
+  // Chimera Ant nest: menacing, G minor.
+  music_ant_nest: {
+    bpm: 124,
+    chords: ['G', 'D#', 'A#', 'D', 'G', 'C', 'D#', 'D'],
+    quality: 'mMMMmmMM',
+    lead: `G4/4 A#4/4 D5/6 C5/2  A#4/2 A4/2 G4/4 D5/8
+           D#5/4 G5/4 A#5/4 G5/4  F#5/4 A5/4 D5/8
+           G5/2 A#5/2 D6/4 C6/2 A#5/2 A5/4  C5/4 D#5/4 G5/4 C6/4
+           A#5/4 G5/2 D#5/2 C5/4 G4/4  F#4/4 A4/4 D5/8`,
+    drums: 'k..k..s.k.k...s.',
+  },
   // Results: short victory fanfare, C major.
   music_victory: {
     bpm: 140,

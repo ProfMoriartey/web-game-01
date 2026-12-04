@@ -371,7 +371,14 @@ function beginMove(state: GameState, f: FighterState, own: Move, events: GameEve
     const opp = state.fighters[1 - f.side] as FighterState;
     const id = opp.lastSpecial;
     const stolen = id ? activeRoster[opp.fighterId]?.moves[id] : undefined;
-    if (id && stolen && !stolen.steal && !stolen.superFreeze && allowed(state, f, stolen)) {
+    if (
+      id &&
+      stolen &&
+      !stolen.steal &&
+      !stolen.counter &&
+      !stolen.superFreeze &&
+      allowed(state, f, stolen)
+    ) {
       move = stolen;
       borrow = opp.fighterId;
       events.push({ type: 'steal', side: f.side, moveId: id, from: opp.fighterId });
@@ -393,7 +400,14 @@ function beginMove(state: GameState, f: FighterState, own: Move, events: GameEve
     f.install = move.install.ticks;
     f.installPct = move.install.damage;
     f.installDrain = move.install.drain;
+    f.installArmor = move.install.armor === true;
     events.push({ type: 'install', side: f.side });
+  }
+  if (move.heal) {
+    const max = (activeRoster[f.fighterId] as Fighter).health;
+    const amount = Math.max(0, Math.min(move.heal, max - f.health));
+    f.health += amount;
+    events.push({ type: 'heal', side: f.side, amount });
   }
   if (move.pull) pullOpponent(state, f, move.pull, events);
   if (move.superFreeze) {
@@ -492,7 +506,10 @@ export function pickMove(
   dir: number,
   air: boolean,
 ): MoveId | null {
-  const has = (id: MoveId): MoveId | null => (d.moves[id] ? id : null);
+  const has = (id: MoveId): MoveId | null => {
+    const m = d.moves[id];
+    return m && !m.followUp ? id : null;
+  };
   if (button === Btn.Grab) {
     if (air) return null;
     return isBack(dir) ? (has('grabBack') ?? has('grab')) : has('grab');
@@ -966,6 +983,19 @@ function guardOk(guard: Guard, crouching: boolean): boolean {
 }
 
 const CAN_BLOCK: ReadonlySet<Mode> = new Set(['idle', 'walk', 'crouch', 'blockstun']);
+/** Modes in which a power-up's armor holds (not while already reeling or knocked down). */
+const ARMOR_MODES: ReadonlySet<Mode> = new Set([
+  'idle',
+  'walk',
+  'crouch',
+  'dash',
+  'backdash',
+  'jumpSquat',
+  'air',
+  'landing',
+  'move',
+  'ren',
+]);
 
 /**
  * Applies one hit to `tgt`. `away` is the direction the target gets pushed (1 = right).
@@ -982,11 +1012,31 @@ function applyHit(
   onContact: () => void,
   mult = 1,
 ): void {
-  onContact();
   const att = state.fighters[attacker];
   const x = (where.l + where.r) >> 1;
   const y = (where.b + where.t) >> 1;
   state.hitstop = Math.max(state.hitstop, hit.hitstop);
+  const tMove =
+    tgt.mode === 'move' && tgt.moveId ? def(activeRoster, tgt).moves[tgt.moveId] : undefined;
+
+  // Counter stance: the hit is caught (it doesn't count as connecting) and answered.
+  const c = tMove?.counter;
+  if (c && tgt.frame >= c.frames[0] && tgt.frame <= c.frames[1] && hit.guard !== 'unblockable') {
+    const was = att.connected;
+    onContact();
+    att.connected = was;
+    const owner = tgt.borrow || tgt.fighterId;
+    const answer = activeRoster[owner]?.moves[c.into];
+    if (answer) {
+      const borrow = tgt.borrow;
+      tgt.facing = att.x >= tgt.x ? 1 : -1;
+      startMove(tgt, answer);
+      tgt.borrow = borrow;
+    }
+    events.push({ type: 'counter', side: tgt.side, x, y });
+    return;
+  }
+  onContact();
 
   const mask = tgt.input.prev;
   const awayBtn = away === 1 ? Btn.Right : Btn.Left;
@@ -1035,10 +1085,9 @@ function applyHit(
   tagTarget(tgt, hit, events);
 
   // Super armor: the hit hurts but doesn't stop the move (guard-breaking hits do).
-  const tMove =
-    tgt.mode === 'move' && tgt.moveId ? def(activeRoster, tgt).moves[tgt.moveId] : undefined;
-  const armored =
-    tMove?.armor && tgt.frame >= tMove.armor[0] && tgt.frame <= tMove.armor[1] && !hit.guardBreak;
+  const moveArmor = tMove?.armor && tgt.frame >= tMove.armor[0] && tgt.frame <= tMove.armor[1];
+  const installArmor = tgt.install > 0 && tgt.installArmor && ARMOR_MODES.has(tgt.mode);
+  const armored = (moveArmor || installArmor) && !hit.guardBreak;
   if (armored && damage < tgt.health) {
     tgt.health -= damage;
     events.push({ type: 'armor', side: tgt.side, x, y });

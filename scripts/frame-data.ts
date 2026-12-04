@@ -12,7 +12,14 @@ import { join } from 'node:path';
 import type { FighterDef, MoveDef, MoveId } from '../src/sim/types.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const ORDER = ['gon', 'killua', 'kurapika', 'leorio', 'hisoka', 'chrollo', 'uvogin', 'netero'];
+/** Roster order, read from the fighter index (it uses Vite-only imports, so it can't be imported here). */
+const ORDER = [
+  ...(
+    /ROSTER_ORDER = \[([^\]]*)\]/.exec(
+      readFileSync(join(ROOT, 'src/data/fighters/index.ts'), 'utf8'),
+    )?.[1] ?? ''
+  ).matchAll(/'([a-z]+)'/g),
+].map((m) => m[1] as string);
 const SLOTS: MoveId[] = [
   'lightA',
   'lightB',
