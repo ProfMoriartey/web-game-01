@@ -2,6 +2,8 @@
 
 Every art piece in the game has an entry here: a unique name, where it is used, its status, and a prompt ready to paste into an image model.
 
+Using ComfyUI with an anime checkpoint instead of a chat image model? Use the tag-based prompts in [`COMFYUI_PROMPTS.md`](COMFYUI_PROMPTS.md): same pieces and frame counts, one image per frame. The status and slicing tables below still apply.
+
 ## How to use
 
 1. Copy the whole prompt of the piece you need.

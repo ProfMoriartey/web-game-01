@@ -7,7 +7,7 @@
 
 ## From a prompt to the game
 
-1. Pick a piece in `docs/ART_PROMPTS.md`, make it with the image model, save it as `art/raw/<name>.png` (e.g. `art/raw/gon_idle.png`).
+1. Pick a piece in `docs/ART_PROMPTS.md` (or `docs/COMFYUI_PROMPTS.md` for ComfyUI, which makes one image per frame and joins them), make it with the image model, save it as `art/raw/<name>.png` (e.g. `art/raw/gon_idle.png`).
 2. Cut, clean and shrink the strip into frames:
    ```bash
    npm run sprites:slice -- art/raw/gon_idle.png gon idle --frames 6 --fps 6 --loop
