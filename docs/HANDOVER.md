@@ -81,6 +81,9 @@ The running record of where the project stands. Update it at the end of every wo
 
 ## Session log
 
+### 2026-12-04: Stage trail fix
+- Fixed fighters leaving a trail on York New and the Palace: both stages left a strip of screen unpainted (rows 240–262 and 200–210), so old frames showed through. The stage painter now clears the whole screen first, and both skies reach down to the wall behind them.
+
 ### 2026-12-03: M7 polish
 - Options screen (music, effects, sound, screen shake, match length) and Controls screen with live key remapping for both players and reset; saved in the browser. Main menu: Arcade, Versus, Vs CPU, Online, Training, Options.
 - `scripts/frame-data.ts` → `docs/FRAME_DATA.md` (startup, active, recovery, damage, guard, on hit, on block for every move).
@@ -173,13 +176,12 @@ None right now.
 
 ## Known issues
 
-- Grab, Hatsu and Max Hatsu buttons are read but do nothing yet (throws in M3, Nen in M4).
 - All sprites and stages are script-drawn placeholders until the art arrives.
 - Chrollo shows his own special animation while using a stolen move (the stolen move's sprite isn't in his sheet).
 - Balance is only checked CPU against CPU; Killua and Chrollo are the weakest in the CPU's hands.
 - Frame advantage for projectiles hit from far away reads large (it measures recovery, not distance); fine for now.
 - Some older Safari versions can't play Ogg; the game falls back to `.mp3`, which may add a tiny gap at the music loop point.
-- No sound or volume options screen yet (only mute); planned for M7.
+- Gamepad buttons can't be remapped yet (only keyboard keys can, in Options → Controls).
 - Online play hasn't been tested across the internet yet (needs the home server).
 - Online, sounds from a frame that gets rolled back have already played; rare and harmless.
 - Docker images in `deploy/docker-compose.yml` use their latest tags; pin versions once the setup works.

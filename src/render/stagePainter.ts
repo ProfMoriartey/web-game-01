@@ -13,6 +13,9 @@ export function paintPlaceholderStage(
   stage: StageDef,
   camX: number,
 ): void {
+  // Clear everything first: any pixel a painter misses would keep the last frame's fighters.
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
   switch (stage.id) {
     case 'trickTower':
       paintTrickTower(ctx, camX);
@@ -193,7 +196,7 @@ function paintTrickTower(ctx: CanvasRenderingContext2D, camX: number): void {
 /* ---------------- York New City at night ---------------- */
 
 function paintYorknew(ctx: CanvasRenderingContext2D, camX: number): void {
-  bands(ctx, ['#05060f', '#0a0d1f', '#10152e', '#18203f', '#22294d'], 0, 240);
+  bands(ctx, ['#05060f', '#0a0d1f', '#10152e', '#18203f', '#22294d'], 0, 262);
   // Stars.
   ctx.fillStyle = '#c9d6ff';
   tiles(camX, 0.05, 37, (x, i) => {
@@ -284,7 +287,7 @@ function paintWhaleIsland(ctx: CanvasRenderingContext2D, camX: number): void {
 /* ---------------- East Gorteau palace courtyard ---------------- */
 
 function paintPalace(ctx: CanvasRenderingContext2D, camX: number): void {
-  bands(ctx, ['#0b0a18', '#141128', '#1e1838', '#2a2046'], 0, 200);
+  bands(ctx, ['#0b0a18', '#141128', '#1e1838', '#2a2046'], 0, 210);
   // Moon.
   ctx.fillStyle = '#f3e9c8';
   const mx = Math.round(500 - camX * 0.04);
